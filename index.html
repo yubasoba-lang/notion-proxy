@@ -10291,7 +10291,7 @@ const SOLO_V2=[
    why:'The day after the heavy pull session, so nothing here is fast. The job is to keep moving: leave on the interval, hold the stroke count, and do not stand at the wall. Standing at the wall is where your metres have been going.'},
   {t:'Race pace · 100',tag:'v2pace',levels:true,focus:'The speed of the 100, and holding it on the way home',kit:'Fins for the kick lengths · snorkel',
    why:'Your 100 is slower than your 50 says it should be, and this is the session that closes that. Broken 100s teach the pace with short breaks at the wall; in the build phase the lactate set teaches the last 35 metres. Go out controlled — the second half of every rep is the one being trained.'},
-  {t:'Base · kick and fly',tag:'v2base',focus:'The engine, the legs and the second stroke',kit:'Fins · pull buoy · snorkel',
+  {t:'Base · kick and fly',tag:'v2base',focus:'The engine, the legs and the second stroke',kit:'Fins · kickboard · pull buoy · snorkel',
    why:'The longest swim of the week and the one that grows. The main set gets a little bigger most weeks without you doing anything. Kick is here because a sprinter\'s legs are half the race, and fly is here because it is your second event and because dolphin kick is dolphin kick.'},
 ];
 // How this week's metres are shared out. Two club practices are counted at 2 km each
@@ -10483,7 +10483,7 @@ function v2Spec(tag,ds){
           {n:3+Math.floor(lv/2),d:33,what:'free at 50 pace',rest:75,pace:'p50',target:true,note:'the breakout is part of the rep'},
           {head:'4 × 15 m',n:4,d:33,what:'max fly from a push, then easy free to the wall',full:true,rest:90}];
     // Shoulder guard: the fly sprints become easy kick, same metres.
-    if(ad.guard.on)main[2]={n:4,d:33,what:'flutter kick in streamline, easy, no board — in place of the fly sprints',rest:20};
+    if(ad.guard.on)main[2]={n:4,d:33,what:'easy flutter kick with board — in place of the fly sprints',rest:20,note:'elbows bent on the board'};
     const room=budget-sum(pre)-sum(main)-200;
     const n66=Math.max(2,Math.min(6,Math.round(room/66)));
     post=[{n:n66,d:66,what:'easy free',rest:15,pace:'easy',count:true},{d:200,what:'easy, some of it backstroke'}];
@@ -10522,12 +10522,15 @@ function v2Spec(tag,ds){
     // the whole ladder took ~1 km and squeezed the free main set down to 3 × 100.
     const half=Math.ceil(st.lines.length/2),odd=(seasonWeek(ds).no||0)%2===1;
     const flyLines=st.lines.length>3?(odd?st.lines.slice(half):st.lines.slice(0,half)):st.lines;
-    post=[{n:4,d:66,what:'flutter kick on your side, bottom arm forward, fins on, no board',rest:20},
+    // Board kick, added 1 Dec 2026 at his ask: kick volume he can breathe through, and
+    // dolphin from the hips. Elbows bent on the board so the shoulder is not stretched overhead.
+    const board={n:4,d:66,what:'kick with board, odd flutter, even dolphin',rest:15,note:'hold the near end, elbows bent. Dolphin from the hips, not the knees'};
+    post=[{n:4,d:66,what:'flutter kick on your side, bottom arm forward, fins on, no board',rest:20},board,
           {raw:'FLY · stage '+st.n+' · '+st.label+' · drills '+(odd?half+1+'–'+st.lines.length:'1–'+half),m:0}]
       .concat(flyLines.map(function(l){return {raw:l,m:flyLineMetres(l)};}))
       .concat([{d:light?200:300,what:'easy'}]);
     // Shoulder guard: the fly ladder becomes easy free of the same length.
-    if(ad.guard.on)post=[post[0],{n:Math.max(2,Math.round(flyLines.reduce(function(a,l){return a+flyLineMetres(l);},0)/66)),d:66,what:'easy free, long strokes — in place of the fly',rest:15,pace:'easy'},{d:light?200:300,what:'easy'}];
+    if(ad.guard.on)post=[post[0],board,{n:Math.max(2,Math.round(flyLines.reduce(function(a,l){return a+flyLineMetres(l);},0)/66)),d:66,what:'easy free, long strokes — in place of the fly',rest:15,pace:'easy'},{d:light?200:300,what:'easy'}];
     let n=Math.max(3,Math.min(24,Math.round((budget-sum(pre)-sum(post))/100)));
     if(n>=12&&n%2===0)main=[{n:n/2,d:200,what:'free',count:true,rest:20,pace:'cruise',target:true,main:true,note:'even pace, same count the whole way'}];
     else main=[{n:n,d:100,what:'free',count:true,rest:15,pace:'cruise',target:true,main:true,note:'same count every one. Leave on the interval'}];
