@@ -10611,7 +10611,8 @@ function renderSoloSetsV2(){
       '<div style="font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-faint);margin-top:4px">'+esc(mode)+'</div>'+
       '<button class="wec-log-btn" style="width:100%;margin-top:14px" onclick="watchSendWeek(false)">Send this week to the watch</button>'+
       '<div style="font-size:10px;color:var(--text-faint);margin-top:6px;line-height:1.6">Goes to Garmin Connect through intervals.icu. It also re-sends by itself once a day when you open Workout.</div>'+
-      '<div style="margin-top:18px">'+adaptEasyHTML()+body+adaptLogHTML()+'</div>';
+      '<div style="margin-top:18px">'+adaptEasyHTML()+body+'<div id="swimDataCard"></div>'+adaptLogHTML()+'</div>';
+    swimDataRender();
     return;
   }
   const x=SOLO_V2[_soloIdx];
@@ -12448,6 +12449,137 @@ function watchSwimProps(sum,act){
   if(free.length)props.Strokes={number:free[Math.floor(free.length/2)]};
   if(hundreds.length)props.Splits={rich_text:richChunks('100: '+hundreds.join(' '))};
   return {props:props,metres:metres,minutes:props.Minutes.number};
+}
+// ── Swim data (1 Dec 2026, his ask) ─────────────────────────────────────────
+// Reads the per-length data of every watch-imported swim: best length per stroke,
+// freestyle stroke count over time, the race-pace set average, and that average next
+// to the morning's HRV and sleep. Summaries are cached by activity id — a finished
+// swim never changes. Times are from a push and split on turn detection (±0.5–1 s).
+const SWIMDATA_KEY='grind_swimdata_v1';
+const SWIMDATA_SKIP=/fins|buoy|paddle|kick|drill|fist|catch-up|vertical|board|scull/i;
+const SWIMDATA_RACE=/breath-and-go|max speed|at fifty|50 pace|all out/i;
+const SWIMDATA_HRV_MIN=20;
+function swimDataMedian(a){if(!a.length)return null;const b=a.slice().sort(function(x,y){return x-y;});const m=b.length>>1;return b.length%2?b[m]:(b[m-1]+b[m])/2;}
+// Lengths tagged with the lap they belong to. A swim with no plan has no step text,
+// so nothing is excluded — better a slightly noisy number than none.
+function swimDataLengths(sum){
+  const L=(sum.lengths||[]).map(function(l){return Object.assign({},l,{text:null,lapStroke:null});});
+  (sum.laps||[]).forEach(function(lp){
+    if(lp.first==null||!lp.nl)return;
+    for(let i=lp.first;i<lp.first+lp.nl&&i<L.length;i++){L[i].text=lp.text||null;L[i].lapStroke=lp.stroke||null;}
+  });
+  return L;
+}
+function swimDataCompute(sums,well){
+  const best={},count=[],race=[];
+  sums.slice().sort(function(a,b){return a.date<b.date?-1:1;}).forEach(function(sum){
+    const pool=Math.round((sum.pool||33.33)*10)/10;
+    const L=swimDataLengths(sum).filter(function(l){return l.active&&l.s>=pool/2.1&&l.strokes>=5;});
+    const clean=L.filter(function(l){return !(l.text&&SWIMDATA_SKIP.test(l.text));});
+    // The watch invents short lengths: a wall touch split in two, or a few strokes
+    // labelled breaststroke. A best only counts with a real stroke count (8+ per arm),
+    // under 2.1 m/s from a push, inside a lap the watch gave the same stroke.
+    clean.forEach(function(l){
+      if(!l.stroke||l.stroke==='mixed'||l.stroke==='drill')return;
+      if(l.strokes<8||l.s<pool/2.1||l.lapStroke!==l.stroke)return;
+      const k=pool+'|'+l.stroke;
+      if(!best[k]||l.s<best[k].s)best[k]={s:l.s,date:sum.date,pool:pool,stroke:l.stroke};
+    });
+    const free=clean.filter(function(l){return l.stroke==='freestyle';});
+    const fast=free.filter(function(l){return l.text&&SWIMDATA_RACE.test(l.text);});
+    const easy=free.filter(function(l){return !(l.text&&SWIMDATA_RACE.test(l.text));});
+    // The watch counts one arm; ×2 matches counting every hand entry, as he does.
+    if(free.length>=4)count.push({date:sum.date,pool:pool,easy:easy.length?swimDataMedian(easy.map(function(l){return l.strokes;}))*2:null,
+      fast:fast.length>=2?swimDataMedian(fast.map(function(l){return l.strokes;}))*2:null});
+    const all=swimDataLengths(sum);
+    const reps=(sum.laps||[]).filter(function(lp){return lp.text&&/breath-and-go/i.test(lp.text)&&lp.m>=99;});
+    if(reps.length){
+      const thirds=reps.map(function(lp){const l=lp.first!=null?all[lp.first+2]:null;return l&&l.active?l.s:null;}).filter(function(x){return x;});
+      const w=(well||{})[sum.date]||{};
+      race.push({date:sum.date,avg:reps.reduce(function(a,lp){return a+lp.s;},0)/reps.length,n:reps.length,
+        third:thirds.length?thirds.reduce(function(a,b){return a+b;},0)/thirds.length:null,hrv:w.hrv||null,sleep:w.sleepH||null});
+    }
+  });
+  return {best:best,count:count,race:race};
+}
+async function swimDataLoad(){
+  let mem={};
+  try{mem=JSON.parse(localStorage.getItem(SWIMDATA_KEY)||'{}')||{};}catch(_){}
+  if(!state.swimPractices)await loadSwimPractices();
+  const ids=(state.swimPractices||[]).map(function(p){return p.garminId;}).filter(Boolean);
+  for(const id of ids){
+    if(mem[id])continue;
+    try{
+      const s=await (await fetch('/api/intervals?a=swim&id='+encodeURIComponent(id))).json();
+      if(s&&s.ok)mem[id]={date:s.date,pool:s.pool,lengths:s.lengths,laps:s.laps};
+    }catch(e){warn('swimDataLoad',e);}
+  }
+  try{localStorage.setItem(SWIMDATA_KEY,JSON.stringify(mem));}catch(_){}
+  const sums=ids.map(function(id){return mem[id];}).filter(Boolean);
+  let well={};
+  if(sums.length){
+    const ds=sums.map(function(s){return s.date;}).sort();
+    try{
+      const rows=await (await fetch('/api/intervals?a=wellness&from='+ds[0]+'&to='+ds[ds.length-1])).json();
+      if(Array.isArray(rows))rows.forEach(function(w){if(w&&w.date)well[w.date]=w;});
+    }catch(e){warn('swimDataLoad wellness',e);}
+  }
+  return {sums:sums,well:well};
+}
+function swimDataSpark(vals,w,h){
+  const v=vals.filter(function(x){return x!=null;});
+  if(v.length<2)return '';
+  const lo=Math.min.apply(null,v),hi=Math.max.apply(null,v),span=hi-lo||1,n=vals.length;
+  let d='';vals.forEach(function(x,i){if(x==null)return;const X=n<2?0:i*(w-4)/(n-1)+2,Y=h-2-(x-lo)/span*(h-4);d+=(d?'L':'M')+X.toFixed(1)+' '+Y.toFixed(1);});
+  return '<svg width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'" style="display:block"><path d="'+d+'" fill="none" stroke="var(--gold)" stroke-width="1.5"/></svg>';
+}
+const SWIMDATA_STROKE={freestyle:'Free',butterfly:'Fly',backstroke:'Back',breaststroke:'Breast'};
+function swimDataHTML(r){
+  const lab='font-size:9px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--text-dim)';
+  const dim='font-size:10px;color:var(--text-faint);line-height:1.6;margin-top:4px';
+  const fmt=function(s){return s==null?'–':(s>=60?Math.floor(s/60)+':'+('0'+(s%60).toFixed(1)).slice(-4):s.toFixed(1));};
+  const dshort=function(d){return d?d.slice(8,10)+'/'+d.slice(5,7):'';};
+  let h='<div style="border-top:1px solid var(--border);padding:14px 0"><div style="'+lab+'">Swim data · from the watch</div>';
+  const keys=Object.keys(r.best);
+  if(!keys.length)return h+'<div style="'+dim+'">Nothing yet — it fills in from swims the watch records.</div></div>';
+  // 1 · Best length per stroke, per pool.
+  h+='<div style="margin-top:10px;font-size:12px;color:var(--text-hi)">Best single length</div>';
+  keys.sort().forEach(function(k){const b=r.best[k];
+    h+='<div style="display:flex;justify-content:space-between;font-size:12px;padding:3px 0"><span style="color:var(--text-dim)">'+esc(SWIMDATA_STROKE[b.stroke]||b.stroke)+' · '+(b.pool>33&&b.pool<34?'33':Math.round(b.pool))+' m</span><span style="color:var(--text-hi)">'+fmt(b.s)+' <span style="color:var(--text-faint);font-size:10px">'+dshort(b.date)+'</span></span></div>';});
+  h+='<div style="'+dim+'">From a push, split on the watch\'s turn detection (±0.5–1 s). Fins, buoy, paddles and kick lengths are left out. A 50 time only comes from a 50 m pool or a race.</div>';
+  // 2 · Stroke count over time (33.3 m pool only, so the lines compare like with like).
+  const c=r.count.filter(function(x){return x.pool>33&&x.pool<34;});
+  if(c.length){
+    const lastOf=function(k){for(let i=c.length-1;i>=0;i--)if(c[i][k]!=null)return c[i][k];return null;};
+    h+='<div style="margin-top:14px;font-size:12px;color:var(--text-hi)">Freestyle strokes per length · 33 m</div>';
+    h+='<div style="display:flex;gap:16px;align-items:center;margin-top:6px"><div style="flex:1"><div style="font-size:10px;color:var(--text-dim)">Steady · '+(lastOf('easy')!=null?Math.round(lastOf('easy')):'–')+' latest</div>'+swimDataSpark(c.map(function(x){return x.easy;}),120,28)+'</div>'+
+       '<div style="flex:1"><div style="font-size:10px;color:var(--text-dim)">Race pace · '+(lastOf('fast')!=null?Math.round(lastOf('fast')):'–')+' latest</div>'+swimDataSpark(c.map(function(x){return x.fast;}),120,28)+'</div></div>';
+    h+='<div style="'+dim+'">Both hands counted. Falling at the same speed is the technique getting better. '+c.length+' swim'+(c.length===1?'':'s')+' so far.</div>';
+  }
+  // 3 · Race-pace set, and 4 · next to that morning's HRV and sleep.
+  if(r.race.length){
+    h+='<div style="margin-top:14px;font-size:12px;color:var(--text-hi)">Race-pace broken 100s · average per session, wall breaks included</div>'+swimDataSpark(r.race.map(function(x){return x.avg;}),250,30);
+    h+='<div style="margin-top:6px">';
+    r.race.slice(-6).reverse().forEach(function(x){
+      h+='<div style="display:flex;justify-content:space-between;font-size:11px;padding:2px 0"><span style="color:var(--text-dim)">'+dshort(x.date)+' · '+x.n+' × 100</span><span style="color:var(--text-hi)">'+fmt(x.avg)+(x.third!=null?' <span style="color:var(--text-dim)">· 3rd '+fmt(x.third)+'</span>':'')+' <span style="color:var(--text-faint)">· HRV '+(x.hrv!=null?Math.round(x.hrv):'–')+' · sleep '+(x.sleep!=null?x.sleep.toFixed(1)+'h':'–')+'</span></span></div>';});
+    h+='</div>';
+    const paired=r.race.filter(function(x){return x.hrv!=null;}).length;
+    h+='<div style="'+dim+'">'+(paired<SWIMDATA_HRV_MIN?'HRV link: not enough data yet ('+paired+' of '+SWIMDATA_HRV_MIN+' sessions). Early patterns here are usually noise.':'HRV link: '+paired+' sessions — enough to start reading a trend.')+'</div>';
+  }
+  return h+'</div>';
+}
+let _swimDataBusy=false;
+async function swimDataRender(){
+  const el=document.getElementById('swimDataCard');
+  if(!el||_swimDataBusy)return;
+  _swimDataBusy=true;
+  try{
+    el.innerHTML='<div style="font-size:10px;color:var(--text-faint);padding:10px 0">Loading swim data…</div>';
+    const d=await swimDataLoad();
+    const el2=document.getElementById('swimDataCard');
+    if(el2)el2.innerHTML=swimDataHTML(swimDataCompute(d.sums,d.well));
+  }catch(e){warn('swimDataRender',e);const el2=document.getElementById('swimDataCard');if(el2)el2.innerHTML='';}
+  finally{_swimDataBusy=false;}
 }
 async function watchImportSwims(force){
   let mem={};
