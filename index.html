@@ -9817,7 +9817,7 @@ const CORE_CIRCUIT='Core Circuit';
 // Morning core at home, every day (his ask, 2 Dec 2026). Replaced the evening circuit on
 // swim-only days and the floor core in the gym; the gym keeps hanging leg raises, carries
 // and the oblique work. Ten minutes, moderate: it comes before swims, so it never goes hard.
-const CORE_CIRCUIT_TEXT='2 × 5 moves — dead bug 10 each side, hollow hold 30s, Superman hold 20s, flutter kicks 30s, ab roller 8';
+const CORE_CIRCUIT_TEXT='2 × 5 moves — dead bug 10 each side, hollow hold 30s, Superman hold 20s, flutter kicks 30s, ab roller 8 · then ankles 2 min — kneel and sit back on pointed feet 60s, ankle circles 10 each way each foot';
 const CORE_MORNING_BLOCK={h:'Core · at home, morning',x:[[CORE_CIRCUIT,CORE_CIRCUIT_TEXT]]};
 function v2Swim(title,note,min){return {title:title,note:note,blocks:[{h:'Pool',x:[['Swimming',(min||90)+' min']]}]};}
 function v2SwimThenLift(lift,swimNote){
@@ -9841,16 +9841,16 @@ const SESSION_PLAN_V2=POOL_MORNINGS_ONLY?{
   Sat:v2SwimThenLift('upper','Solo swim 08:00 — the 100 pace session.'),
   Sun:v2SwimThenLift('press','Solo swim 08:00 — base, kick and fly.'),
 };
-// Ten minutes of core five minutes after waking, every day (was after dinner on swim-only days until 2 Dec 2026). Wednesday
+// Twelve minutes (ten of core, two of ankle mobility, 2 Dec 2026) three minutes after waking, so it still ends before a breakfast 15 minutes after the alarm, every day (was after dinner on swim-only days until 2 Dec 2026). Wednesday
 // and Friday's CO2 table starts as it ends.
 function v2HM(t,add){const m=parseInt(t.slice(0,2))*60+parseInt(t.slice(3,5))+add;return (m<600?'0':'')+Math.floor(m/60)+':'+(m%60<10?'0':'')+(m%60);}
 function v2WithCore(list){
   if(!list||list.some(function(it){return it.k==='core';}))return list;
   const i=list.findIndex(function(it){return it.k==='wake';});
   if(i<0)return list;
-  const st=v2HM(list[i].t,5);
+  const st=v2HM(list[i].t,3);
   const out=list.slice();
-  out.splice(i+1,0,{t:st,e:v2HM(st,10),k:'core',l:'Core · 10 min',n:'at home — dead bug, hollow hold, Superman, flutter kicks, ab roller'});
+  out.splice(i+1,0,{t:st,e:v2HM(st,12),k:'core',l:'Core · 12 min',n:'at home — dead bug, hollow hold, Superman, flutter kicks, ab roller, then ankles'});
   return out;
 }
 // Every day opens with the morning core. Copies, not edits: the lift objects are shared.
