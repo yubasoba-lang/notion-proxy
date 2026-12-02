@@ -158,7 +158,12 @@ export function summarise(d, planSteps) {
     const sec = Math.round(l.total_timer_time || 0);
     let kick = 0;
     if (st && st.until_lap_press && st.distance && dist === 0 && sec >= 10) { kick = st.distance; credit += kick; }
-    return { step: idx ?? null, m: dist, s: sec, kick, stroke: l.swim_stroke || null };
+    // text, first and nl (1 Dec 2026) let the Swim data card tie lengths to the planned
+    // step, so fin, buoy and kick lengths stay out of best times and stroke counts.
+    return { step: idx ?? null, m: dist, s: sec, kick, stroke: l.swim_stroke || null,
+      text: (st && st.text) || null,
+      first: typeof l.first_length_index === "number" ? l.first_length_index : null,
+      nl: typeof l.num_lengths === "number" ? l.num_lengths : null };
   });
   return {
     ok: true,
