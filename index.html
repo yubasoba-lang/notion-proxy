@@ -9794,29 +9794,32 @@ const V2_LIFT={
     {h:'Jumps',x:[['Box Jumps','4 × 4, step down'],['Broad Jumps','4 × 4, stick the landing'],['Pogo Hops','3 × 12, stiff ankles, quick off the floor']]},
     {h:'Main lift · pick one',x:[['Trap Bar Deadlift','4 × 4 heavy, fast on the way up'],['Smith Machine Squat','4 × 5 heavy — if there is no trap bar']]},
     {h:'Strength',x:[['Bulgarian Split Squat','3 × 6 each'],['Dumbbell Romanian Deadlift','3 × 8'],['Hip Thrust','3 × 8'],['Calf Raise Machine','3 × 12 heavy']]},
-    {h:'Core',x:[['Ab roller','3 × 8'],['Dead Bug','3 × 10 each'],['Superman Hold','3 × 20s — the up-beat of the dolphin kick']]},
     {h:'If the rack is taken',x:[['Leg Press','4 × 6 heavy'],['Leg Extension','3 × 12'],['Hamstring Curl Machine','3 × 12']]},
   ]},
   press:{title:'Pull and press',note:'After the morning swim · pull leads, pressing second, the shoulder press stays light. Moderate, not heavy: Monday is a club swim.',blocks:[
     {h:'Pull',x:[['Assisted Pull-ups','3 × 6–8, second go at these this week'],['Lat Pulldown','3 × 10, lighter than the Pull day']]},
     {h:'Press',x:[['Incline Dumbbell Press','3 × 8'],['Pectoral Fly','3 × 12'],['Machine Shoulder Press','3 × 10 light']]},
     {h:'Arms',x:[['Cable Overhead Tricep Extension','3 × 12'],['Tricep Pushdown (Machine)','3 × 12']]},
-    {h:'Core',x:[['Flutter Kicks','3 × 30s, straight legs, kick from the hips'],['Plank Hip Dips','3 × 30s each']]},
+    {h:'Core',x:[['Plank Hip Dips','3 × 30s each']]},
   ]},
   upper:{title:'Upper · light',note:'After the morning swim · the lightest lift of the week on purpose, because Saturday is also volleyball. Rear delts, cuff, arms, core — no legs, no jumps, nothing heavy. Forty-five minutes.',blocks:[
     {h:'Shoulder',x:[['Face Pulls','3 × 15'],['Machine Rear Delt Fly','3 × 15'],['Cable Lateral Raises','3 × 15 light'],['Cable 90/90 External Rotation','3 × 12 light']]},
     {h:'Back',x:[['Single-Arm Dumbbell Row','3 × 10 moderate'],['Scapular Pull-ups','3 × 8, hang and pull the shoulder blades down only']]},
     {h:'Arms',x:[['Hammer Curls','3 × 10'],['Reverse Curls','3 × 12']]},
     {h:'Forearms',x:[['Dumbbell Wrist Curls','3 × 20 light'],['Dumbbell Wrist Extensions','3 × 15 light']]},
-    {h:'Core',x:[['Hollow Body Hold','3 × 30s'],['DB Russian Twists','3 × 20']]},
+    {h:'Core',x:[['DB Russian Twists','3 × 20']]},
   ]},
 };
 // Core on every training day (his ask, 16 Nov 2026): the four lifts end with a core
 // block, and the swim-only days get a ten-minute circuit at home in the evening,
 // logged as one exercise. Rounds are its sets.
 const CORE_CIRCUIT='Core Circuit';
-const CORE_CIRCUIT_TEXT='2 × 4 moves — dead bug 10 each side, side plank 30s each side, Superman hold 20s, hollow body hold 30s';
-function v2Swim(title,note,min){return {title:title,note:note,blocks:[{h:'Pool',x:[['Swimming',(min||90)+' min']]},{h:'Core · at home, evening',x:[[CORE_CIRCUIT,CORE_CIRCUIT_TEXT]]}]};}
+// Morning core at home, every day (his ask, 2 Dec 2026). Replaced the evening circuit on
+// swim-only days and the floor core in the gym; the gym keeps hanging leg raises, carries
+// and the oblique work. Ten minutes, moderate: it comes before swims, so it never goes hard.
+const CORE_CIRCUIT_TEXT='2 × 5 moves — dead bug 10 each side, hollow hold 30s, Superman hold 20s, flutter kicks 30s, ab roller 8';
+const CORE_MORNING_BLOCK={h:'Core · at home, morning',x:[[CORE_CIRCUIT,CORE_CIRCUIT_TEXT]]};
+function v2Swim(title,note,min){return {title:title,note:note,blocks:[{h:'Pool',x:[['Swimming',(min||90)+' min']]}]};}
 function v2SwimThenLift(lift,swimNote){
   const L=V2_LIFT[lift];
   return {title:L.title,note:swimNote+' '+L.note,blocks:[V2_POOL_BLOCK].concat(L.blocks)};
@@ -9838,18 +9841,23 @@ const SESSION_PLAN_V2=POOL_MORNINGS_ONLY?{
   Sat:v2SwimThenLift('upper','Solo swim 08:00 — the 100 pace session.'),
   Sun:v2SwimThenLift('press','Solo swim 08:00 — base, kick and fly.'),
 };
-// Ten minutes of core five minutes after dinner ends, on each swim-only day. Wednesday
+// Ten minutes of core five minutes after waking, every day (was after dinner on swim-only days until 2 Dec 2026). Wednesday
 // and Friday's CO2 table starts as it ends.
 function v2HM(t,add){const m=parseInt(t.slice(0,2))*60+parseInt(t.slice(3,5))+add;return (m<600?'0':'')+Math.floor(m/60)+':'+(m%60<10?'0':'')+(m%60);}
 function v2WithCore(list){
   if(!list||list.some(function(it){return it.k==='core';}))return list;
-  const i=list.findIndex(function(it){return it.k==='together'&&/Dinner/.test(it.l)&&it.e;});
+  const i=list.findIndex(function(it){return it.k==='wake';});
   if(i<0)return list;
-  const st=v2HM(list[i].e,5);
+  const st=v2HM(list[i].t,5);
   const out=list.slice();
-  out.splice(i+1,0,{t:st,e:v2HM(st,10),k:'core',l:'Core · 10 min',n:'at home — dead bug, side plank, Superman, hollow hold'});
+  out.splice(i+1,0,{t:st,e:v2HM(st,10),k:'core',l:'Core · 10 min',n:'at home — dead bug, hollow hold, Superman, flutter kicks, ab roller'});
   return out;
 }
+// Every day opens with the morning core. Copies, not edits: the lift objects are shared.
+Object.keys(SESSION_PLAN_V2).forEach(function(abbr){
+  const p=SESSION_PLAN_V2[abbr];
+  if(p&&!p.blocks.some(function(b){return b===CORE_MORNING_BLOCK;}))SESSION_PLAN_V2[abbr]=Object.assign({},p,{blocks:[CORE_MORNING_BLOCK].concat(p.blocks)});
+});
 Object.keys(SESSION_PLAN_V2).forEach(function(abbr){
   const p=SESSION_PLAN_V2[abbr];
   if(p&&p.blocks.some(function(b){return b.x.some(function(x){return x[0]===CORE_CIRCUIT;});}))DAY_PLAN_V2[abbr]=v2WithCore(DAY_PLAN_V2[abbr]||DAY_PLAN[abbr]);
