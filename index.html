@@ -10071,7 +10071,7 @@ function weightGoalLineHTML(){
 // Days since a timed 50 free that can be compared (not the 33 m pool). null = never.
 function cpDaysSinceTimed50(){
   let last='';
-  (state.swimPractices||[]).forEach(function(p){
+  swimTimedList().forEach(function(p){
     if(p.timedDistance!==50||!p.timedSeconds||p.course==='33 m'||!p.date)return;
     if(p.date>last)last=p.date;
   });
@@ -10160,6 +10160,28 @@ const SWIM_LADDERS=[
 const SWIM_LADDER_NEXT_BY='spring 2027';
 // A time swum long course is brought back to short course before it is compared;
 // a time from the 33 m pool converts to nothing and is left out.
+// Every timed result, not just the one in the Timed fields: a meet row also lists its
+// races in Splits as "RACE LCM · 50 free 27.59 · 50 fly 31.03 · 100 free 1:03.28"
+// (2 Dec 2026 — MEFOB showed only the fly). Parsed races are extra rows here, never
+// written back, and one that repeats the Timed fields is not counted twice.
+function swimTimedList(){
+  const out=[];
+  (state.swimPractices||[]).forEach(function(p){
+    out.push(p);
+    const m=/RACE\s+(LCM|SCM)\s*·(.*)/i.exec(p.splits||'');
+    if(!m)return;
+    const course=m[1].toUpperCase()==='LCM'?'50 m':'25 m';
+    m[2].split('·').forEach(function(part){
+      const r=/^\s*(50|100|200|400)\s+(free|fly|back|breast)\s+(?:(\d+):)?(\d+(?:\.\d+)?)\s*$/i.exec(part);
+      if(!r)return;
+      const dist=Number(r[1]),stroke=r[2][0].toUpperCase()+r[2].slice(1).toLowerCase();
+      const sec=Math.round(((r[3]?Number(r[3])*60:0)+Number(r[4]))*100)/100;
+      if(p.timedDistance===dist&&Math.abs((p.timedSeconds||0)-sec)<0.01&&((p.timedStroke||'Free')===stroke))return;
+      out.push({id:p.id+'#'+dist+stroke,date:p.date,timedDistance:dist,timedSeconds:sec,timedStroke:stroke,course:p.course||course,_race:true});
+    });
+  });
+  return out;
+}
 function v2ScmSeconds(p){
   if(!p.timedDistance||!p.timedSeconds)return null;
   if(p.course==='33 m')return null;
@@ -10172,13 +10194,13 @@ function v2ScmSeconds(p){
 }
 function v2Best(lad){
   let best=null;
-  (state.swimPractices||[]).forEach(function(p){
+  swimTimedList().forEach(function(p){
     if(p.timedDistance!==lad.dist)return;
     const stroke=(SWIM_HAS_STROKE_PROP&&p.timedStroke)||'Free';
     if(stroke!==lad.stroke)return;
     const sec=v2ScmSeconds(p);
     if(sec==null)return;
-    if(!best||sec<best.sec)best={sec:sec,date:p.date};
+    if(!best||sec<best.sec)best={sec:sec,date:p.date,lcm:p.course==='50 m'?p.timedSeconds:null};
   });
   return best;
 }
@@ -10203,7 +10225,7 @@ function v2LadderHTML(){
     if(lad.stroke==='Fly'&&!SWIM_HAS_STROKE_PROP)line='no timed 50 fly on record yet · first rung '+lad.rungs[0].toFixed(1);
     else if(!s.best)line='no timed '+lad.dist+' yet · first rung '+fmtSwimTime(s.next);
     else if(s.done)line='goal hit · '+fmtSwimTime(s.best.sec)+' on '+s.best.date;
-    else line=fmtSwimTime(s.best.sec)+' best · next '+fmtSwimTime(s.next)+' · '+(Math.round((s.best.sec-s.next)*10)/10)+'s to go';
+    else line=fmtSwimTime(s.best.sec)+' best'+(s.best.lcm?' (from '+(s.best.lcm<60?s.best.lcm.toFixed(2):Math.floor(s.best.lcm/60)+':'+('0'+(s.best.lcm%60).toFixed(2)).slice(-5))+' long course)':'')+' · next '+fmtSwimTime(s.next)+' · '+(Math.round((s.best.sec-s.next)*10)/10)+'s to go';
     let dots='';
     lad.rungs.forEach(function(r,i){
       let col='var(--text-faint)';
@@ -11868,7 +11890,7 @@ function fcRows(head,rows){
 // seconds the way real improvement does, without assuming the goal can be reached.
 function fcSwimPts(dist){
   const out=[];
-  (state.swimPractices||[]).forEach(function(p){
+  swimTimedList().forEach(function(p){
     if(p.timedDistance!==dist||!p.date)return;
     if(((SWIM_HAS_STROKE_PROP&&p.timedStroke)||'Free')!=='Free')return;
     const sec=v2ScmSeconds(p);
@@ -14958,7 +14980,7 @@ function swimGoalLine(){
 }
 function swimBests(){
   const best={};
-  (state.swimPractices||[]).forEach(p=>{
+  swimTimedList().forEach(p=>{
     if(!p.timedDistance||!p.timedSeconds)return;
     const d=p.timedDistance;
     // A row that says which pool it was swum in is brought back to 25 m first; a
