@@ -324,7 +324,7 @@ function esc(s){return String(s||"").replace(/\\/g,"\\\\").replace(/;/g,"\\;").r
 function hhmm(t){return t.replace(":","")+"00";}
 function uid(parts){return parts.join("-").toLowerCase().replace(/[^a-z0-9-]+/g,"")+"@grind";}
 
-function vevent({date,t,e,l,n,alarm,rrule,id}){
+function vevent({date,t,e,l,n,alarm,rrule,id,exdates}){
   const out=[
     "BEGIN:VEVENT",
     `UID:${uid(id)}`,
@@ -334,6 +334,7 @@ function vevent({date,t,e,l,n,alarm,rrule,id}){
     `SUMMARY:${esc(l)}`,
   ];
   if(rrule)out.push(`RRULE:${rrule}`);
+  if(exdates&&exdates.length)out.push(`EXDATE;TZID=${TZ}:${exdates.map(d=>d+"T"+hhmm(t)).join(",")}`);
   if(n)out.push(`DESCRIPTION:${esc(n)}`);
   if(alarm){
     out.push("BEGIN:VALARM","ACTION:DISPLAY",`DESCRIPTION:${esc(l)}`,`TRIGGER:-PT${alarm}M`,"END:VALARM");
@@ -375,6 +376,17 @@ async function examEvents(){
   }
 }
 
+// Club pauses for exam season (3 Dec 2026: from 15 Dec to about mid-Feb; 14 Feb is a
+// guess). Same window as CLUB_PAUSES in index.html — move both together. The Tue/Thu
+// club practices in it are taken out, and a solo swim stands in, with no alarm.
+const CLUB_PAUSE={from:"2026-12-15",to:"2027-02-14"};
+function pauseDates(byday){
+  const want={TU:2,TH:4}[byday];const out=[];
+  const d=new Date(CLUB_PAUSE.from+"T12:00:00Z"),end=new Date(CLUB_PAUSE.to+"T12:00:00Z");
+  for(;d<=end;d.setUTCDate(d.getUTCDate()+1))if(d.getUTCDay()===want)out.push(d.toISOString().slice(0,10).replace(/-/g,""));
+  return out;
+}
+
 export default async function handler(req,res){
   const lines=[
     "BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//GRIND//Weekly plan//EN","CALSCALE:GREGORIAN","METHOD:PUBLISH",
@@ -391,11 +403,20 @@ export default async function handler(req,res){
   Object.keys(PLAN).forEach(day=>{
     const v2=PLAN_V2[day];
     PLAN[day].forEach((it,i)=>{
+      const club=!POOL_MORNINGS_ONLY&&it.l==="Swim practice"&&(BYDAY[day]==="TU"||BYDAY[day]==="TH");
       lines.push(...vevent({
         date:ANCHOR[day],t:it.t,e:it.e,l:it.l,n:it.n,alarm:it.alarm,
         rrule:`FREQ=WEEKLY;BYDAY=${BYDAY[day]};UNTIL=${v2?V2_UNTIL:untilFor(it)}`,
-        id:["w",day,i,it.l],
+        id:["w",day,i,it.l],exdates:club?pauseDates(BYDAY[day]):null,
       }));
+      if(club){
+        lines.push(...vevent({
+          date:pauseDates(BYDAY[day])[0],t:"08:00",e:"09:30",l:"Swim · solo",
+          n:"Club is paused for exams. "+(BYDAY[day]==="TU"?"Aerobic and technique":"Base, kick and fly")+" — pick it from Solo sessions · any time the pool is open",
+          rrule:`FREQ=WEEKLY;BYDAY=${BYDAY[day]};UNTIL=${CLUB_PAUSE.to.replace(/-/g,"")}T235959Z`,
+          id:["pause",day,"solo"],
+        }));
+      }
     });
     if(v2)v2.forEach((it,i)=>{
       lines.push(...vevent({
