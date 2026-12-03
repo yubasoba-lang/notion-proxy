@@ -9906,7 +9906,7 @@ if(TRAIN_V2){
 // 30 km a week is his stated long-term figure; it is the far end of this table, not
 // something the first year reaches. Phase edges are Mondays; exam weeks sit in Base.
 const SEASON=[
-  {k:'base', label:'Base',   from:'2026-11-22',to:'2027-02-07',km:[14,22],lactate:false},   // 14→22 from 3 Dec 2026: he finishes sessions in 45–60 min and asked for more   // raised again 26 Nov 2026: he swims 2–3 km a session and wants more (was 10→18, before that 10→15)
+  {k:'base', label:'Base',   from:'2026-11-22',to:'2027-02-07',km:[17,22],lactate:false},   // 17→22 from 3 Dec 2026 (he asked to bump the sets again; was 14→22 earlier the same day): he finishes sessions in 45–60 min and asked for more   // raised again 26 Nov 2026: he swims 2–3 km a session and wants more (was 10→18, before that 10→15)
   // The spring meet moved to Sat 17 Apr 2027 (was planned as 9 May), so build is seven
   // weeks and the race phase ends on the meet weekend.
   {k:'build',label:'Build',  from:'2027-02-08',to:'2027-03-28',km:[22,24],lactate:true},   // starts at 22 to follow the faster base (was 20→24)    // was 18→22, before that 15→20
@@ -9932,7 +9932,7 @@ const SEASON=[
 // the target climbs back 2.5 km a week instead of jumping to where the ramp had got to.
 // The 2027 dates are an estimate of the summer exam period — move them when it is known.
 const EXAM_HOLDS=[
-  {from:'2026-11-22',to:'2026-12-20',km:14,why:'December exams'},   // was 11; raised with the ramp 26 Nov 2026 — same pool time, less wall time
+  {from:'2026-11-22',to:'2026-12-20',km:17.5,why:'December exams'},   // 17.5 from 3 Dec 2026: he asked to bump the sets in exam season (was 14); was 11; raised with the ramp 26 Nov 2026 — same pool time, less wall time
   {from:'2027-05-24',to:'2027-07-11',km:15,why:'summer exams'},
 ];
 const EXAM_HOLD_BACK_KM=2.5;
@@ -10395,7 +10395,7 @@ function v2Budget(tag,ds){
 // 3400 m is what fits in 90 minutes. A session that would go past it hands what it
 // cannot hold to the sessions still under it, in their shares (until 26 Nov 2026 the
 // overflow was simply lost, so the week topped out near 16.6 km whatever the target).
-const V2_SESSION_MAX=3400;
+const V2_SESSION_MAX=4000;   // 4000 from 3 Dec 2026 (about 100 min): he finishes 3400 m in 45–60 min (was 3400)
 // The speed day stays short whatever the week holds: sprints are trained fresh.
 const V2_TAG_MAX={v2speed:2000};
 function v2TagMax(k){return V2_TAG_MAX[k]||V2_SESSION_MAX;}
