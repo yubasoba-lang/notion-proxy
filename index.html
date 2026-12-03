@@ -9210,7 +9210,7 @@ function widgetSwimPlanned(ds){
     if(w&&/swim/i.test(w.sub))return V2_CLUB_M;
     return 0;
   }
-  const tag=SOLO_DAY_ROLE[abbr];
+  const tag=soloRole(abbr,ds);
   if(tag){
     let m=0;
     try{m=v2Session(tag,ds).full;}catch(_){m=0;}
@@ -9654,6 +9654,18 @@ const SOLO_DAY_ROLE=POOL_MORNINGS_ONLY
   ?{Tue:'v2speed',Wed:'v2aer',Sat:'v2pace',Sun:'v2base'}
   :{Mon:'v2speed',Wed:'v2aer',Sat:'v2pace',Sun:'v2base'};
 const GYM_ONLY_DAY=POOL_MORNINGS_ONLY?'Thu':'Fri';
+// Club pauses for exam season (his word, 3 Dec 2026: from 15 Dec to "mid-Feb or something";
+// the restart date is unknown, so 14 Feb is a guess — move it when he knows). While it is
+// paused, Tuesday and Thursday are solo days: a second aerobic session and a second base.
+const CLUB_PAUSES=[{from:'2026-12-15',to:'2027-02-14'}];
+const CLUB_PAUSE_ROLE={Tue:'v2aer',Thu:'v2base'};
+function clubPaused(ds){return CLUB_PAUSES.some(function(p){return ds>=p.from&&ds<=p.to;});}
+// The solo session on date ds, or undefined. Every reader with a date goes through this.
+function soloRole(abbr,ds){
+  if(SOLO_DAY_ROLE[abbr])return SOLO_DAY_ROLE[abbr];
+  if(!POOL_MORNINGS_ONLY&&ds&&clubPaused(ds))return CLUB_PAUSE_ROLE[abbr];
+  return undefined;
+}
 
 // Tue and Wed were checked against the timetable: out of the water 07:45, forty
 // minutes to campus, and the first class either day is 09:30 (Pharmacology lecture
@@ -9870,6 +9882,20 @@ if(TRAIN_V2){
   WORKOUT_WEEK.splice(0,WORKOUT_WEEK.length,...wkV2);
   Object.assign(DAY_PLAN,DAY_PLAN_V2);
   Object.assign(SESSION_PLAN,SESSION_PLAN_V2);
+  // While club is paused, Tuesday and Thursday read as the solo days they are this week.
+  if(!POOL_MORNINGS_ONLY&&clubPaused(localToday())){
+    [['Tue','aerobic and technique'],['Thu','base, kick and fly']].forEach(function(p){
+      const abbr=p[0],what=p[1];
+      const sp=SESSION_PLAN[abbr];
+      if(sp)SESSION_PLAN[abbr]=Object.assign({},sp,{title:'Swim · solo',note:'Club is paused for exams — solo '+what+'. Pick it from Solo sessions',
+        blocks:sp.blocks.map(function(b){return b.h==='Pool'?{h:'Pool',x:[['Swimming','60 to 90 min']]}:b;})});
+      const w=WORKOUT_WEEK.find(function(x){return x.abbr===abbr;});
+      if(w)w.sub='Swim · solo, '+what+' (club paused)';
+      if(DAY_PLAN[abbr])DAY_PLAN[abbr]=DAY_PLAN[abbr].map(function(it){
+        return it.k==='swim'?Object.assign({},it,{l:'Swim · solo',n:'club is paused — '+what+' · any time the pool is open · log it after'}):it;
+      });
+    });
+  }
 }
 
 // ── Season ───────────────────────────────────────────────────────────────────
@@ -9880,10 +9906,10 @@ if(TRAIN_V2){
 // 30 km a week is his stated long-term figure; it is the far end of this table, not
 // something the first year reaches. Phase edges are Mondays; exam weeks sit in Base.
 const SEASON=[
-  {k:'base', label:'Base',   from:'2026-11-22',to:'2027-02-07',km:[14,20],lactate:false},   // raised again 26 Nov 2026: he swims 2–3 km a session and wants more (was 10→18, before that 10→15)
+  {k:'base', label:'Base',   from:'2026-11-22',to:'2027-02-07',km:[14,22],lactate:false},   // 14→22 from 3 Dec 2026: he finishes sessions in 45–60 min and asked for more   // raised again 26 Nov 2026: he swims 2–3 km a session and wants more (was 10→18, before that 10→15)
   // The spring meet moved to Sat 17 Apr 2027 (was planned as 9 May), so build is seven
   // weeks and the race phase ends on the meet weekend.
-  {k:'build',label:'Build',  from:'2027-02-08',to:'2027-03-28',km:[20,24],lactate:true},    // was 18→22, before that 15→20
+  {k:'build',label:'Build',  from:'2027-02-08',to:'2027-03-28',km:[22,24],lactate:true},   // starts at 22 to follow the faster base (was 20→24)    // was 18→22, before that 15→20
   {k:'race', label:'Race',   from:'2027-03-29',to:'2027-04-18',km:[15,10],lactate:true,taper:true},
   {k:'base', label:'Base 2', from:'2027-04-19',to:'2027-08-01',km:[16,22],lactate:false},
   // Held at 22 into MEFOB 2027: "22 km of quality. More only if you swim 4 km per
@@ -10352,6 +10378,14 @@ function v2Budget(tag,ds){
     }else if(v>0&&!s.deload&&!s.taper&&!s.hold)km=adaptNextKm(day,s);
     if(v<0)mult=1+0.1*v;
   }
+  // Club paused: no club metres, and the week's target is shared by six solo sessions.
+  // Aerobic and base run twice, so each of those sessions takes half its tag's share.
+  if(!POOL_MORNINGS_ONLY&&clubPaused(ds||localToday())){
+    const floor6=floorSum+V2_FLOOR.v2aer+V2_FLOOR.v2base;
+    const per=v2SharedSix(Math.max(0,km*1000-floor6));
+    const ease6=(s.deload||s.taper)?0.85:1;
+    return Math.min(v2TagMax(tag),Math.round(per[tag]*ease6*mult/50)*50);
+  }
   const extra=Math.max(0,km*1000-2*V2_CLUB_M-floorSum);
   // A deload or taper week goes under the floor on purpose: the warm-up and the easy
   // swimming shrink, the main set does not.
@@ -10377,6 +10411,27 @@ function v2Shared(extra){
       out[k]+=left*V2_SHARE[k]/sh;
       const mx=v2TagMax(k);
       if(out[k]>=mx){spill+=out[k]-mx;out[k]=mx;delete open[k];}
+    });
+    left=spill;
+  }
+  return out;
+}
+// Six solo sessions (club paused): aerobic and base run twice, each run taking half its
+// tag's share. Same ceilings and the same hand-on of overflow as v2Shared. Returns the
+// size of ONE session of each tag.
+function v2SharedSix(extra){
+  const runs={v2speed:1,v2aer:2,v2pace:1,v2base:2};
+  const out={},open={};
+  Object.keys(V2_FLOOR).forEach(function(k){out[k]=V2_FLOOR[k];open[k]=true;});
+  let left=extra;
+  for(let pass=0;pass<6&&left>0.5;pass++){
+    let sh=0;Object.keys(open).forEach(function(k){sh+=V2_SHARE[k];});
+    if(!sh)break;
+    let spill=0;
+    Object.keys(open).forEach(function(k){
+      out[k]+=left*V2_SHARE[k]/sh/runs[k];
+      const mx=v2TagMax(k);
+      if(out[k]>=mx){spill+=(out[k]-mx)*runs[k];out[k]=mx;delete open[k];}
     });
     left=spill;
   }
@@ -10599,7 +10654,7 @@ function v2SuggestIdx(){
   const order=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
   let i=order.indexOf(WEEK_ABBR[new Date().getDay()]);
   for(let g2=0;g2<7;g2++){
-    const tag=SOLO_DAY_ROLE[order[(i+g2)%7]];
+    const tag=soloRole(order[(i+g2)%7],v2AddDays(localToday(),g2));
     if(tag)return {idx:SOLO_V2.findIndex(function(v){return v.tag===tag;}),day:order[(i+g2)%7],today:g2===0};
   }
   return {idx:0,day:order[i],today:true};
@@ -11107,7 +11162,7 @@ const ADAPT_EASY_KEEP=/Pull-ups|External Rotation|Face Pulls|Rear Delt|Archer/;
 // What on day d an easy day would make easier: {swim: tag or null, lift: key or null}.
 function adaptEasyParts(d){
   const abbr=WEEK_ABBR[new Date(d+'T12:00:00').getDay()];
-  const role=SOLO_DAY_ROLE[abbr];
+  const role=soloRole(abbr,d);
   const lift=adaptLiftTag(abbr);
   return {swim:ADAPT_EASY_SWIMS.indexOf(role)>=0?role:null,lift:ADAPT_EASY_LIFTS.indexOf(lift)>=0?lift:null};
 }
@@ -11231,7 +11286,7 @@ function adaptCompute(data,today){
     if(oldest){
       let d=oldest>start?oldest:start;
       for(let guardN=0;d<today&&guardN<800;guardN++,d=v2AddDays(d,1)){
-        if(SOLO_DAY_ROLE[WEEK_ABBR[new Date(d+'T12:00:00').getDay()]]!==tag)continue;
+        if(soloRole(WEEK_ABBR[new Date(d+'T12:00:00').getDay()],d)!==tag)continue;
         if(anyDates[d]||easySet[d]===tag||weeksWith[v2WeekStart(d)])continue;
         const s=seasonWeek(d);
         if(s.deload||s.taper)continue;
@@ -12707,7 +12762,7 @@ function watchWeekEvents(from){
   let d=from||localToday();
   for(let k=0;k<7;k++){
     if(d>=TRAINING_V2_START){
-      const tag=SOLO_DAY_ROLE[WEEK_ABBR[new Date(d+'T12:00:00').getDay()]];
+      const tag=soloRole(WEEK_ABBR[new Date(d+'T12:00:00').getDay()],d);
       if(tag){
         const w=v2WorkoutText(tag,d);
         ev.push({external_id:'grind-swim-'+d,date:d,time:'07:00',type:'Swim',name:w.name,description:w.description});
