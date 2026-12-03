@@ -12719,6 +12719,23 @@ function v2IsKick(what){
   const w=String(what||'');
   return /\bkick\b|body dolphin/i.test(w)&&!/push off/i.test(w);   // push-offs surface and swim
 }
+// One technical focus per block, matched on what the step is. First match wins.
+const V2_FOCUS=[
+  [/^max (speed|fly)/i,['explode off the wall, tight streamline','fast hands, still head, no breath','kick hard all the way to the wall']],
+  [/^free at /i,['fast hands, long stroke','no breath on the first three strokes','head still, kick through the finish']],
+  [/^(steady )?free$/i,['long reach, hand enters past your head','high elbow, press the water back','rotate hips with every stroke','low breath, one goggle in the water','four kicks off every wall','head neutral, look at the floor']],
+  [/^easy free$|^easy$|easy, some/i,['relaxed, long glide, count strokes']],
+];
+function v2Focus(what){
+  const w=String(what||'').trim();
+  for(let i=0;i<V2_FOCUS.length;i++)if(V2_FOCUS[i][0].test(w))return V2_FOCUS[i][1];
+  return null;
+}
+function v2FocusCue(what,focus){
+  const head=String(what||'').split(',')[0].trim();
+  const both=v2Cue(head+', '+focus);
+  return both.length<64?both:v2Cue(focus);
+}
 function v2WorkoutText(tag,ds){
   const se=v2Session(tag,ds);
   const out=[];
@@ -12739,6 +12756,20 @@ function v2WorkoutText(tag,ds){
       return;
     }
     const n=it.n||1,cue=v2Cue(it.what);
+    // Swim steps carry one technical focus each; a long repeat is split into blocks so
+    // the focus changes as the set goes on (his ask, 3 Dec 2026). Drills and kick sets
+    // already say what to do and are left alone.
+    const fo=it.d&&!v2IsKick(it.what)?v2Focus(it.what):null;
+    if(fo){
+      const k=Math.max(1,Math.min(fo.length,Math.floor(n/2)||1));
+      for(let b=0;b<k;b++){
+        const reps=Math.floor(n/k)+(b<n%k?1:0);
+        const c=v2FocusCue(it.what,fo[b]);
+        if(reps>1)block([reps+'x','- '+c+' '+it.d+'mtr','- '+(it.rest||15)+'s rest']);
+        else block(['- '+c+' '+it.d+'mtr']);
+      }
+      return;
+    }
     if(!it.d){                                   // timed, e.g. 4 × 20 s vertical kick
       const sec=parseInt((it.head||'').replace(/^\d+\s*×\s*/,''))||20;
       block([n+'x','- '+cue+' '+sec+'s','- '+(it.rest||20)+'s rest']);
