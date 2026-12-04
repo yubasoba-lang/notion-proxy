@@ -3505,6 +3505,7 @@ const SPLIT_START='2026-09-11';
 const FRI_TRAINING_START='2026-10-02';   // Friday was a rest day before this
 function dayKind(ds){
   const abbr=WEEK_ABBR[new Date(ds+'T12:00:00').getDay()];
+  if(typeof offDay==='function'&&offDay(ds))return 'rest';   // marked sick or exam
   if(ds<SPLIT_START)return abbr==='Sun'?'rest':'required';
   if(abbr==='Fri'&&ds<FRI_TRAINING_START)return 'rest';
   // v2: the one gym-only day is a full rest day in a deload week.
@@ -10999,13 +11000,20 @@ function adaptData(){
   if(!Array.isArray(t.c))t.c=[];
   if(!Array.isArray(t.o))t.o=[];
   if(!Array.isArray(t.m))t.m=[];
+  if(!Array.isArray(t.x))t.x=[];
   return t;
 }
 // Union of two copies, the first one winning where both hold the same check.
 function adaptMerge(a,b){
-  const out={v:1,c:[],o:[],m:[]},seen={};
+  const out={v:1,c:[],o:[],m:[],x:[]},seen={};
   [a,b].forEach(function(src){
     if(!src)return;
+    (src.x||[]).forEach(function(x){
+      if(!x||!x.d)return;
+      const k='x|'+x.d+'|'+x.t;
+      if(seen[k])return;
+      seen[k]=1;out.x.push(x);
+    });
     (src.c||[]).forEach(function(x){
       if(!x||!x.d)return;
       const k=x.d+'|'+x.k+'|'+x.s;
@@ -11023,9 +11031,55 @@ function adaptMerge(a,b){
   out.c.sort(function(x,y){if(x.d!==y.d)return x.d<y.d?-1:1;return (x.t||0)-(y.t||0);});
   out.o.sort();
   out.m.sort(function(x,y){return (x.t||0)-(y.t||0);});
+  out.x.sort(function(x,y){return (x.t||0)-(y.t||0);});
   return out;
 }
-function adaptCount(t){return t?((t.c||[]).length+(t.o||[]).length+(t.m||[]).length):0;}
+function adaptCount(t){return t?((t.c||[]).length+(t.o||[]).length+(t.m||[]).length+(t.x||[]).length):0;}
+// ── Sick / exam days (his ask, 4 Dec 2026) ───────────────────────────────────
+// A day marked sick or exam is a planned rest: the streak, the morning catch-up, her
+// "you skipped" line and the adaptive loop all read it as rest, not as a miss. Entries
+// are only ever added (so two devices merge); the newest one for a day wins, and an
+// entry with w:'' clears the day.
+const OFF_KINDS={sick:'Sick',exam:'Exam'};
+function offDay(ds){
+  let w='',t=-1;
+  const xs=(state.trainChecks&&state.trainChecks.x)||[];
+  xs.forEach(function(x){if(x&&x.d===ds&&(x.t||0)>=t){t=x.t||0;w=x.w||'';}});
+  return (w==='sick'||w==='exam')?w:null;   // no OFF_KINDS here: dayKind can run before it exists
+}
+async function setOffDay(w,ds){
+  const d=ds||localToday();
+  adaptData().x.push({d:d,w:w||'',t:Date.now()});
+  try{localStorage.setItem(ADAPT_CFG,JSON.stringify(state.trainChecks));}catch(_){}
+  if(typeof adaptBump==='function')adaptBump();
+  if(typeof renderWorkout==='function'&&currentTab==='workout')renderWorkout();
+  showToast(w?OFF_KINDS[w]+' day · counted as rest':'Back to the normal plan',2500);
+  try{await saveTrainChecks();}catch(e){warn('setOffDay',e);showToast('Saved on this phone only: '+e.message,4000);}
+}
+function offCardHTML(){
+  if(!ADAPT_ON)return '';
+  const today=localToday();
+  const abbr=WEEK_ABBR[new Date(today+'T12:00:00').getDay()];
+  const w=offDay(today);
+  const box='margin:14px 16px 0;padding:12px 14px;border:1px solid var(--border);border-radius:10px';
+  const btn='flex:1;padding:9px 0;font-size:11px;letter-spacing:0.08em;background:transparent;border:1px solid var(--border);border-radius:8px;color:var(--text-hi)';
+  if(!w){
+    if(dayKind(today)!=='required')return '';
+    return '<div style="'+box+';display:flex;gap:8px">'
+      +'<button style="'+btn+'" onclick="setOffDay(\'sick\')">🤒 SICK TODAY</button>'
+      +'<button style="'+btn+'" onclick="setOffDay(\'exam\')">📚 EXAM DAY</button></div>';
+  }
+  const lines=w==='sick'
+    ?['<b>Neck check.</b> Only above the neck (runny nose, sore throat): easy swim or main lift only, stop if you feel worse after 10 min.',
+      'Fever, aches, chest or stomach: no training. Sleep, fluids.',
+      'Back after a fever: 24 h fever-free, then one easy day for every day you were ill.']
+    :['<b>Minimum version, or nothing.</b> Swim: warm-up, underwater block, one short main set — 30 min. Gym: main lift, 2–3 sets, not to failure.',
+      'Nothing heavy in the hours before the exam. Sleep comes first.'];
+  return '<div style="'+box+'">'
+    +'<div style="font-size:9px;font-weight:700;letter-spacing:0.18em;color:var(--text-dim)">'+(w==='sick'?'SICK DAY':'EXAM DAY')+' · COUNTS AS REST</div>'
+    +lines.map(function(l){return '<div style="font-size:12px;line-height:1.55;color:var(--text-hi);margin-top:6px">'+l+'</div>';}).join('')
+    +'<button style="'+btn+';margin-top:10px;width:100%" onclick="setOffDay(\'\')">UNDO</button></div>';
+}
 // g.text() reads only the first 1900-character chunk; this row outgrows one chunk.
 function adaptRowJSON(row){
   try{
@@ -11287,7 +11341,7 @@ function adaptCompute(data,today){
       let d=oldest>start?oldest:start;
       for(let guardN=0;d<today&&guardN<800;guardN++,d=v2AddDays(d,1)){
         if(soloRole(WEEK_ABBR[new Date(d+'T12:00:00').getDay()],d)!==tag)continue;
-        if(anyDates[d]||easySet[d]===tag||weeksWith[v2WeekStart(d)])continue;
+        if(anyDates[d]||easySet[d]===tag||weeksWith[v2WeekStart(d)]||offDay(d))continue;
         const s=seasonWeek(d);
         if(s.deload||s.taper)continue;
         ev.push({d:d,t:0,cls:'missed'});
@@ -15577,7 +15631,7 @@ function renderWorkout(){
       </div>`;
     }
 
-    workoutPanelHTML=sessionPlanCardHTML()+co2CardHTML()+swimCardHTML()+html;
+    workoutPanelHTML=offCardHTML()+sessionPlanCardHTML()+co2CardHTML()+swimCardHTML()+html;
   }
 
   // ── Body Map sub-tab ──
