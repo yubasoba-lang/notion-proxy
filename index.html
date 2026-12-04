@@ -5475,6 +5475,7 @@ async function refresh(force=true){
   if(currentTab==='exams'){if(!skip){await loadExams();await loadTopicProgress();await loadLectures();syncLectureRows();}else if(!Object.keys(state.topicProgress).length){loadTopicProgress().then(()=>renderExams());}  _markTabLoaded('exams');renderExams();}
   if(currentTab==='study'){if(!skip)await loadSessions();_markTabLoaded('study');renderStudyLog();}
   if(!skip)watchImportSwims().catch(function(e){warn('watchImportSwims',e);});
+  if(!skip&&ADAPT_ON)watchImportStrength().catch(function(e){warn('watchImportStrength',e);});
   if(!skip&&currentTab!=='home')saveTabSnapshot(currentTab);   // next launch opens this tab instantly
   setSyncBusy(false);
 }
@@ -12719,6 +12720,56 @@ async function swimDataRender(){
     if(el2)el2.innerHTML=swimDataHTML(swimDataCompute(d.sums,d.well));
   }catch(e){warn('swimDataRender',e);const el2=document.getElementById('swimDataCard');if(el2)el2.innerHTML='';}
   finally{_swimDataBusy=false;}
+}
+// Strength sessions from the watch (4 Dec 2026). The core workout on the watch is
+// logged as the Core Circuit (rounds = sets) on its day, once, and only when nothing
+// was logged for it by hand. Stretching has no exercise here and is skipped. A gym
+// session's sets are kept (not logged) until his first real one shows how Garmin
+// names his lifts: then GARMIN_LIFT_MAP is filled in from that file, not guessed.
+const WATCH_STRENGTH_KEY='grind_watch_strength';
+const GARMIN_LIFT_MAP={};
+async function watchImportStrength(force){
+  let mem={};
+  try{mem=JSON.parse(localStorage.getItem(WATCH_STRENGTH_KEY)||'{}')||{};}catch(_){}
+  if(!force&&mem.at&&Date.now()-mem.at<20*60*1000)return {skipped:'recent'};
+  if(!state.workoutDaysLoaded)return {skipped:'log not loaded'};   // cannot tell what is already logged
+  mem.at=Date.now();mem.done=mem.done||{};mem.kept=mem.kept||{};
+  const save=function(){try{localStorage.setItem(WATCH_STRENGTH_KEY,JSON.stringify(mem));}catch(_){}};
+  save();
+  const to=localToday(),d0=new Date(to+'T12:00:00');d0.setDate(d0.getDate()-3);
+  const acts=await (await fetch('/api/intervals?a=acts&from='+localDay(d0)+'&to='+to)).json();
+  if(!Array.isArray(acts))return {error:(acts&&acts.error)||'no list'};
+  let n=0;
+  for(const act of acts){
+    if(act.type!=='WeightTraining'||mem.done[act.id])continue;
+    const date=String(act.start||'').slice(0,10);
+    const nm=String(act.name||'');
+    if(/stretch|mobility|yoga/i.test(nm)){mem.done[act.id]='stretch';continue;}
+    const sum=await (await fetch('/api/intervals?a=strength&id='+encodeURIComponent(act.id))).json();
+    if(!sum||!sum.ok)continue;
+    if(/\bab\b|abs|core/i.test(nm)){
+      const names=(state.workoutNamesByDay||{})[date];
+      if(names&&names.has&&names.has(CORE_CIRCUIT)){mem.done[act.id]='by hand';continue;}
+      try{
+        if(!state.exercises?.length)await loadExercises();
+        const ex=(state.exercises||[]).find(function(e){return e.name===CORE_CIRCUIT;});
+        if(!ex)throw new Error('no Core Circuit in the library');
+        const per={};(sum.sets||[]).forEach(function(x){const k=x.cat+'|'+x.sub;per[k]=(per[k]||0)+1;});
+        const rounds=Math.max(1,Math.max.apply(null,Object.values(per).concat([1])));
+        const last=state.lastSets&&state.lastSets[CORE_CIRCUIT];
+        await _logExercise(ex,rounds,(last&&last.reps)||1,0,date);
+        mem.done[act.id]='core';n++;
+        showToast('Core from the watch · '+rounds+' rounds',3000);
+      }catch(e){warn('watchImportStrength core',e);}
+      continue;
+    }
+    // A gym session: keep its sets for the lift map, log nothing yet.
+    mem.kept[act.id]={date:date,name:nm,minutes:sum.minutes,sets:sum.sets};
+    mem.done[act.id]='kept';
+  }
+  save();
+  if(n&&currentTab==='workout')renderWorkout();
+  return {imported:n};
 }
 async function watchImportSwims(force){
   let mem={};
