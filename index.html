@@ -12727,7 +12727,64 @@ async function swimDataRender(){
 // session's sets are kept (not logged) until his first real one shows how Garmin
 // names his lifts: then GARMIN_LIFT_MAP is filled in from that file, not guessed.
 const WATCH_STRENGTH_KEY='grind_watch_strength';
-const GARMIN_LIFT_MAP={};
+// Garmin's exercise (category|subtype) → his GRIND exercise. Read from his first watch
+// pull session, Fri 4 Dec 2026 ("Friday - Pull • Strength"), set by set against the
+// Pull day's order; add lines here as new lifts appear on the watch.
+const GARMIN_LIFT_MAP={
+  'pull_up|42':'Assisted Pull-ups',            // 4 × 5 at 33–35 kg of assist
+  'pull_up|20':'Straight-Arm Cable Pulldown',  // 3 × 12–13
+  'pull_up|13':'Lat Pulldown',                 // 4 × 6 at 50 kg
+  'row|18':'Cable Seated Row',
+  'row|24':'Single-Arm Dumbbell Row',
+  'triceps_extension|39':'Cable Tricep Rope Pushdowns',
+  'row|5':'Face Pulls',
+  'shoulder_stability|4':'Cable External Rotation',
+  'leg_raise|1':'Hanging Leg Raises',
+  'carry|7':'Dumbbell Farmer Carries',
+  'plank|66':'Side Plank',
+};
+// One log row per exercise: the sets the watch counted, at the heaviest weight (the
+// least assist on an assisted lift), with the reps done at that weight. A set with no
+// reps that lasted under 20 s was skipped on the watch (he tapped through the core
+// block on 4 Dec 2026 after the morning ab session) and is dropped; a lift left with
+// no sets is not logged. A timed set (20 s or more, no reps) counts, with its reps
+// taken from the last log or the plan.
+function watchLiftRows(sets){
+  const by={},order=[],unmapped={};
+  (sets||[]).forEach(function(x){
+    const name=GARMIN_LIFT_MAP[x.cat+'|'+x.sub];
+    if(!name){if(x.cat&&x.cat!=='unknown')unmapped[x.cat+'|'+x.sub]=1;return;}
+    if(!(x.reps>0)&&(x.s||0)<20)return;                           // skipped on the watch
+    if(!by[name]){by[name]=[];order.push(name);}
+    by[name].push(x);
+  });
+  const rows=order.map(function(name){
+    let xs=by[name];
+    if(xs.some(function(x){return x.reps>0;}))xs=xs.filter(function(x){return x.reps>0;});
+    const ws=xs.map(function(x){return x.kg||0;});
+    const w=isAssisted(name)?Math.min.apply(null,ws):Math.max.apply(null,ws);
+    const at=xs.filter(function(x){return (x.kg||0)===w&&x.reps>0;}).map(function(x){return x.reps;}).sort(function(a,b){return a-b;});
+    const reps=at.length?at[Math.floor((at.length-1)/2)]:0;
+    return {name:name,sets:xs.length,reps:reps,kg:Math.round(w*10)/10};
+  });
+  return {rows:rows,unmapped:Object.keys(unmapped)};
+}
+async function watchLogLifts(date,sets){
+  const r=watchLiftRows(sets);
+  const names=(state.workoutNamesByDay||{})[date];
+  if(!state.exercises?.length)await loadExercises();
+  let n=0;
+  for(const row of r.rows){
+    if(names&&names.has&&names.has(row.name))continue;              // logged by hand
+    const ex=(state.exercises||[]).find(function(e){return e.name===row.name;});
+    if(!ex)continue;
+    let reps=row.reps;
+    if(!reps){const last=state.lastSets&&state.lastSets[row.name];reps=(last&&last.reps)||(planPrescription(sessionSetsFor(row.name,WEEK_ABBR[new Date(date+'T12:00:00').getDay()]))||{}).reps||10;}
+    await _logExercise(ex,row.sets,reps,row.kg,date);
+    n++;
+  }
+  return {n:n,unmapped:r.unmapped};
+}
 async function watchImportStrength(force){
   let mem={};
   try{mem=JSON.parse(localStorage.getItem(WATCH_STRENGTH_KEY)||'{}')||{};}catch(_){}
@@ -12741,7 +12798,8 @@ async function watchImportStrength(force){
   if(!Array.isArray(acts))return {error:(acts&&acts.error)||'no list'};
   let n=0;
   for(const act of acts){
-    if(act.type!=='WeightTraining'||mem.done[act.id])continue;
+    // 'kept' was the first version's marker (sets saved, nothing logged): those are read again.
+    if(act.type!=='WeightTraining'||(mem.done[act.id]&&mem.done[act.id]!=='kept'))continue;
     const date=String(act.start||'').slice(0,10);
     const nm=String(act.name||'');
     if(/stretch|mobility|yoga/i.test(nm)){mem.done[act.id]='stretch';continue;}
@@ -12763,9 +12821,14 @@ async function watchImportStrength(force){
       }catch(e){warn('watchImportStrength core',e);}
       continue;
     }
-    // A gym session: keep its sets for the lift map, log nothing yet.
-    mem.kept[act.id]={date:date,name:nm,minutes:sum.minutes,sets:sum.sets};
-    mem.done[act.id]='kept';
+    // A gym session: every lift the map knows is logged; anything it does not know is
+    // kept with the session so it can be added to the map.
+    try{
+      const g=await watchLogLifts(date,sum.sets);
+      if(g.unmapped.length)mem.kept[act.id]={date:date,name:nm,minutes:sum.minutes,unmapped:g.unmapped,sets:sum.sets};
+      mem.done[act.id]='lifts';n+=g.n;
+      showToast('Gym from the watch · '+g.n+' lifts logged'+(g.unmapped.length?' · '+g.unmapped.length+' not recognised':''),3500);
+    }catch(e){warn('watchImportStrength lifts',e);}
   }
   save();
   if(n&&currentTab==='workout')renderWorkout();
