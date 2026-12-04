@@ -1690,7 +1690,7 @@ function localDay(v){
   return out;
 }
 function localToday(){return localDay(new Date());}
-function prevDay(dateStr){return localDay(new Date(new Date(dateStr+'T00:00:00').getTime()-86400000));}
+function prevDay(dateStr){return localDay(new Date(new Date(dateStr+'T12:00:00').getTime()-86400000));}   // noon, not midnight: from midnight a DST night skipped a day (4 Dec 2026)
 
 // A work phase that ended while the app was closed means its session is finished too.
 // Close it in Notion at the moment the phase ended — not now, which would add the time
@@ -3447,6 +3447,7 @@ async function loadWorkoutDays(){
     const cutoff7=localDay(new Date(Date.now()-7*86400000));
     state.workoutDays7=[...allDays].filter(d=>d>=cutoff7).length;
     state.workoutDaysLoaded=true;
+    try{if(streakHistAdd(allDays)&&ADAPT_ON)saveTrainChecks().catch(function(e){warn('streakHist save',e);});}catch(e){warn('streakHist',e);}
   }catch(e){state.workoutDays7=0;state.workoutDaySet=new Set();state.workoutSetsByDay={};state.workoutDaysLoaded=false;}
 }
 // How far back workout days are loaded — also the longest streak that can be counted.
@@ -3524,8 +3525,10 @@ function scheduledWorkoutStreak(endDs){
   const done=state.workoutDaySet||new Set();
   const end=endDs||localToday();
   let n=0,gap=0,ds=end;
-  for(let i=0;i<WORKOUT_DAYS_WINDOW;i++){
-    if(done.has(ds)){n++;gap=0;}
+  // Past the 90 loaded days the kept history answers (see STREAK_HIST_FROM).
+  const span=Math.max(WORKOUT_DAYS_WINDOW,v2DaysBetween(STREAK_HIST_FROM,end)+1);
+  for(let i=0;i<span;i++){
+    if(done.has(ds)||streakHistHas(ds)){n++;gap=0;}
     else if(dayKind(ds)==='rest'){/* a scheduled rest day is not a gap at all */}
     else{gap++;if(gap>=STREAK_GRACE)break;}
     ds=prevDay(ds);
@@ -11033,9 +11036,47 @@ function adaptMerge(a,b){
   out.o.sort();
   out.m.sort(function(x,y){return (x.t||0)-(y.t||0);});
   out.x.sort(function(x,y){return (x.t||0)-(y.t||0);});
+  const h=streakHistOr(a&&a.h,b&&b.h);
+  if(h)out.h=h;
   return out;
 }
-function adaptCount(t){return t?((t.c||[]).length+(t.o||[]).length+(t.m||[]).length+(t.x||[]).length):0;}
+function adaptCount(t){return t?((t.c||[]).length+(t.o||[]).length+(t.m||[]).length+(t.x||[]).length+streakHistN(t.h)):0;}
+// ── Full-length streak (his ask, 4 Dec 2026: count it all the way to Brisbane) ────
+// The workout log is read 90 days back, so the streak could never show more than 90.
+// Every training day ever loaded is also kept as one character in a string from
+// STREAK_HIST_FROM ('1' trained), stored in the synced train_checks row as h. Two
+// phones merge by OR. 2057 days is about 2 KB, which the chunked row already carries.
+const STREAK_HIST_FROM='2026-09-01';
+function streakHistOr(a,b){
+  const x=(a&&a.b)||'',y=(b&&b.b)||'';
+  if(!x&&!y)return null;
+  let out='';
+  for(let i=0;i<Math.max(x.length,y.length);i++)out+=(x[i]==='1'||y[i]==='1')?'1':'0';
+  return {f:STREAK_HIST_FROM,b:out};
+}
+function streakHistN(h){return h&&h.b?(h.b.match(/1/g)||[]).length:0;}
+function streakHistHas(ds){
+  const h=state.trainChecks&&state.trainChecks.h;
+  if(!h||!h.b||ds<STREAK_HIST_FROM)return false;
+  return h.b[v2DaysBetween(STREAK_HIST_FROM,ds)]==='1';
+}
+// Adds the loaded training days; true when anything new went in.
+function streakHistAdd(days){
+  const t=adaptData();
+  let b=(t.h&&t.h.b)||'';
+  const before=b;
+  days.forEach(function(d){
+    if(d<STREAK_HIST_FROM)return;
+    const i=v2DaysBetween(STREAK_HIST_FROM,d);
+    if(i<0||i>20000)return;
+    while(b.length<=i)b+='0';
+    if(b[i]!=='1')b=b.slice(0,i)+'1'+b.slice(i+1);
+  });
+  if(b===before)return false;
+  t.h={f:STREAK_HIST_FROM,b:b};
+  try{localStorage.setItem(ADAPT_CFG,JSON.stringify(state.trainChecks));}catch(_){}
+  return true;
+}
 // ── Sick / exam days (his ask, 4 Dec 2026) ───────────────────────────────────
 // A day marked sick or exam is a planned rest: the streak, the morning catch-up, her
 // "you skipped" line and the adaptive loop all read it as rest, not as a miss. Entries
