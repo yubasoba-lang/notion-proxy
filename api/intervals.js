@@ -88,6 +88,10 @@ export default async function handler(req, res) {
       if (!/^[\w-]{1,40}$/.test(q.id || "")) throw new Error("bad id");
       return res.status(200).json(await swimSummary(q.id));
     }
+    if (req.method === "GET" && q.a === "strength") {
+      if (!/^[\w-]{1,40}$/.test(q.id || "")) throw new Error("bad id");
+      return res.status(200).json(await strengthSummary(q.id));
+    }
     if (req.method === "GET" && q.a === "list") {
       if (!DAY.test(q.from || "") || !DAY.test(q.to || "")) throw new Error("from/to needed");
       const ev = await iv("/events?oldest=" + q.from + "&newest=" + q.to);
@@ -199,4 +203,35 @@ async function swimSummary(id) {
   out.name = (a && a.name) || "";
   out.planned = plan ? plan.name : null;
   return out;
+}
+
+// ── A finished strength session (4 Dec 2026) ─────────────────────────────────
+// The watch writes one "set" message per active set and per rest: Garmin's exercise
+// category and subtype number, reps, weight (kg) and seconds. Only active sets go back.
+export function strengthSets(d) {
+  const one = v => (Array.isArray(v) ? v.find(x => x != null) : v);
+  return (d.sets || []).filter(x => x.set_type === "active").map(x => ({
+    cat: one(x.category) ?? null,
+    sub: one(x.category_subtype) ?? null,
+    reps: x.repetitions || 0,
+    kg: x.weight || 0,
+    s: Math.round(x.duration || 0),
+  }));
+}
+async function strengthSummary(id) {
+  const ar = await fetch("https://intervals.icu/api/v1/activity/" + id, { headers: { Authorization: auth() } });
+  const a = ar.ok ? await ar.json() : null;
+  const r = await fetch("https://intervals.icu/api/v1/activity/" + id + "/file", { headers: { Authorization: auth() } });
+  if (!r.ok) throw new Error("intervals.icu " + r.status);
+  let buf = Buffer.from(await r.arrayBuffer());
+  try { buf = (await import("zlib")).gunzipSync(buf); } catch (_) {}
+  const d = await parseFit(buf);
+  const s = (d.sessions || [])[0] || {};
+  return {
+    ok: true,
+    date: String((a && a.start_date_local) || s.start_time || "").slice(0, 10),
+    name: (a && a.name) || "",
+    minutes: Math.round((s.total_timer_time || 0) / 60),
+    sets: strengthSets(d),
+  };
 }
