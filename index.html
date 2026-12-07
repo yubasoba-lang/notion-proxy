@@ -10030,14 +10030,49 @@ const CP_START={d:'2026-11-15',kg:70};
 // Redrawn 23 Nov 2026 after MEFOB (27.59 LCM in briefs, 2 months back after 8 years
 // out): spring meet 17 Apr at 25.5 / sub-56 / sub-28 fly, the line then runs to the same
 // 2028 finish.
+// Redrawn 7 Dec 2026 at his ask onto the Brisbane plan (Brisbane_plan.html, 2 Dec 2026):
+// long course first, out to the 2032 trials. Every November checkpoint is a long-course
+// race (MEFOB), every April meet short course, so each row carries its course and its
+// times are in that course. The trials line is ~21.6, Japan's LA28 standard (21.64),
+// which he chose over the plan's 21.8. Dates after Feb 2027 are estimates; meet days
+// after 2027 are not known yet. Comparisons run in short course through cpSc().
 const CHECKPOINTS=[
-  {d:'2027-02-07',label:'End of semester 5',f50:26.2,kicks:6,brk:7,km:15,kg:73,pull:'first bodyweight pull-up',pd8:57,lowerX:1.0,med:'Micro II and Pharm I passed in December, nothing carried into spring'},
-  {d:'2027-04-17',label:'Spring meet',f50:25.5,f100:55.9,fly50:27.9,kicks:7,brk:9,km:20,kg:75.5,pull:'bodyweight × 6',pd8:65,lowerX:1.3,med:'25 Apr: half the pathology list done, every slide seen'},
+  {d:'2027-02-07',label:'End of semester 5',course:'SCM',f50:26.5,kicks:6,brk:7,km:15,kg:73,pull:'first bodyweight pull-up',pd8:57,lowerX:1.0,med:'Micro II and Pharm I passed in December, nothing carried into spring'},
+  {d:'2027-04-17',label:'Spring meet',course:'SCM',f50:26.0,f100:59.0,fly50:29.1,kicks:7,brk:9,km:20,kg:75.5,pull:'bodyweight × 6',pd8:65,lowerX:1.3,med:'25 Apr: half the pathology list done, every slide seen'},
   {d:'2027-09-01',label:'End of summer',brk:10,km:22,kg:77,pull:'bodyweight × 10',pd8:70,lowerX:1.5,med:'No exam left from years 1–3'},
-  {d:'2027-11-21',label:'MEFOB 2027',f50:24.6,f100:53.0,fly50:26.9,brk:10,km:22,kg:78,pull:'+5 kg × 5',pd8:74,lowerX:1.6,med:'Every block exam passed in its own block'},
-  {d:'2028-05-07',label:'Spring meet 2028',f50:24.2,f100:51.2,fly50:26.4,brk:10,km:25,kg:80.5,pull:'+10 kg × 5',pd8:80,lowerX:1.75,med:'All year-4 exams passed by June'},
-  {d:'2028-11-19',label:'MEFOB 2028',f50:23.9,f100:49.9,fly50:25.9,brk:10,km:22,kg:82.5,pull:'+15 kg × 5',pd8:80,lowerX:1.75,med:'No exam in the taper week'},
+  {d:'2027-11-21',label:'MEFOB 2027',course:'LCM',f50:26.0,f100:59.5,fly50:28.8,brk:10,km:22,kg:78,pull:'+5 kg × 5',pd8:74,lowerX:1.6,med:'Every block exam passed in its own block'},
+  {d:'2028-04-15',label:'April meet 2028',course:'SCM',f50:24.4,f100:55.7,fly50:26.9,brk:10,km:25,kg:80.5,pull:'+10 kg × 5',pd8:80,lowerX:1.75,med:'All year-4 exams passed by June'},
+  {d:'2028-11-19',label:'MEFOB 2028',course:'LCM',f50:24.5,f100:56.5,fly50:26.7,brk:12,km:22,kg:82.5,pull:'+15 kg × 5',pd8:80,lowerX:1.75,med:'No exam in the taper week'},
+  {d:'2029-04-14',label:'April meet 2029',course:'SCM',f50:23.2,f100:53.2,fly50:25.3,brk:12,km:25,kg:83},
+  {d:'2029-11-18',label:'MEFOB 2029',course:'LCM',f50:23.5,f100:54.5,fly50:25.5,brk:13,km:29,kg:83.5},
+  {d:'2030-04-13',label:'April meet 2030',course:'SCM',f50:22.4,f100:51.5,fly50:24.2,kg:83.5},
+  {d:'2030-10-15',label:'Autumn 2030 · Japan',course:'LCM',f50:22.9,f100:53.0,fly50:24.6,kg:83.5},
+  {d:'2031-10-15',label:'Autumn 2031',course:'LCM',f50:22.3,f100:51.8,fly50:24.0,kg:83.5},
+  {d:'2032-04-01',label:'Japan trials 2032',course:'LCM',f50:21.6,kg:83.5,trials:true},
 ];
+// The Games: swimming in Brisbane from 23 July 2032 (the plan's date).
+const BRISBANE_DAY='2032-07-23';
+const CP_KEY_DIST={f50:50,f100:100,fly50:50};
+// A checkpoint time in short course, which is what every best and fit is kept in.
+function cpSc(c,key){
+  const v=c[key];
+  if(!(v>0))return null;
+  if(c.course!=='LCM')return v;
+  return Math.round((v-(SCM_TO_LCM[CP_KEY_DIST[key]]||0))*10)/10;
+}
+// A short-course time shown in a checkpoint's own course.
+function cpInCourse(c,key,sc){
+  if(c.course!=='LCM')return sc;
+  return Math.round((sc+(SCM_TO_LCM[CP_KEY_DIST[key]]||0))*10)/10;
+}
+function cpTime(c,key){return fmtSwimTime(c[key])+' '+(c.course||'SCM');}
+function cpDaysTo(ds){return Math.max(0,v2DaysBetween(localToday(),ds));}
+// The line under the checkpoint: where it all ends, and how far off that is.
+function cpBrisbaneLine(){
+  const t=cpTrials();
+  return 'Brisbane line · '+cpTime(t,'f50')+' at the '+cpMonth(t.d).replace(/^\w+ /,'spring ')+' trials · '+cpDaysTo(t.d)+' days';
+}
+function cpTrials(){return CHECKPOINTS.filter(function(c){return c.trials;})[0];}
 const CP_MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 function cpMonth(ds){return CP_MONTHS[parseInt(ds.slice(5,7))-1]+' '+ds.slice(0,4);}
 function cpDay(ds){return parseInt(ds.slice(8,10))+' '+cpMonth(ds);}
@@ -10054,19 +10089,20 @@ function cpLadderLine(lad,st){
   const key=CP_LADDER_KEY[lad.k];
   const cps=CHECKPOINTS.filter(function(c){return c[key]>0;});
   if(cps.length<2)return '';
+  const at=function(c){return cpTime(c,key);};
   const day=localToday();
   let prev=null,next=null;
   cps.forEach(function(c){if(c.d<day)prev=c;else if(!next)next=c;});
   const best=st&&st.best?st.best.sec:null;
   let nextTxt='';
-  if(next)nextTxt=fmtSwimTime(next[key])+' by '+cpMonth(next.d);
-  if(prev&&(best===null||best>prev[key])){
-    let t='behind the goal line · '+fmtSwimTime(prev[key])+' was due '+cpMonth(prev.d);
+  if(next)nextTxt=at(next)+' by '+cpMonth(next.d);
+  if(prev&&(best===null||best>cpSc(prev,key))){
+    let t='behind the goal line · '+at(prev)+' was due '+cpMonth(prev.d);
     if(next)t+=' · next '+nextTxt;
     return t;
   }
   if(!next)return 'goal line finished';
-  if(best!==null&&best<=next[key])return 'ahead of the goal line · '+fmtSwimTime(next[key])+' is not due until '+cpMonth(next.d);
+  if(best!==null&&best<=cpSc(next,key))return 'ahead of the goal line · '+at(next)+' is not due until '+cpMonth(next.d);
   const wk=Math.max(0,Math.ceil(v2DaysBetween(day,next.d)/7));
   return 'goal line · '+nextTxt+' · '+wk+' week'+(wk===1?'':'s')+' away';
 }
@@ -10147,30 +10183,37 @@ function cpHomeHTML(){
     if(cpIsOpen()){
       const st=v2LadderState();
       const b50=st.free50.best,b100=st.free100.best;
-      if(c.f50)body+=cpRow('50 free',fmtSwimTime(c.f50),b50?'best '+fmtSwimTime(b50.sec):'no timed 50 yet');
-      if(c.f100)body+=cpRow('100 free',fmtSwimTime(c.f100),b100?'best '+fmtSwimTime(b100.sec):'no timed 100 yet');
-      if(c.fly50)body+=cpRow('50 fly',fmtSwimTime(c.fly50),'');
-      let uw=c.brk+' m off the wall';
+      const bestIn=function(key,b){
+        if(!b)return '';
+        let t='best '+fmtSwimTime(cpInCourse(c,key,b.sec))+' '+(c.course||'SCM');
+        return t;
+      };
+      const bfly=(st.fly50||{}).best;
+      if(c.f50)body+=cpRow('50 free',cpTime(c,'f50'),bestIn('f50',b50)||'no timed 50 yet');
+      if(c.f100)body+=cpRow('100 free',cpTime(c,'f100'),bestIn('f100',b100)||'no timed 100 yet');
+      if(c.fly50)body+=cpRow('50 fly',cpTime(c,'fly50'),bestIn('fly50',bfly));
+      let uw='';
+      if(c.brk)uw=c.brk+' m off the wall';
       if(c.kicks)uw=c.kicks+' kicks · '+uw;
       const held=uwHeldKicks(),bo=uwBreakoutBest();
       let uwNow='nothing logged yet';
       if(held||bo){uwNow=held+' kicks held';if(bo)uwNow+=' · '+bo+' m';}
-      body+=cpRow('Underwater',uw,uwNow);
+      if(uw)body+=cpRow('Underwater',uw,uwNow);
       const sw=seasonWeek(),wm=v2WeekMetres();
       let volNow=(wm.m/1000).toFixed(1)+' of '+sw.km.toFixed(1)+' km this week';
       if(sw.pre)volNow='the weekly target starts on 22 Nov';
-      body+=cpRow('Volume',c.km+' km a week',volNow);
+      if(c.km)body+=cpRow('Volume',c.km+' km a week',volNow);
       const av=weightWeekAvg();
       body+=cpRow('Weight',c.kg+' kg',av?'weekly average '+av.kg+' kg · goal line today '+weightGoalAt()+' kg':'no reading yet · log one in Body');
-      body+=cpRow('Pull-up',c.pull,'');
+      if(c.pull)body+=cpRow('Pull-up',c.pull,'');
       let bw=CP_START.kg;
       if(av)bw=av.kg;
       if(c.pd8){
         const lp=(state.lastSets||{})['Lat Pulldown'];
         body+=cpRow('Lat Pulldown × 8',c.pd8+' kg',lp?'last: '+lp.weight+' kg × '+lp.reps:'');
       }
-      body+=cpRow('Trap bar or Smith squat × 4',c.lowerX+' × bodyweight · '+Math.round(c.lowerX*c.kg)+' kg',Math.round(c.lowerX*bw)+' kg at the weight you are now');
-      body+=cpRow('Exams',c.med,'');
+      if(c.lowerX)body+=cpRow('Trap bar or Smith squat × 4',c.lowerX+' × bodyweight · '+Math.round(c.lowerX*c.kg)+' kg',Math.round(c.lowerX*bw)+' kg at the weight you are now');
+      if(c.med)body+=cpRow('Exams',c.med,'');
       const sl=sleepAvg(7);
       body+=cpRow('Sleep','7 h 45 average',sl===null?'nothing logged this week':sl+' h average, last 7 days');
     }
@@ -10179,6 +10222,8 @@ function cpHomeHTML(){
         '<div style="font-size:9px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--text-dim);margin-bottom:6px">Next checkpoint</div>'+
         '<div style="font-size:15px;color:var(--text-hi)">'+esc(c.label)+'</div>'+
         '<div style="font-size:11px;color:var(--text-dim);margin-top:3px">'+esc(when)+'</div>'+
+        (c.f50?'<div style="font-size:12px;color:var(--gold);margin-top:4px">50 free · '+esc(cpTime(c,'f50'))+'</div>':'')+
+        '<div style="font-size:10px;color:var(--text-faint);margin-top:3px">'+esc(cpBrisbaneLine())+'</div>'+
         (nudge?'<div style="font-size:10px;line-height:1.6;color:var(--gold);margin-top:6px">'+esc(nudge)+'</div>':'')+
       '</div><span style="font-size:18px;color:var(--text-faint)">'+(cpIsOpen()?'⌄':'›')+'</span></div>'+
       (body?'<div style="margin-top:10px">'+body+'</div>':'')+'</div>';
@@ -10966,8 +11011,8 @@ function sprintBenchHTML(){
     }else next=bn.tiers.map(function(t,i){return TIER_NAMES[i].slice(0,3)+' '+t.replace(' cm','');}).join(' · ');
     const cpn=cpNext();
     let cpTxt='';
-    if(bn.k==='pull')cpTxt=cpn.pull+' by '+cpMonth(cpn.d);
-    if(bn.k==='lower')cpTxt=cpn.lowerX+' × bodyweight ('+Math.round(cpn.lowerX*cpn.kg)+' kg) by '+cpMonth(cpn.d);
+    if(bn.k==='pull'&&cpn.pull)cpTxt=cpn.pull+' by '+cpMonth(cpn.d);
+    if(bn.k==='lower'&&cpn.lowerX)cpTxt=cpn.lowerX+' × bodyweight ('+Math.round(cpn.lowerX*cpn.kg)+' kg) by '+cpMonth(cpn.d);
     if(cpTxt)next+=' · checkpoint · '+cpTxt;
     rows+='<div style="padding:7px 0;border-top:1px solid rgba(232,234,240,0.06)">'+
       '<div style="display:flex;justify-content:space-between;gap:10px;font-size:12px"><span style="color:var(--text)">'+esc(bn.label)+'</span><span style="color:'+col+'">'+esc(now)+'</span></div>'+
@@ -12165,10 +12210,14 @@ function fcProxy(label,key,unit){
 function fcSwimOutHTML(){
   const mod=fcSwimMod();
   let h='';
-  [{d:50,goal:23.9,key:'f50',label:'50 free · goal sub-24'},{d:100,goal:49.9,key:'f100',label:'100 free · goal sub-50'}].forEach(function(e){
+  // Goals from the Brisbane line (7 Dec 2026): the trials 50, and the last 100 on the line.
+  // Fits and charts stay in short course; the goals are shown in their own course.
+  const tr=cpTrials(),last100=CHECKPOINTS.filter(function(c){return c.f100>0;}).pop();
+  [{d:50,goal:cpSc(tr,'f50'),goalTxt:cpTime(tr,'f50'),key:'f50',label:'50 free · Brisbane line '+cpTime(tr,'f50')},
+   {d:100,goal:cpSc(last100,'f100'),goalTxt:cpTime(last100,'f100'),key:'f100',label:'100 free · '+cpTime(last100,'f100')+' by '+cpMonth(last100.d)}].forEach(function(e){
     const pts=fcSwimPts(e.d),fit=fcFit(pts);
     h+=fcH(e.label)+fcChip(fcTierChip(fit,'timed swim'),fit.tier);
-    h+=fcChart({pts:pts.map(function(p){return {x:p.x,y:p.sec,conv:p.conv};}),tier:fit.tier,reach:fit.reach,goal:e.goal,x1:fcX('2028-12-31'),
+    h+=fcChart({pts:pts.map(function(p){return {x:p.x,y:p.sec,conv:p.conv};}),tier:fit.tier,reach:fit.reach,goal:e.goal,x1:fcX(tr.d),
       proj:function(x){const v=fcAt(fit,x,mod);if(!v)return null;return {c:Math.exp(v.c),lo:Math.exp(v.lo),hi:Math.exp(v.hi)};},
       fmt:function(v){return fmtSwimTime(Math.round(v*10)/10);},hollow:function(p){return p.conv;}});
     if(fit.tier==='none'){
@@ -12177,16 +12226,16 @@ function fcSwimOutHTML(){
     }else{
       const pm=function(s){return (Math.exp(s*30)-1)*100;};
       h+=fcP('Rate so far: somewhere between '+fcSigned(pm(fit.bLo))+'% and '+fcSigned(pm(fit.bHi))+'% a month'+(fit.tier==='line'?', most likely '+fcSigned(pm(fit.b))+'%':'')+'.');
-      h+=fcP(fcWhenText(fcWhen(fit,Math.log(e.goal),mod,-1))+' for '+fmtSwimTime(e.goal)+'.');
+      h+=fcP(fcWhenText(fcWhen(fit,Math.log(e.goal),mod,-1))+' for '+e.goalTxt+' (about '+fmtSwimTime(e.goal)+' short course).');
     }
     const rows=[];
     CHECKPOINTS.forEach(function(c){
       if(!c[e.key]||c.d<localToday())return;
       const v=fcAt(fit,fcX(c.d),mod);
       let cell='—';
-      if(v)cell=fmtSwimTime(fcR1(Math.exp(v.lo)))+' – '+fmtSwimTime(fcR1(Math.exp(v.hi)));
+      if(v)cell=fmtSwimTime(cpInCourse(c,e.key,fcR1(Math.exp(v.lo))))+' – '+fmtSwimTime(cpInCourse(c,e.key,fcR1(Math.exp(v.hi))));
       else if(fit.tier!=='none')cell='too far out';
-      rows.push([cpMonth(c.d),fmtSwimTime(c[e.key]),cell]);
+      rows.push([cpMonth(c.d),cpTime(c,e.key),cell]);
     });
     h+=fcRows(['By','Goal line','At your rate'],rows);
   });
@@ -12613,7 +12662,7 @@ function renderForecast(){
     '<div style="font-family:\'Bebas Neue\',sans-serif;font-size:30px;letter-spacing:0.06em;color:var(--text-hi);line-height:1;margin-top:12px">FORECAST</div>'+
     '<div style="font-size:11px;line-height:1.7;color:var(--text-dim);margin-top:6px">Where the current rate leads, from what is logged. A shaded band is the honest range; a line appears only once there are enough points to earn one. Dates are windows, never a day.</div>'+
     (state.fcLoading?'<div style="font-size:10px;color:var(--text-faint);margin-top:8px">Loading the logs…</div>':'')+
-    fcSection('Swimming','50 and 100 free · 25 m pool','fcOut-swim',safe(fcSwimOutHTML),safe(fcSwimSliderHTML))+
+    fcSection('Swimming','50 and 100 free · to the Brisbane line','fcOut-swim',safe(fcSwimOutHTML),safe(fcSwimSliderHTML))+
     fcSection('Body','Bodyweight · toward +10 kg','fcOut-body',safe(fcBodyOutHTML),safe(fcBodySliderHTML))+
     fcSection('Strength','The main lifts','fcOut-lift',safe(fcLiftOutHTML),'')+
     fcSection('Study','Hours a week · against the plan','fcOut-study',safe(fcStudyOutHTML),safe(fcStudySliderHTML));
@@ -12653,12 +12702,20 @@ function closeForecast(){
   const el=document.getElementById('forecastPage');
   if(el)el.remove();
 }
+// Days to the 2032 trials and to the Games, for the Home row (his ask, 7 Dec 2026).
+function fcCountdownText(){
+  try{
+    const t=cpTrials();
+    return cpDaysTo(t.d)+' days to the trials · '+cpDaysTo(BRISBANE_DAY)+' days to Brisbane';
+  }catch(_){return '';}
+}
 function forecastHomeHTML(){
   return '<div id="fcHome" class="flat-sec" style="cursor:pointer" onclick="openForecast()">'+
     '<div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><div style="flex:1">'+
       '<div style="font-size:9px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--text-dim);margin-bottom:6px">Forecast</div>'+
       '<div style="font-size:15px;color:var(--text-hi)">Where the current rate leads</div>'+
-      '<div style="font-size:11px;color:var(--text-dim);margin-top:3px">Swim times · bodyweight · lifts · study hours</div>'+
+      '<div style="font-size:12px;color:var(--gold);margin-top:4px">'+esc(fcCountdownText())+'</div>'+
+      '<div style="font-size:11px;color:var(--text-dim);margin-top:3px">Swim times projected to the Brisbane line · bodyweight · lifts · study hours</div>'+
     '</div><span style="font-size:18px;color:var(--text-faint)">›</span></div></div>';
 }
 
