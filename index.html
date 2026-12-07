@@ -10041,17 +10041,20 @@ const CHECKPOINTS=[
   {d:'2027-04-17',label:'Spring meet',course:'SCM',f50:26.0,f100:59.0,fly50:29.1,kicks:7,brk:9,km:20,kg:75.5,pull:'bodyweight × 6',pd8:65,lowerX:1.3,med:'25 Apr: half the pathology list done, every slide seen'},
   {d:'2027-09-01',label:'End of summer',brk:10,km:22,kg:77,pull:'bodyweight × 10',pd8:70,lowerX:1.5,med:'No exam left from years 1–3'},
   {d:'2027-11-21',label:'MEFOB 2027',course:'LCM',f50:26.0,f100:59.5,fly50:28.8,brk:10,km:22,kg:78,pull:'+5 kg × 5',pd8:74,lowerX:1.6,med:'Every block exam passed in its own block'},
-  {d:'2028-04-15',label:'April meet 2028',course:'SCM',f50:24.4,f100:55.7,fly50:26.9,brk:10,km:25,kg:80.5,pull:'+10 kg × 5',pd8:80,lowerX:1.75,med:'All year-4 exams passed by June'},
-  {d:'2028-11-19',label:'MEFOB 2028',course:'LCM',f50:24.5,f100:56.5,fly50:26.7,brk:12,km:22,kg:82.5,pull:'+15 kg × 5',pd8:80,lowerX:1.75,med:'No exam in the taper week'},
-  {d:'2029-04-14',label:'April meet 2029',course:'SCM',f50:23.2,f100:53.2,fly50:25.3,brk:12,km:25,kg:83},
-  {d:'2029-11-18',label:'MEFOB 2029',course:'LCM',f50:23.5,f100:54.5,fly50:25.5,brk:13,km:29,kg:83.5},
-  {d:'2030-04-13',label:'April meet 2030',course:'SCM',f50:22.4,f100:51.5,fly50:24.2,kg:83.5},
-  {d:'2030-10-15',label:'Autumn 2030 · Japan',course:'LCM',f50:22.9,f100:53.0,fly50:24.6,kg:83.5},
-  {d:'2031-10-15',label:'Autumn 2031',course:'LCM',f50:22.3,f100:51.8,fly50:24.0,kg:83.5},
-  {d:'2032-04-01',label:'Japan trials 2032',course:'LCM',f50:21.6,kg:83.5,trials:true},
+  {d:'2028-04-15',label:'April meet 2028',course:'SCM',f50:24.4,f100:55.3,fly50:26.9,brk:10,km:25,kg:80.5,pull:'+10 kg × 5',pd8:80,lowerX:1.75,med:'All year-4 exams passed by June'},
+  {d:'2028-11-19',label:'MEFOB 2028',course:'LCM',f50:24.5,f100:55.9,fly50:26.7,brk:12,km:22,kg:82.5,pull:'+15 kg × 5',pd8:80,lowerX:1.75,med:'No exam in the taper week'},
+  {d:'2029-04-14',label:'April meet 2029',course:'SCM',f50:23.2,f100:52.3,fly50:25.3,brk:12,km:25,kg:83},
+  {d:'2029-11-18',label:'MEFOB 2029',course:'LCM',f50:23.5,f100:53.3,fly50:25.5,brk:13,km:29,kg:83.5},
+  {d:'2030-04-13',label:'April meet 2030',course:'SCM',f50:22.4,f100:50.2,fly50:24.2,kg:83.5},
+  {d:'2030-10-15',label:'Autumn 2030 · Japan',course:'LCM',f50:22.9,f100:51.8,fly50:24.6,kg:83.5},
+  {d:'2031-10-15',label:'Autumn 2031',course:'LCM',f50:22.3,f100:50.2,fly50:24.0,kg:83.5},
+  {d:'2032-04-01',label:'Japan trials 2032',course:'LCM',f50:21.6,f100:48.5,f100stretch:47.6,kg:83.5,trials:true},
 ];
 // The Games: swimming in Brisbane from 23 July 2032 (the plan's date).
 const BRISBANE_DAY='2032-07-23';
+// The 100 line was tightened the same day, at his ask: from 2028 it is the 50 line times
+// a 100/50 ratio that falls from 2.29 (his now) to 2.245 at the trials, so 48.5 LCM there
+// (relay level). 47.6 — Japan's LA28 individual standard was 47.64 — is the stretch.
 const CP_KEY_DIST={f50:50,f100:100,fly50:50};
 // A checkpoint time in short course, which is what every best and fit is kept in.
 function cpSc(c,key){
@@ -10070,7 +10073,10 @@ function cpDaysTo(ds){return Math.max(0,v2DaysBetween(localToday(),ds));}
 // The line under the checkpoint: where it all ends, and how far off that is.
 function cpBrisbaneLine(){
   const t=cpTrials();
-  return 'Brisbane line · '+cpTime(t,'f50')+' at the '+cpMonth(t.d).replace(/^\w+ /,'spring ')+' trials · '+cpDaysTo(t.d)+' days';
+  let l='Brisbane line · '+cpTime(t,'f50')+' at the '+cpMonth(t.d).replace(/^\w+ /,'spring ')+' trials';
+  if(t.f100)l+=' · 100 '+fmtSwimTime(t.f100);
+  if(t.f100stretch)l+=' (stretch '+fmtSwimTime(t.f100stretch)+')';
+  return l+' · '+cpDaysTo(t.d)+' days';
 }
 function cpTrials(){return CHECKPOINTS.filter(function(c){return c.trials;})[0];}
 const CP_MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -12214,7 +12220,7 @@ function fcSwimOutHTML(){
   // Fits and charts stay in short course; the goals are shown in their own course.
   const tr=cpTrials(),last100=CHECKPOINTS.filter(function(c){return c.f100>0;}).pop();
   [{d:50,goal:cpSc(tr,'f50'),goalTxt:cpTime(tr,'f50'),key:'f50',label:'50 free · Brisbane line '+cpTime(tr,'f50')},
-   {d:100,goal:cpSc(last100,'f100'),goalTxt:cpTime(last100,'f100'),key:'f100',label:'100 free · '+cpTime(last100,'f100')+' by '+cpMonth(last100.d)}].forEach(function(e){
+   {d:100,goal:cpSc(last100,'f100'),goalTxt:cpTime(last100,'f100'),key:'f100',label:'100 free · '+cpTime(last100,'f100')+' by '+cpMonth(last100.d)+(last100.f100stretch?' · stretch '+fmtSwimTime(last100.f100stretch):'')}].forEach(function(e){
     const pts=fcSwimPts(e.d),fit=fcFit(pts);
     h+=fcH(e.label)+fcChip(fcTierChip(fit,'timed swim'),fit.tier);
     h+=fcChart({pts:pts.map(function(p){return {x:p.x,y:p.sec,conv:p.conv};}),tier:fit.tier,reach:fit.reach,goal:e.goal,x1:fcX(tr.d),
