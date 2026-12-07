@@ -5930,12 +5930,12 @@ function renderHome(){
   let html;
   if(window.innerWidth>=900){
     html=`<div class="home-desktop-grid">
-      <div class="home-col-full">${streakRow}${catchupCardHTML()}${adaptHomeHTML()}${todayLine}</div>
+      <div class="home-col-full">${streakRow}${catchupCardHTML()}${adaptHomeHTML()}${todayLine}${homeFocusHTML()}</div>
       <div class="home-col-left">${timerWidget}${focusCard}${renderCalendar()}</div>
       <div class="home-col-right">${reviewCard}${examCard}${planCard}${cpHomeHTML()}${forecastHomeHTML()}${proteinRowHTML()}${hinaHomeHTML()}${recapRowHTML()}${shaderToggleHTML()}</div>
     </div>`;
   } else {
-    html=streakRow+catchupCardHTML()+adaptHomeHTML()+todayLine+reviewCard+examCard+timerWidget+focusCard+planCard+cpHomeHTML()+forecastHomeHTML()+proteinRowHTML()+hinaHomeHTML()+recapRowHTML()+shaderToggleHTML();
+    html=streakRow+catchupCardHTML()+adaptHomeHTML()+todayLine+homeFocusHTML()+reviewCard+examCard+timerWidget+focusCard+planCard+cpHomeHTML()+forecastHomeHTML()+proteinRowHTML()+hinaHomeHTML()+recapRowHTML()+shaderToggleHTML();
   }
   const _scroll=document.querySelector('.scroll');
   const _scrollTop=_scroll?_scroll.scrollTop:0;
@@ -10752,6 +10752,87 @@ function renderSoloSetsV2(){
     '<div style="margin-top:14px">'+lines+'</div>'+lvBlock+
     '<button class="wec-log-btn" style="width:100%;margin-top:18px" onclick="logSoloSetV2('+_soloIdx+',false)">LOG THE FULL SESSION · '+se.full+'m</button>'+
     '<button class="wec-log-btn" style="width:100%;margin-top:8px;opacity:0.7" onclick="logSoloSetV2('+_soloIdx+',true)">LOG · CUT AT 60 MIN · '+se.cutM+'m</button>';
+}
+// ── Home · today's focus, set by set ─────────────────────────────────────────
+// Added 7 Dec 2026 at his ask: one look at the home screen should say, for each set of
+// today's session, what to think about and what the set should get him. The wording
+// borrows from his mandala actions. Read-only: it writes nothing.
+function homeFocusRows(ds){
+  const abbr=WEEK_ABBR[new Date(ds+'T12:00:00').getDay()];
+  const rows=[];
+  const add=function(set,focus,goal){rows.push({set:set,focus:focus,goal:goal});};
+  const tag=soloRole(abbr,ds);
+  let guard=false,easy=false,lactate=false;
+  try{guard=!!adaptNow().guard.on;}catch(_){}
+  try{easy=!!(tag&&adaptEasySwimOn(ds,tag));}catch(_){}
+  try{lactate=!!seasonWeek(ds).lactate;}catch(_){}
+  let kicks=5;
+  try{kicks=uwKickTarget();}catch(_){}
+  const uw=function(){add('Underwater block','Kick from the chest, not the knees. Tight streamline, arms squeezed, head down. Count every kick.','Hold '+kicks+' kicks off every wall. Log the count and where your head comes up.');};
+  const warm=function(extra){add('Warm-up','Easy. Breathe every 3, 5 kicks off every wall.'+(extra||''),'Arrive at the main set warm and loose, not tired.');};
+  if(easy){
+    add('Whole session','Easy swim day from the adaptive loop. Long, relaxed strokes.','Recover. Nothing fast today.');
+  }else if(tag==='v2speed'){
+    warm(' Builds hit real speed by the wall.');
+    uw();
+    add('15 m sprints','True max. Full kick, splash is fine. Claim a clear lane first. Press lap and push in one motion.','Breathing hard after each one, and every rep as fast as the first. Stop the block when one comes back slower.');
+    add('50-pace 33s','The breakout is part of the rep. High stroke rate, the catch still holding.','Same stroke count every rep.');
+    if(guard)add('Board kick (shoulder guard)','Easy, elbows bent on the board.','A quiet shoulder.');
+    else add('Fly sprints','Fast fly from a push, hips up, kick from the hips.','Four clean reps. Stop at the first twinge.');
+    add('Easy 66s and 100s','Long, relaxed strokes, count them.','Flush out. Cut it short if you are gassed, that is fine.');
+  }else if(tag==='v2aer'){
+    warm('');
+    uw();
+    add('Side flutter kick','Roll to breathe, head still, no board.','A steady kick you can breathe through.');
+    add('Main 100s','Same stroke count every one. Leave on the interval, never stand at the wall.','Finish every rep at the count. Finish the session, even on a bad day.');
+    add('Pull 66s','Long and relaxed. Paddles off at the first twinge.','A smooth catch, not a fast one.');
+  }else if(tag==='v2pace'){
+    warm(' Builds to 100 pace.');
+    uw();
+    add('Broken 100s','Go out controlled. One breath-and-go at each wall.','Win the third length. It should be the fastest of the three.');
+    if(lactate)add('All-out 66s','Second length faster than the first.','Hold the stroke in the last 15 m. Stop when it falls apart.');
+    add('Fast kick 33s','Small and fast from the hip, snorkel on, head still.','Legs that keep up at race speed.');
+    add('Steady 100s','Same count the whole way.','Easy speed, long strokes.');
+  }else if(tag==='v2base'){
+    warm('');
+    uw();
+    add('Streamline flutter','This is the race kick. Snorkel on, head still.','Kick without the hips dropping.');
+    add('Main free','Even pace, same count the whole way. Leave on the interval.','Finish it. Never skip the long Sunday swim.');
+    add('Kick 66s','Dolphin from the hips, not the knees. Elbows bent on the board.','Legs as half the engine.');
+    if(guard)add('Easy free (shoulder guard)','Long strokes in place of the fly.','A quiet shoulder.');
+    else add('Fly drills','Fly that holds together. Stop when it breaks.','Two clean rounds moves you up a stage.');
+  }
+  const wk=(POOL_MORNINGS_ONLY?WORKOUT_WEEK_V2_POOL_AM:WORKOUT_WEEK_V2_NORMAL).find(function(w){return w.abbr===abbr;});
+  const sub=wk?wk.sub:'';
+  if(!tag&&/club/i.test(sub)){
+    add('Club practice','Every wall at race speed. 5 kicks off every wall, even in the warm-up.','Complete every set the coach gives. Log the main set after.');
+  }
+  const gm=/Gym · ([^,]+(?:, light)?)/.exec(sub);
+  if(gm){
+    const g=gm[1];
+    let f='Full range, controlled lowering.',goal='Clean reps. Stop a set before form breaks.';
+    if(/Lower power/i.test(g)){f='Move every rep fast. Quality over load.';goal='Stop a set when the speed drops, same rule as the sprints.';}
+    else if(/light/i.test(g)){f='Light and crisp. Keep it easy on the legs.';goal='Leave fresh for tomorrow\'s swim.';}
+    else if(/press/i.test(g)){f='Pain-free range only on the press. Keep the cuff work.';goal='A strong pull and a quiet shoulder.';}
+    else if(/Pull/i.test(g)){f='Lats first. Full stretch at the top, controlled lowering.';goal='Every rep with the back, not the arms.';}
+    add('Gym · '+g,f,goal);
+  }
+  return rows;
+}
+function homeFocusHTML(){
+  let rows=[];
+  try{rows=homeFocusRows(localToday());}catch(e){warn('homeFocusRows',e);return '';}
+  if(!rows.length)return '';
+  let out='';
+  rows.forEach(function(r,i){
+    let bt='1px solid rgba(232,234,240,0.06)';
+    if(!i)bt='none';
+    out+='<div style="padding:8px 0;border-top:'+bt+'">'+
+      '<div style="font-size:9px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--text-hi)">'+esc(r.set)+'</div>'+
+      '<div style="font-size:12px;line-height:1.6;color:var(--text);margin-top:3px">'+esc(r.focus)+'</div>'+
+      '<div style="font-size:11px;line-height:1.6;color:var(--gold);margin-top:2px">Goal · '+esc(r.goal)+'</div></div>';
+  });
+  return '<div class="focus-card" id="homeSetFocus"><div class="focus-label" style="margin-bottom:6px">Today, set by set</div>'+out+'</div>';
 }
 function logSoloSetV2(i,cut){
   const x=SOLO_V2[i];
