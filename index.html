@@ -10046,8 +10046,8 @@ const CHECKPOINTS=[
   {d:'2029-04-14',label:'April meet 2029',course:'SCM',f50:23.2,f100:52.3,fly50:25.3,brk:12,km:25,kg:83},
   {d:'2029-11-18',label:'MEFOB 2029',course:'LCM',f50:23.5,f100:53.3,fly50:25.5,brk:13,km:29,kg:83.5},
   {d:'2030-04-13',label:'April meet 2030',course:'SCM',f50:22.4,f100:50.2,fly50:24.2,kg:83.5},
-  {d:'2030-10-15',label:'Autumn 2030 · Japan',course:'LCM',f50:22.9,f100:51.8,fly50:24.6,kg:83.5},
-  {d:'2031-10-15',label:'Autumn 2031',course:'LCM',f50:22.3,f100:50.2,fly50:24.0,kg:83.5},
+  {d:'2030-10-15',label:'Autumn 2030 · Japan',course:'LCM',f50:22.8,f100:51.4,fly50:24.6,kg:83.5},
+  {d:'2031-10-15',label:'Autumn 2031',course:'LCM',f50:22.0,f100:49.4,fly50:24.0,kg:83.5},
   {d:'2032-04-01',label:'Japan trials 2032',course:'LCM',f50:21.6,f100:48.5,f100stretch:47.6,kg:83.5,trials:true},
 ];
 // The Games: swimming in Brisbane from 23 July 2032 (the plan's date).
@@ -10055,6 +10055,9 @@ const BRISBANE_DAY='2032-07-23';
 // The 100 line was tightened the same day, at his ask: from 2028 it is the 50 line times
 // a 100/50 ratio that falls from 2.29 (his now) to 2.245 at the trials, so 48.5 LCM there
 // (relay level). 47.6 — Japan's LA28 individual standard was 47.64 — is the stretch.
+// Smoothed the same day (he caught a 1.7 s drop in the last six months): from MEFOB 2029
+// both lines fall by an even share a year, so the last stretch to the trials is about a
+// taper's worth (0.4 on the 50, 0.9 on the 100). The April SCM rows sit between them.
 const CP_KEY_DIST={f50:50,f100:100,fly50:50};
 // A checkpoint time in short course, which is what every best and fit is kept in.
 function cpSc(c,key){
