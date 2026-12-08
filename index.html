@@ -10404,7 +10404,7 @@ const SOLO_V2=[
    why:'Speed is trained fresh or not at all. Every sprint is 15 metres and no further, from a push, with enough rest that the next one is as fast as the first — if you are still breathing hard, wait. The moment one comes back slower, the block is over. This is not a hard session and it should not feel like one.'},
   {t:'Aerobic · technique',tag:'v2aer',focus:'Repeatable swimming at a count you can hold',kit:'Pull buoy · paddles · fins for the kick lengths · snorkel',
    why:'The day after the heavy pull session, so nothing here is fast. The job is to keep moving: leave on the interval, hold the stroke count, and do not stand at the wall. Standing at the wall is where your metres have been going.'},
-  {t:'Race pace · 100',tag:'v2pace',levels:true,focus:'The speed of the 100, and holding it on the way home',kit:'Fins for the kick lengths · snorkel',
+  {t:'Race pace · 100',tag:'v2pace',levels:true,focus:'The speed of the 100, and holding it on the way home',kit:'Pull buoy for the scull · fins for the kick lengths · snorkel',
    why:'Your 100 is slower than your 50 says it should be, and this is the session that closes that. Broken 100s teach the pace with short breaks at the wall; in the build phase the lactate set teaches the last 35 metres. Go out controlled — the second half of every rep is the one being trained.'},
   {t:'Base · kick and fly',tag:'v2base',focus:'The engine, the legs and the second stroke',kit:'Fins · kickboard · pull buoy · snorkel',
    why:'The longest swim of the week and the one that grows. The main set gets a little bigger most weeks without you doing anything. Kick is here because a sprinter\'s legs are half the race, and fly is here because it is your second event and because dolphin kick is dolphin kick.'},
@@ -10609,6 +10609,12 @@ function v2UwBlock(light){
     {n:light?2:4,d:33,what:'dolphin kick on your back in streamline, fins on',rest:20},
   ];
 }
+// Sculling, added 8 Dec 2026 at his ask: a feel drill for the catch while he tests the
+// straight arm and a higher stroke rate. Short on purpose — five minutes, not a set —
+// and it takes 100 m from the easy warm-up so the session does not grow.
+function v2Scull(){
+  return {n:4,d:33,what:'scull with pull buoy — odd front scull, even catch-position scull with elbows high — then easy to the wall',rest:20,note:'feel the pressure on the hand and forearm'};
+}
 // The full session as data. cut:true marks the 60-minute line.
 function v2Spec(tag,ds){
   const ad=adaptNow();
@@ -10636,7 +10642,7 @@ function v2Spec(tag,ds){
   }else if(tag==='v2aer'){
     // Flutter blocks stay board-free even now he owns a kickboard (1 Dec 2026): a board
     // lifts the head and drops the hips, and the streamline kick is the one he races with.
-    pre=[{d:light?200:300,what:'easy free, breathe every 3, 5 kicks off every wall'}].concat(uw,
+    pre=[{d:light?100:200,what:'easy free, breathe every 3, 5 kicks off every wall'},v2Scull()].concat(uw,
       [{n:light?4:6,d:33,what:'flutter kick on your side, bottom arm forward, roll to breathe, no board',rest:15,note:'switch sides each length'}]);
     // Paddles on half the pull reps only, and never while the shoulder guard is on:
     // paddles load the shoulder more than anything else in the bag (1 Dec 2026).
@@ -10646,8 +10652,8 @@ function v2Spec(tag,ds){
     const n=Math.max(4,Math.min(20,Math.round((budget-sum(pre)-sum(post))/100)));
     main=[{n:n,d:100,what:'free',count:true,rest:15,pace:'cruise',target:true,main:true,note:'same count every one. Go when the rest is up, not when you feel ready'}];
   }else if(tag==='v2pace'){
-    pre=[{d:light?200:300,what:'easy free, breathe every 3, 5 kicks off every wall'},
-         {n:4,d:33,what:'free building to 100 pace',rest:20}].concat(uw);
+    pre=[{d:light?100:200,what:'easy free, breathe every 3, 5 kicks off every wall'},v2Scull(),
+         {n:4,d:33,what:'free building to 100 pace',rest:20,note:'carry the scull feel into the catch'}].concat(uw);
     const reps=Math.min(8,3+Math.floor(lv/2));
     main=[{head:reps+' × broken 100',n:reps,d:100,what:'as 3 × 33 at 100 pace with one breath-and-go at each wall',rest:120,pace:'p100',target:true,main:true,note:'the third length is the one that counts. Full recovery between hundreds'}];
     if(s.lactate){
@@ -10837,11 +10843,13 @@ function homeFocusRows(ds){
   }else if(tag==='v2aer'){
     warm('');
     uw();
+    add('Sculling','Pull buoy on. Front scull, then elbows high. Small figure-eights.','Feel the pressure on the hand and forearm, the same catch you want at speed.');
     add('Side flutter kick','Roll to breathe, head still, no board.','A steady kick you can breathe through.');
     add('Main 100s','Same stroke count every one. Leave on the interval, never stand at the wall.','Finish every rep at the count. Finish the session, even on a bad day.');
     add('Pull 66s','Long and relaxed. Paddles off at the first twinge.','A smooth catch, not a fast one.');
   }else if(tag==='v2pace'){
     warm(' Builds to 100 pace.');
+    add('Sculling','Pull buoy on. Front scull, then elbows high.','Take that feel straight into the builds: the catch holds, the hand does not slip.');
     uw();
     add('Broken 100s','Go out controlled. One breath-and-go at each wall.','Win the third length. It should be the fastest of the three.');
     if(lactate)add('All-out 66s','Second length faster than the first.','Hold the stroke in the last 15 m. Stop when it falls apart.');
