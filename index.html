@@ -9616,7 +9616,7 @@ if(V2_PREVIEW)window.addEventListener('load',function(){
   bar.onclick=v2LeavePreview;
   document.body.appendChild(bar);
 });
-const HAS_WATCH=false;
+const HAS_WATCH=true;   // on 9 Dec 2026: send-offs from his watch 100s (1:51 steady on 9 Dec)
 // Swim Practices has a Timed Stroke select (Free / Fly), added 14 Nov 2026. A timed
 // swim with no stroke on it is freestyle, which is what every older row is.
 const SWIM_HAS_STROKE_PROP=true;
@@ -10535,13 +10535,15 @@ function v2Pace(kind){
   const lad=v2LadderState();
   if(kind==='p100'){
     const l=HAS_WATCH?v2LoggedPace('v2pace'):null;
-    if(l)return l*0.995;
+    // A logged average never makes the target easier than the ladder's: watch laps on the
+    // broken 100s can hold the wall pauses (28 Nov read 1:43–2:17).
+    if(l)return Math.min(l*0.995,lad.free100.next+2);
     return lad.free100.next+2;
   }
   if(kind==='p50')return (lad.free50.next+1)*2;
   if(kind==='cruise'){
     const l=HAS_WATCH?(v2LoggedPace('v2base')||v2LoggedPace('v2aer')):null;
-    if(l)return l*0.995;
+    if(l)return Math.min(l*0.995,V2_PACE_DEFAULT.cruise);
     return V2_PACE_DEFAULT.cruise;
   }
   return V2_PACE_DEFAULT.easy;
