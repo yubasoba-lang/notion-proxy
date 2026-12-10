@@ -10578,13 +10578,20 @@ function v2IsSolo(p){
   if(p.course)return p.course==='33 m';
   return isSoloPractice(p)||/(^|[^\d])(33|66)([^\d]|$)/.test(p.set||'');
 }
-function v2StrokeTarget(){
+function v2StrokeTarget(pool){
+  // A 25 m length takes fewer strokes: read the 25 m swims, or scale the 33 m count.
+  if(pool===25){
+    const v25=(state.swimPractices||[]).filter(function(p){return p.strokes>0&&p.course==='25 m';}).slice(0,5).map(function(p){return p.strokes;});
+    if(v25.length)return Math.min.apply(null,v25);
+    const t33=v2StrokeTarget();
+    return t33?Math.round(t33*25/SOLO_POOL_M):null;
+  }
   const vals=(state.swimPractices||[]).filter(function(p){return p.strokes>0&&v2IsSolo(p);}).slice(0,5).map(function(p){return p.strokes;});
   if(!vals.length)return null;
   return Math.min.apply(null,vals);
 }
-function v2StrokeRule(){
-  const t=v2StrokeTarget();
+function v2StrokeRule(pool){
+  const t=v2StrokeTarget(pool);
   if(!t)return 'counting strokes every length';
   return 'at '+t+' strokes or under';
 }
@@ -10597,7 +10604,7 @@ function v2Line(it){
   if(it.head)t=it.head+' '+it.what;
   else if(n>1)t=n+' × '+it.d+' '+it.what;
   else t=it.d+' '+it.what;
-  if(it.count)t+=' '+v2StrokeRule();
+  if(it.count)t+=' '+v2StrokeRule(it.pool);
   if(!HAS_WATCH){
     if(it.full)t+=' · full rest, about '+restBreaths(it.rest||90)+' — wait until the next one can be just as fast';
     else if(it.rest&&n>1)t+=' · '+restBreaths(it.rest)+' rest';
@@ -10639,8 +10646,50 @@ function v2UwBlock(light){
 function v2Scull(){
   return {n:4,d:33,what:'scull, buoy on: odd front, even elbows high, easy to the wall',rest:20,note:'about 10 m of sculling, then swim. Feel the pressure on the hand and forearm'};
 }
-// The full session as data. cut:true marks the 60-minute line.
+// Which pool a solo session is swum in (10 Dec 2026). While club is paused he swims
+// Tuesday and Thursday alone in the club's own 25 m pool (Ludovika, free twice a week,
+// and closer), except while Ludovika is shut for maintenance — then the 33 m pool.
+// Every other solo day is the 33 m pool. Sessions are written in 33 m lengths and
+// converted here, so nothing else has to know.
+const LUDOVIKA_CLOSED=[{from:'2026-12-21',to:'2027-01-17'}];
+function v2PoolM(ds){
+  ds=ds||localToday();
+  if(POOL_MORNINGS_ONLY||!clubPaused(ds))return SOLO_POOL_M;
+  const abbr=WEEK_ABBR[new Date(ds+'T12:00:00').getDay()];
+  if(!CLUB_PAUSE_ROLE[abbr])return SOLO_POOL_M;
+  if(LUDOVIKA_CLOSED.some(function(c){return ds>=c.from&&ds<=c.to;}))return SOLO_POOL_M;
+  return 25;
+}
+// 33 → 25 and 66 → 50, the broken 100 becomes 4 × 25, and the metres lost go back
+// into the main free set (or the steady 100s) so the session keeps its size.
+function v2To25(items){
+  const m=function(it){return it.cut?0:(it.raw?(it.m||0):(it.n||1)*(it.d||0));};
+  const before=items.reduce(function(a,it){return a+m(it);},0);
+  const out=items.map(function(it){
+    if(it.cut)return it;
+    const o=Object.assign({},it,{pool:25});
+    if(o.raw){
+      o.raw=o.raw.replace(/× 33\b/g,'× 25').replace(/× 66\b/g,'× 50');
+      if(o.m)o.m=flyLineMetres(o.raw);
+      return o;
+    }
+    if(o.d===33)o.d=25;else if(o.d===66)o.d=50;
+    if(o.what)o.what=o.what.replace(/3 × 33/g,'4 × 25');
+    return o;
+  });
+  const after=out.reduce(function(a,it){return a+m(it);},0);
+  let fill=null;
+  out.forEach(function(it){if(!it.cut&&!it.raw&&it.count&&(it.d||0)>=100&&(it.n||1)>=2)fill=it;});
+  out.forEach(function(it){if(!it.cut&&!it.raw&&it.main&&it.count&&(it.d||0)>=100)fill=it;});
+  if(fill&&before>after)fill.n=Math.min(24,(fill.n||1)+Math.round((before-after)/fill.d));
+  return out;
+}
 function v2Spec(tag,ds){
+  const it=v2Spec33(tag,ds);
+  return v2PoolM(ds)===25?v2To25(it):it;
+}
+// The full session as data, in 33 m lengths. cut:true marks the 60-minute line.
+function v2Spec33(tag,ds){
   const ad=adaptNow();
   if(adaptEasySwimOn(ds||localToday(),tag))return adaptEasySpec();
   const lv=v2Level(tag);
@@ -10792,6 +10841,7 @@ function renderSoloSetsV2(){
   const x=SOLO_V2[_soloIdx];
   const se=v2Session(x.tag);
   let lines='',num=0;
+  if(v2PoolM()===25)lines+='<div style="font-size:10px;color:var(--gold);letter-spacing:0.08em;padding:0 0 8px">25 M POOL TODAY · LUDOVIKA · LENGTHS ARE 25 M</div>';
   se.lines.forEach(function(l,i){
     if(l.cut){
       lines+='<div style="font-size:10px;color:var(--gold);letter-spacing:0.08em;padding:9px 0 7px;border-top:1px dashed rgba(232,234,240,0.25)">60 MINUTES · STOP HERE IF YOU STARTED LATE · '+se.cutM+'m</div>';
@@ -13180,7 +13230,7 @@ function v2WorkoutText(tag,ds){
     if(n>1)block([n+'x','- '+lap+cue+' '+v2WatchM(it.d)+'mtr','- '+(it.rest||15)+'s rest']);
     else block(['- '+lap+cue+' '+v2WatchM(it.d)+'mtr']);
   });
-  block(['pool length: '+SOLO_POOL_M+'m']);
+  block(['pool length: '+v2PoolM(ds)+'m']);
   return {name:'GRIND · '+se.x.t,description:out.join('\n'),metres:se.full};
 }
 // The next seven days' solo sessions, as intervals.icu events (one per solo day,
