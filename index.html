@@ -10654,8 +10654,11 @@ function v2Scull(){
 // everything is 33 m. Sessions are written in 33 m lengths and converted here.
 const LUDOVIKA_CLOSED=[{from:'2026-12-21',to:'2027-01-17'}];
 const LUDOVIKA_DAYS=['Mon','Sat'];
+// Single days at Ludovika outside the pause. Sat 12 Dec 2026: Aniko said yes to starting early.
+const LUDOVIKA_EXTRA=['2026-12-12'];
 function v2PoolM(ds){
   ds=ds||localToday();
+  if(LUDOVIKA_EXTRA.indexOf(ds)>=0)return 25;
   if(POOL_MORNINGS_ONLY||!clubPaused(ds))return SOLO_POOL_M;
   const abbr=WEEK_ABBR[new Date(ds+'T12:00:00').getDay()];
   if(LUDOVIKA_DAYS.indexOf(abbr)<0)return SOLO_POOL_M;
