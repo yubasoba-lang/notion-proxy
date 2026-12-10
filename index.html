@@ -10682,6 +10682,7 @@ function v2To25(items){
     if(o.d===33&&o.pace==='p50'){o.d=50;o.rest=Math.max(o.rest||0,120);o.note='a real 50 with a turn, like April. The breakout and the turn are part of the rep';}
     else if(o.d===33)o.d=25;else if(o.d===66)o.d=50;
     if(o.what)o.what=o.what.replace(/3 × 33/g,'4 × 25');
+    if(o.note)o.note=o.note.replace(/the third length is the one/,'the last length is the one');
     return o;
   });
   const after=out.reduce(function(a,it){return a+m(it);},0);
