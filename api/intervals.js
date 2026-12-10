@@ -110,11 +110,17 @@ export default async function handler(req, res) {
       if (DAY.test(rp.from || "") && DAY.test(rp.to || "")) {
         const keep = new Set(list.map(e => e.external_id));
         const ev = await iv("/events?oldest=" + rp.from + "&newest=" + rp.to);
-        for (const e of ev || []) {
-          if (/^grind-swim-/.test(e.external_id || "") && !keep.has(e.external_id)) {
+        // Two sends at the same moment (10 Dec 2026) both created the same workout, so a
+        // day had it twice. One event per GRIND external_id: the newest stays.
+        const seen = new Set();
+        const sorted = (ev || []).slice().sort((a, b) => (b.id || 0) - (a.id || 0));
+        for (const e of sorted) {
+          const x = e.external_id || "";
+          if (!/^grind-swim-/.test(x)) continue;
+          if (!keep.has(x) || seen.has(x)) {
             await iv("/events/" + e.id, { method: "DELETE" });
             removed++;
-          }
+          } else seen.add(x);
         }
       }
       return res.status(200).json({ ok: true, n: (out || []).length, removed });
