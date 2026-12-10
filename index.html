@@ -13259,21 +13259,32 @@ function watchWeekEvents(from){
   }
   return ev;
 }
+// One send at a time (10 Dec 2026): a tap that landed while the daily auto-send was
+// still running created every workout twice on intervals.icu. A second call now waits
+// for the one in flight and reports its result. A tap also says "Sending…" at once,
+// because loading the levels first takes a few seconds and the button looked dead.
+let _watchSendRun=null;
 async function watchSendWeek(quiet){
+  if(!quiet&&typeof showToast==='function')showToast('Sending this week to the watch…',20000);
+  if(!_watchSendRun)_watchSendRun=watchSendWeekOnce().finally(function(){_watchSendRun=null;});
+  const r=await _watchSendRun;
+  if(!quiet&&typeof showToast==='function')showToast(r&&r.ok?(r.sent?'Sent '+r.sent+' swims to intervals.icu · sync Garmin Connect to see them on the watch':'No solo swims in the next seven days'):'Watch sync failed: '+((r&&r.error)||'no answer'),5000);
+  return r;
+}
+async function watchSendWeekOnce(){
   // The sessions depend on levels, the fly stage and the adaptive checks: load them
   // fresh so the watch never gets a week built from defaults.
   await Promise.all([loadFlyStage(),loadSoloLevels(),state.swimPractices?null:loadSwimPractices(),ADAPT_ON?loadTrainChecks():null]
     .map(function(j){return Promise.resolve(j).catch(function(e){warn('watchSendWeek',e);});}));
   if(ADAPT_ON&&typeof adaptBump==='function')adaptBump();
   let ev;
-  try{ev=watchWeekEvents();}catch(e){if(!quiet)showToast('Watch sync failed: '+e.message);return {ok:false,error:e.message};}
-  if(!ev.length)return {ok:true,n:0};
+  try{ev=watchWeekEvents();}catch(e){return {ok:false,error:e.message};}
+  if(!ev.length)return {ok:true,n:0,sent:0};
   let r;
   try{
     r=await (await fetch('/api/intervals',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({events:ev,replace:{from:localToday(),to:v2AddDays(localToday(),6)}})})).json();
   }catch(e){r={ok:false,error:e.message};}
-  if(r&&r.ok){try{localStorage.setItem('grind_watch_sent',localToday());}catch(_){}}
-  if(!quiet&&typeof showToast==='function')showToast(r&&r.ok?'Sent '+ev.length+' swims to the watch':'Watch sync failed: '+((r&&r.error)||'no answer'));
+  if(r&&r.ok){r.sent=ev.length;try{localStorage.setItem('grind_watch_sent',localToday());}catch(_){}}
   return r;
 }
 // Once a day, on opening the app, the week is sent again so the watch always holds
