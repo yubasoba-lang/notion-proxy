@@ -10646,17 +10646,19 @@ function v2UwBlock(light){
 function v2Scull(){
   return {n:4,d:33,what:'scull, buoy on: odd front, even elbows high, easy to the wall',rest:20,note:'about 10 m of sculling, then swim. Feel the pressure on the hand and forearm'};
 }
-// Which pool a solo session is swum in (10 Dec 2026). While club is paused he swims
-// Tuesday and Thursday alone in the club's own 25 m pool (Ludovika, free twice a week,
-// and closer), except while Ludovika is shut for maintenance — then the 33 m pool.
-// Every other solo day is the 33 m pool. Sessions are written in 33 m lengths and
-// converted here, so nothing else has to know.
+// Which pool a solo session is swum in (10 Dec 2026, his call). While club is paused he
+// has two free swims a week in the club's own 25 m pool (Ludovika): Monday speed and
+// Saturday race pace go there, because those are the sessions where the race course
+// matters. Tuesday, Wednesday, Thursday and Sunday stay in the 33 m pool. Days and
+// sessions do not move — only the lengths. While Ludovika is shut for maintenance
+// everything is 33 m. Sessions are written in 33 m lengths and converted here.
 const LUDOVIKA_CLOSED=[{from:'2026-12-21',to:'2027-01-17'}];
+const LUDOVIKA_DAYS=['Mon','Sat'];
 function v2PoolM(ds){
   ds=ds||localToday();
   if(POOL_MORNINGS_ONLY||!clubPaused(ds))return SOLO_POOL_M;
   const abbr=WEEK_ABBR[new Date(ds+'T12:00:00').getDay()];
-  if(!CLUB_PAUSE_ROLE[abbr])return SOLO_POOL_M;
+  if(LUDOVIKA_DAYS.indexOf(abbr)<0)return SOLO_POOL_M;
   if(LUDOVIKA_CLOSED.some(function(c){return ds>=c.from&&ds<=c.to;}))return SOLO_POOL_M;
   return 25;
 }
@@ -10673,7 +10675,9 @@ function v2To25(items){
       if(o.m)o.m=flyLineMetres(o.raw);
       return o;
     }
-    if(o.d===33)o.d=25;else if(o.d===66)o.d=50;
+    // The 50-pace reps become real 50s with a turn: the April race, timed like it.
+    if(o.d===33&&o.pace==='p50'){o.d=50;o.rest=Math.max(o.rest||0,120);o.note='a real 50 with a turn, like April. The breakout and the turn are part of the rep';}
+    else if(o.d===33)o.d=25;else if(o.d===66)o.d=50;
     if(o.what)o.what=o.what.replace(/3 × 33/g,'4 × 25');
     return o;
   });
@@ -10681,6 +10685,8 @@ function v2To25(items){
   let fill=null;
   out.forEach(function(it){if(!it.cut&&!it.raw&&it.count&&(it.d||0)>=100&&(it.n||1)>=2)fill=it;});
   out.forEach(function(it){if(!it.cut&&!it.raw&&it.main&&it.count&&(it.d||0)>=100)fill=it;});
+  // The speed day has no 100s to grow: its easy counted lengths take the difference.
+  if(!fill)out.forEach(function(it){if(!it.cut&&!it.raw&&it.count&&(it.d||0)>=50&&(it.n||1)>=2)fill=it;});
   if(fill&&before>after)fill.n=Math.min(24,(fill.n||1)+Math.round((before-after)/fill.d));
   return out;
 }
