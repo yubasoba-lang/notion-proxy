@@ -9809,7 +9809,9 @@ const V2_LIFT={
   ]},
   lower:{title:'Lower · power',note:'Jumps first, while fresh · full rest between jump sets, every one as high or as far as you can · then one heavy lift moved fast. Two clear days before weekend volleyball. Every fourth week this day is rest.',blocks:[
     {h:'Jumps',x:[['Box Jumps','4 × 4, step down'],['Broad Jumps','4 × 4, stick the landing'],['Pogo Hops','3 × 12, stiff ankles, quick off the floor']]},
-    {h:'Main lift · pick one',x:[['Trap Bar Deadlift','4 × 4 heavy, fast on the way up'],['Smith Machine Squat','4 × 5 heavy — if there is no trap bar']]},
+    // His gym has no trap bar (10 Dec 2026): the Smith squat is the main lift. The trap
+    // bar name stays in the strength readers so old logs still count.
+    {h:'Main lift',x:[['Smith Machine Squat','4 × 5 heavy, fast on the way up']]},
     {h:'Strength',x:[['Bulgarian Split Squat','3 × 6 each'],['Dumbbell Romanian Deadlift','3 × 8'],['Hip Thrust','3 × 8'],['Calf Raise Machine','3 × 12 heavy']]},
     {h:'If the rack is taken',x:[['Leg Press','4 × 6 heavy'],['Leg Extension','3 × 12'],['Hamstring Curl Machine','3 × 12']]},
   ]},
@@ -9827,6 +9829,12 @@ const V2_LIFT={
     {h:'Core',x:[['DB Russian Twists','3 × 20']]},
   ]},
 };
+// Friday's second leg session, from the day after the winter exams (see the switch below).
+const FRI_LEGS_FROM='2026-12-18';
+const FRI_LEGS_BLOCKS=[
+  {h:'Jumps',x:[['Box Jumps','3 × 3, step down, full rest — in place of volleyball']]},
+  {h:'Legs · moderate',x:[['Walking Lunges','3 × 8 each leg, moderate'],['Single-Leg Dumbbell RDL','3 × 8 each — hips back, this is the upkick muscle'],['Hamstring Curl Machine','3 × 10'],['Calf Raise Machine','3 × 12']]},
+];
 // Core on every training day (his ask, 16 Nov 2026): the four lifts end with a core
 // block, and the swim-only days get a ten-minute circuit at home in the evening,
 // logged as one exercise. Rounds are its sets.
@@ -9899,6 +9907,20 @@ if(TRAIN_V2){
       if(DAY_PLAN[abbr])DAY_PLAN[abbr]=DAY_PLAN[abbr].map(function(it){
         return it.k==='swim'?Object.assign({},it,{l:'Swim · solo',n:'club is paused — '+what+' · any time the pool is open · log it after'}):it;
       });
+    });
+  }
+  // Second leg session on Friday (his ask, 10 Dec 2026). Volleyball has stopped for the
+  // winter, so Wednesday was the only leg day left. Moderate on purpose: Saturday's
+  // race-pace swim is the next morning, so no heavy two-legged lift and nothing to failure.
+  if(!POOL_MORNINGS_ONLY&&localToday()>=FRI_LEGS_FROM&&SESSION_PLAN.Fri){
+    const fp=SESSION_PLAN.Fri;
+    SESSION_PLAN.Fri=Object.assign({},fp,{note:fp.note+' Then legs, moderate: jumps first, two or three reps left in every set — Saturday is race pace.',blocks:fp.blocks.concat(FRI_LEGS_BLOCKS)});
+    const fw=WORKOUT_WEEK.find(function(x){return x.abbr==='Fri';});
+    if(fw)fw.sub='Gym · Pull, then Legs';
+    if(DAY_PLAN.Fri)DAY_PLAN.Fri=DAY_PLAN.Fri.map(function(it){
+      if(it.k==='gym')return Object.assign({},it,{l:'Gym · Pull, then legs',e:'17:00'});
+      if(it.k==='study'&&it.t==='16:45')return Object.assign({},it,{t:'17:15'});
+      return it;
     });
   }
 }
@@ -10221,7 +10243,7 @@ function cpHomeHTML(){
         const lp=(state.lastSets||{})['Lat Pulldown'];
         body+=cpRow('Lat Pulldown × 8',c.pd8+' kg',lp?'last: '+lp.weight+' kg × '+lp.reps:'');
       }
-      if(c.lowerX)body+=cpRow('Trap bar or Smith squat × 4',c.lowerX+' × bodyweight · '+Math.round(c.lowerX*c.kg)+' kg',Math.round(c.lowerX*bw)+' kg at the weight you are now');
+      if(c.lowerX)body+=cpRow('Smith squat × 4',c.lowerX+' × bodyweight · '+Math.round(c.lowerX*c.kg)+' kg',Math.round(c.lowerX*bw)+' kg at the weight you are now');
       if(c.med)body+=cpRow('Exams',c.med,'');
       const sl=sleepAvg(7);
       body+=cpRow('Sleep','7 h 45 average',sl===null?'nothing logged this week':sl+' h average, last 7 days');
@@ -10880,6 +10902,7 @@ function homeFocusRows(ds){
     else if(/press/i.test(g)){f='Pain-free range only on the press. Keep the cuff work.';goal='A strong pull and a quiet shoulder.';}
     else if(/Pull/i.test(g)){f='Lats first. Full stretch at the top, controlled lowering.';goal='Every rep with the back, not the arms.';}
     add('Gym · '+g,f,goal);
+    if(/then Legs/.test(sub))add('Gym · Legs','Jumps first and fresh. Moderate weight, two or three reps left in every set.','Legs worked, not wrecked. Saturday is race pace.');
   }
   return rows;
 }
@@ -10986,7 +11009,7 @@ function v2SwimSaveProps(d,props){
 // above it are there because the ladder does not end at the goal.
 const SPRINT_BENCH=[
   {k:'pull', label:'Pull-up',tiers:['30 kg assist × 6','10 kg assist × 6','bodyweight × 5','bodyweight × 10','+10 kg × 5','+20 kg × 5','+30 kg × 5','+40 kg × 5']},
-  {k:'lower',label:'Trap bar or Smith squat × 4',tiers:['0.75 × bodyweight','1.0 ×','1.25 ×','1.5 ×','1.75 ×','2.0 ×','2.25 ×','2.5 ×']},
+  {k:'lower',label:'Smith squat × 4',tiers:['0.75 × bodyweight','1.0 ×','1.25 ×','1.5 ×','1.75 ×','2.0 ×','2.25 ×','2.5 ×']},
   {k:'jump', label:'Broad jump',tiers:['190 cm','205 cm','220 cm','235 cm','250 cm','262 cm','274 cm','285 cm']},
 ];
 const SPRINT_LOWER_X=[0.75,1,1.25,1.5,1.75,2,2.25,2.5];
@@ -11990,7 +12013,7 @@ const FC_SUBJ_LABEL={micro:'Microbiology',pharm:'Pharmacology',patho:'Pathology'
 // Targets come from the two-year plan's last checkpoint and scale with bodyweight.
 const FC_LIFTS=[
   {k:'lat',label:'Lat Pulldown × 8',names:['Lat Pulldown'],per8:true,goalT:'',goal:null},
-  {k:'lower',label:'Lower main lift (trap bar or Smith squat)',names:['Trap Bar Deadlift','Smith Machine Squat'],goalT:'1.75 × bodyweight × 4',goal:function(bw){return 1.75*bw*(1+4/30);}},
+  {k:'lower',label:'Lower main lift (Smith squat)',names:['Trap Bar Deadlift','Smith Machine Squat'],goalT:'1.75 × bodyweight × 4',goal:function(bw){return 1.75*bw*(1+4/30);}},
   {k:'row',label:'Cable Seated Row',names:['Cable Seated Row'],goalT:'',goal:null},
   {k:'inc',label:'Incline Dumbbell Press',names:['Incline Dumbbell Press'],goalT:'',goal:null},
 ];
