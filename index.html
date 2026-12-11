@@ -1219,6 +1219,21 @@ html.theme-blue .bh-tick { width:16px; height:16px; border-radius:50%; border:1.
 html.theme-blue .bh-tick.on { background: var(--accent); border-color: var(--accent); color:#03121f; }
 html.theme-blue .bh-chip { display:inline-flex; align-items:center; gap:5px; font-size: 13px; font-weight: 500; color: var(--text); margin-right: 8px; }
 html.theme-blue .bh-chip.on { color: var(--text-dim); text-decoration: line-through; }
+/* Blue, phone: no wordmark or title — Brisbane is the top of the screen; tabs at the bottom. */
+@media (max-width: 899px) {
+  html.theme-blue .header { position: absolute; top: 0; right: 0; z-index: 30; background: transparent !important; border: none; padding: calc(10px + env(safe-area-inset-top)) 14px 0; backdrop-filter: none; }
+  html.theme-blue .header .wordmark, html.theme-blue .header .player-title { display: none; }
+  html.theme-blue .header .sync-btn, html.theme-blue #tz-btn { opacity: 0.7; font-size: 11px !important; padding: 4px 9px !important; }
+  html.theme-blue .scroll { padding-top: calc(18px + env(safe-area-inset-top)); padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+  html.theme-blue .nav { position: fixed; left: 0; right: 0; bottom: 0; max-width: 430px; margin: 0 auto; z-index: 60;
+    background: rgba(4,12,22,0.94); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    border-bottom: none; border-top: 1px solid var(--border-hi); padding-bottom: env(safe-area-inset-bottom); }
+  html.theme-blue .nav-btn { flex-direction: column; gap: 4px; padding: 10px 2px 8px; color: #8fa6bd; }
+  html.theme-blue .nav-label { display: block; font-size: 10px; letter-spacing: 0; text-transform: none; }
+  html.theme-blue .nav-icon { font-size: 18px; }
+  html.theme-blue .nav-btn.active { color: var(--accent); }
+  html.theme-blue .nav-btn.active::after { display: none; }
+}
 /* Pool-blue Today block */
 html.theme-blue .bh { margin: 4px 0 14px; }
 html.theme-blue .bh-hero { padding: 6px 2px 4px; }
@@ -5900,6 +5915,7 @@ function bhRows(){
   }catch(e){warn('bhRows study',e);}
   return out?'<div class="bh-rows">'+out+'</div>':'';
 }
+let _blueStudyBits={timer:'',focus:''};
 function blueHomeHTML(){
   if(!themeBlue())return '';
   return '<div class="bh">'+bhSafe(bhHero)+bhSafe(bhMeet)+bhSafe(bhSwim)+bhSafe(bhRows)+bhSafe(bhWeek)+'</div>';
@@ -6170,7 +6186,12 @@ function renderHome(){
       <div class="home-col-right">${reviewCard}${examCard}${planCard}${cpHomeHTML()}${forecastHomeHTML()}${proteinRowHTML()}${hinaHomeHTML()}${recapRowHTML()}${shaderToggleHTML()}</div>
     </div>`;
   } else {
-    html=blueHomeHTML()+streakRow+catchupCardHTML()+adaptHomeHTML()+todayLine+homeFocusHTML()+(themeBlue()?'':reviewCard)+examCard+timerWidget+focusCard+planCard+cpHomeHTML()+forecastHomeHTML()+proteinRowHTML()+hinaHomeHTML()+recapRowHTML()+shaderToggleHTML();
+    // Blue theme (11 Dec 2026, his layout): the Gym row replaces the set-by-set card, Start
+    // studying moves to the Plan tab and Today's focus to the Study tab, protein leaves Home.
+    _blueStudyBits={timer:timerWidget,focus:focusCard};
+    if(themeBlue())html=blueHomeHTML()+streakRow+catchupCardHTML()+adaptHomeHTML()+todayLine+examCard+planCard+cpHomeHTML()+forecastHomeHTML()+hinaHomeHTML()+recapRowHTML()+shaderToggleHTML();
+    else html=streakRow+catchupCardHTML()+adaptHomeHTML()+todayLine+homeFocusHTML()+reviewCard+examCard+timerWidget+focusCard+planCard+cpHomeHTML()+forecastHomeHTML()+proteinRowHTML()+hinaHomeHTML()+recapRowHTML()+shaderToggleHTML();
+    if(themeBlue()){if(currentTab==='plan')renderPlan();else if(currentTab==='study')renderStudyLog();}
   }
   const _scroll=document.querySelector('.scroll');
   const _scrollTop=_scroll?_scroll.scrollTop:0;
@@ -9385,6 +9406,7 @@ function renderPlan(){
   const nx=ix.exams.map(e=>e.key).find(k=>(planLiveOv().exams[k]||ix.examByKey[k].orig)>=localToday());
   if(nx)first=nx;
   el.innerHTML=`<div style="padding:10px 16px 40px">
+    ${themeBlue()?(_blueStudyBits.timer||''):''}
     <div style="display:flex;gap:4px;margin-bottom:12px">${tabs}</div>
     ${body}
     <div style="margin-top:26px;text-align:center">
@@ -17114,7 +17136,7 @@ function renderStudyLog(){
     html+=`</div>`;
   });
 
-  el.innerHTML=html;
+  el.innerHTML=(themeBlue()&&_blueStudyBits.focus?'<div style="padding:10px 16px 0">'+_blueStudyBits.focus+'</div>':'')+html;
 
   // set ring offset without transition on first paint, then re-enable
   if(isPomoActive){
@@ -17761,7 +17783,7 @@ const CMD_ACTIONS=[
   {icon:'⊕',label:'Go to Workout',hint:'W',action:()=>{const b=navBtnFor('workout');switchTab('workout',b);}},
   {icon:'✦',label:'Go to Exams',hint:'E',action:()=>{const b=navBtnFor('exams');switchTab('exams',b);}},
   {icon:'◈',label:'Go to Study',hint:'S',action:()=>{const b=navBtnFor('study');switchTab('study',b);}},
-  {icon:'▸',label:'Start Study Session',hint:'',action:()=>{const b=document.querySelector('.nav-btn');switchTab('home',b);setTimeout(()=>{const btn=document.querySelector('.study-start-btn');if(btn)btn.click();},200);}},
+  {icon:'▸',label:'Start Study Session',hint:'',action:()=>{const b=themeBlue()?navBtnFor('plan'):document.querySelector('.nav-btn');switchTab(themeBlue()?'plan':'home',b);setTimeout(()=>{const btn=document.querySelector('.study-start-btn');if(btn)btn.click();},200);}},
   {icon:'■',label:'Stop Session',hint:'',action:()=>{if(state.activeSession)stopSession();}},
   {icon:'↺',label:'Sync',hint:'',action:()=>refresh(true)},
   {icon:'⏱',label:'Switch Timezone',hint:'',action:()=>openTzSheet()},
