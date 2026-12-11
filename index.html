@@ -1200,6 +1200,47 @@ html.theme-blue .wordmark { letter-spacing: 0.12em !important; text-shadow: none
 html.theme-blue .wec-log-btn, html.theme-blue .action-btn, html.theme-blue .sleep-btn,
 html.theme-blue .wec-inp, html.theme-blue .workout-input, html.theme-blue .sil-toggle-btn { border-radius: 10px; }
 html.theme-blue .task-item.done .task-cb { background: rgba(92,188,240,0.15); border-color: var(--accent); color: var(--accent); }
+
+html.theme-blue .flat-sec { background: var(--bg-card) !important; border: 1px solid var(--border) !important; border-radius: 12px !important; padding: 14px 16px !important; }
+/* Pool-blue Today block */
+html.theme-blue .bh { margin: 4px 0 14px; }
+html.theme-blue .bh-hero { padding: 6px 2px 4px; }
+html.theme-blue .bh-kicker { color: var(--accent); font-size: 12px; font-weight: 700; }
+html.theme-blue .bh-row { display:flex; align-items:flex-end; justify-content:space-between; }
+html.theme-blue .bh-big { font-size: 84px; font-weight: 900; letter-spacing: -0.05em; line-height: 0.95; color: var(--hero-red); }
+html.theme-blue .bh-unit { font-size: 18px; color: var(--text-dim); margin-left: 6px; font-weight: 600; }
+html.theme-blue .bh-streak { text-align:right; padding-bottom: 8px; }
+html.theme-blue .bh-streak-n { font-size: 30px; font-weight: 800; color: var(--accent); letter-spacing:-0.03em; line-height:1; }
+html.theme-blue .bh-bar { position:relative; height: 3px; background: #1b3550; border-radius: 3px; margin: 12px 0 14px; }
+html.theme-blue .bh-bar-fill { position:absolute; left:0; top:0; bottom:0; background: var(--accent); border-radius: 3px; min-width: 2px; }
+html.theme-blue .bh-bar-dot { position:absolute; top:50%; width:9px; height:9px; margin:-4.5px 0 0 -4.5px; border-radius:50%; background: var(--accent); box-shadow: 0 0 10px rgba(92,188,240,0.6); }
+html.theme-blue .bh-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin-bottom: 10px; }
+html.theme-blue .bh-swim { cursor:pointer; background: linear-gradient(160deg, #0b1d30, #08131f); }
+html.theme-blue .bh-split { display:flex; justify-content:space-between; align-items:center; gap:10px; }
+html.theme-blue .bh-right { text-align:right; }
+html.theme-blue .bh-sub { font-size: 12px; color: var(--text-dim); }
+html.theme-blue .bh-small { font-size: 12px; }
+html.theme-blue .bh-title { font-size: 16px; font-weight: 700; color: var(--text-hi); margin-top: 2px; }
+html.theme-blue .bh-h { font-size: 32px; font-weight: 800; letter-spacing: -0.03em; color: var(--text-hi); margin: 4px 0 8px; }
+html.theme-blue .bh-num { font-size: 40px; font-weight: 800; letter-spacing: -0.04em; color: var(--text-hi); line-height: 1; }
+html.theme-blue .bh-mono { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--text); }
+html.theme-blue .bh-accent-dim { color: #6fa9d4; }
+html.theme-blue .bh-main { margin-top: 6px; color: var(--text-hi); font-size: 17px; }
+html.theme-blue .bh-strong { font-size: 20px; color: var(--text-hi); font-weight: 600; }
+html.theme-blue .bh-target { font-size: 22px; color: var(--accent); font-weight: 600; }
+html.theme-blue .bh-watch { border-top: 1px solid var(--border-hi); margin-top: 12px; padding-top: 10px; font-size: 12px; color: var(--text); }
+html.theme-blue .bh-week { margin: 12px 0 6px; }
+html.theme-blue .bh-wrow { display:flex; gap:6px; margin-top: 10px; }
+html.theme-blue .bh-wcol { flex:1; text-align:center; }
+html.theme-blue .bh-wslot { height: 40px; display:flex; align-items:flex-end; }
+html.theme-blue .bh-wb { width:100%; border-radius: 3px; }
+html.theme-blue .bh-wb.done { background: #3f78a8; }
+html.theme-blue .bh-wb.plan { border: 1px dashed #4f7fa8; }
+html.theme-blue .bh-wb.none { background: #1b3550; }
+html.theme-blue .bh-wcol.today .bh-wb.done { background: var(--accent); }
+html.theme-blue .bh-wcol.today .bh-wb.plan { border-color: var(--accent); background: rgba(92,188,240,0.12); }
+html.theme-blue .bh-wl { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--text-dim); margin-top: 3px; }
+html.theme-blue .bh-wcol.today .bh-wl { color: var(--accent); }
 </style>
 </head>
 <body>
@@ -5740,6 +5781,77 @@ function catchupCardHTML(){
   </div>`;
 }
 
+// ── Pool-blue Today (11 Dec 2026, his Claude Design mock) ────────────────────
+// Only in the blue theme. Sits above the usual home, which is left whole below it.
+const BRIS_FROM='2026-12-04';   // the day the 2057-day count started
+function themeBlue(){return document.documentElement.classList.contains('theme-blue');}
+function bhSafe(f){try{return f()||'';}catch(e){warn('blueHome',e);return '';}}
+function bhHero(){
+  const left=cpDaysTo(BRISBANE_DAY);
+  const all=Math.max(1,v2DaysBetween(BRIS_FROM,BRISBANE_DAY));
+  const pct=Math.max(0,Math.min(100,(1-left/all)*100));
+  const st=state.streaks?displayedWorkoutStreak():null;
+  return '<div class="bh-hero"><div class="bh-kicker">Brisbane 2032</div>'+
+    '<div class="bh-row"><div><span class="bh-big">'+left+'</span><span class="bh-unit">days</span></div>'+
+    (st!=null?'<div class="bh-streak"><div class="bh-streak-n">'+st+'</div><div class="bh-sub">day streak</div></div>':'')+'</div>'+
+    '<div class="bh-bar"><div class="bh-bar-fill" style="width:'+pct.toFixed(2)+'%"></div><div class="bh-bar-dot" style="left:'+pct.toFixed(2)+'%"></div></div></div>';
+}
+function bhMeet(){
+  const today=localToday();
+  const c=CHECKPOINTS.find(function(x){return x.d>=today&&x.f50&&(x.f100||/meet|mefob|trials/i.test(x.label));});
+  if(!c)return '';
+  const when=new Date(c.d+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+  return '<div class="bh-card bh-split"><div><div class="bh-sub">Next meet</div><div class="bh-title">'+esc(c.label)+' · '+when+'</div>'+
+    '<div class="bh-mono bh-accent-dim">50 free · target '+esc(cpTime(c,'f50'))+'</div></div>'+
+    '<div class="bh-right"><div class="bh-num">'+cpDaysTo(c.d)+'</div><div class="bh-sub">days left</div></div></div>';
+}
+function bhSwim(){
+  const ds=localToday();
+  const abbr=WEEK_ABBR[new Date(ds+'T12:00:00').getDay()];
+  const m=widgetSwimPlanned(ds);
+  const when=new Date(ds+'T12:00:00').toLocaleDateString('en-GB',{weekday:'short'});
+  const tag=soloRole(abbr,ds);
+  let title,main='';
+  if(tag){
+    const x=SOLO_V2.find(function(v){return v.tag===tag;});
+    title=x?x.t.split(' · ')[0]:'Swim';
+    const it=v2Spec(tag,ds).find(function(i){return i.main;});
+    if(it){
+      const t=v2Line(it).t;
+      const head=t.split(' · ')[0];
+      const lv=/leave every ([\d:]+)/.exec(t),tg=/target ([\d:.]+s?)/.exec(t),rs=/rest ([\d:]+)/.exec(t);
+      main='<div class="bh-main"><span class="bh-sub">Main set</span> <b>'+esc(head)+'</b></div>'+
+        '<div class="bh-main">'+(lv?'<span class="bh-sub">leave every</span> <span class="bh-mono bh-strong">'+lv[1]+'</span>':(rs?'<span class="bh-sub">rest</span> <span class="bh-mono bh-strong">'+rs[1]+'</span>':''))+
+        (tg?' <span class="bh-sub" style="margin-left:14px">target</span> <span class="bh-mono bh-target">'+tg[1]+'</span>':'')+'</div>';
+    }
+  }else if(m){title='Club';}
+  else return '<div class="bh-card"><div class="bh-sub">Today · '+when+'</div><div class="bh-h">Rest day</div></div>';
+  let sent='';try{sent=localStorage.getItem('grind_watch_sent')||'';}catch(_){}
+  const watch=tag&&HAS_WATCH?'<div class="bh-watch">✓ '+(sent===ds?'On your watch':'Goes to your watch on sync')+' · logs itself after sync</div>':'';
+  return '<div class="bh-card bh-swim" onclick="switchTab(\'workout\',navBtnFor(\'workout\'))"><div class="bh-split"><div class="bh-accent-dim bh-small">Today · '+when+'</div><div class="bh-mono">'+(m/1000).toFixed(1)+' km</div></div>'+
+    '<div class="bh-h">'+esc(title)+'</div>'+main+watch+'</div>';
+}
+function bhWeek(){
+  const from=v2WeekStart(localToday()),today=localToday();
+  const L=['M','T','W','T','F','S','S'];
+  const done={};
+  (state.swimPractices||[]).forEach(function(p){const d=p.date&&String(p.date).slice(0,10);if(d)done[d]=(done[d]||0)+v2PracticeMetres(p);});
+  let bars='',max=1,dTot=0,pTot=0;const rows=[];
+  for(let k=0;k<7;k++){const d=v2AddDays(from,k);const dn=done[d]||0,pl=widgetSwimPlanned(d);rows.push({d,dn,pl});max=Math.max(max,dn,pl);}
+  rows.forEach(function(r,k){
+    const past=r.d<today,isT=r.d===today;
+    const v=r.dn||r.pl;const h=v?Math.max(6,Math.round(v/max*38)):2;
+    if(r.dn)dTot+=r.dn;else if(!past)pTot+=r.pl;
+    const cls=r.dn?'bh-wb done':(v&&!past?'bh-wb plan':'bh-wb none');
+    bars+='<div class="bh-wcol'+(isT?' today':'')+'"><div class="bh-wslot"><div class="'+cls+'" style="height:'+h+'px"></div></div>'+
+      '<div class="bh-wl">'+(v?(v/1000).toFixed(1):'rest')+'</div><div class="bh-wl">'+L[k]+'</div></div>';
+  });
+  return '<div class="bh-week"><div class="bh-split"><div class="bh-sub">This week in the water</div><div class="bh-mono bh-small">'+(dTot/1000).toFixed(1)+' done · '+(pTot/1000).toFixed(1)+' planned</div></div><div class="bh-wrow">'+bars+'</div></div>';
+}
+function blueHomeHTML(){
+  if(!themeBlue())return '';
+  return '<div class="bh">'+bhSafe(bhHero)+bhSafe(bhMeet)+bhSafe(bhSwim)+bhSafe(bhWeek)+'</div>';
+}
 function renderHome(){
   renderTitle();
   const s=state.streaks;
@@ -6006,7 +6118,7 @@ function renderHome(){
       <div class="home-col-right">${reviewCard}${examCard}${planCard}${cpHomeHTML()}${forecastHomeHTML()}${proteinRowHTML()}${hinaHomeHTML()}${recapRowHTML()}${shaderToggleHTML()}</div>
     </div>`;
   } else {
-    html=streakRow+catchupCardHTML()+adaptHomeHTML()+todayLine+homeFocusHTML()+reviewCard+examCard+timerWidget+focusCard+planCard+cpHomeHTML()+forecastHomeHTML()+proteinRowHTML()+hinaHomeHTML()+recapRowHTML()+shaderToggleHTML();
+    html=blueHomeHTML()+streakRow+catchupCardHTML()+adaptHomeHTML()+todayLine+homeFocusHTML()+reviewCard+examCard+timerWidget+focusCard+planCard+cpHomeHTML()+forecastHomeHTML()+proteinRowHTML()+hinaHomeHTML()+recapRowHTML()+shaderToggleHTML();
   }
   const _scroll=document.querySelector('.scroll');
   const _scrollTop=_scroll?_scroll.scrollTop:0;
