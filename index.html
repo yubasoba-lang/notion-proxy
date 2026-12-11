@@ -9692,8 +9692,21 @@ const GYM_ONLY_DAY=POOL_MORNINGS_ONLY?'Thu':'Fri';
 const CLUB_PAUSES=[{from:'2026-12-15',to:'2027-02-14'}];
 const CLUB_PAUSE_ROLE={Tue:'v2aer',Thu:'v2base'};
 function clubPaused(ds){return CLUB_PAUSES.some(function(p){return ds>=p.from&&ds<=p.to;});}
+// Pesterzsébet, the 33 m pool (its holiday notice, published 7 Dec 2026; his screenshot,
+// 11 Dec): shut for maintenance 19–24 Dec and on 1 Jan; open only 06:00–14:00 on 25, 26
+// and 31 Dec. The notice says "19–25" but also lists the 25th as open, so the 25th is
+// read as open. A day has no pool when this one is shut and Ludovika is not the pool that
+// day (Sat 19 Dec is a Ludovika day, so it stays a swim). Mirrored in api/calendar.js.
+const POOL33_CLOSED=['2026-12-19','2026-12-20','2026-12-21','2026-12-22','2026-12-23','2026-12-24','2027-01-01'];
+const POOL33_SHORT={'2026-12-25':'14:00','2026-12-26':'14:00','2026-12-31':'14:00'};
+function noPoolDay(ds){
+  if(!ds||POOL33_CLOSED.indexOf(ds)<0)return false;
+  return v2PoolM(ds)!==25;
+}
 // The solo session on date ds, or undefined. Every reader with a date goes through this.
+// A day with no pool has none: no swim on the watch, none counted as planned or missed.
 function soloRole(abbr,ds){
+  if(ds&&noPoolDay(ds))return undefined;
   if(SOLO_DAY_ROLE[abbr])return SOLO_DAY_ROLE[abbr];
   if(!POOL_MORNINGS_ONLY&&ds&&clubPaused(ds))return CLUB_PAUSE_ROLE[abbr];
   return undefined;
@@ -10692,6 +10705,48 @@ function v2PoolM(ds){
   if(LUDOVIKA_CLOSED.some(function(c){return ds>=c.from&&ds<=c.to;}))return SOLO_POOL_M;
   return 25;
 }
+// No-pool days in the coming week (his call, 11 Dec 2026). The gym is open 24/7, so a
+// swim-only day becomes a short, easy land session there — it keeps the streak and leaves
+// him fresh for the water — and a swim-then-lift day keeps just the lift. soloRole drops
+// the swim itself, so nothing is sent to the watch. Plans are keyed by weekday, so this
+// rewrites the next seven days, the way the club pause and Friday legs do above.
+const LAND_BLOCKS=[
+  {h:'Easy cardio',x:[['Stationary Bike','20 min easy, nose breathing — it stands in for the swim']]},
+  {h:'Shoulder',x:[['Face Pulls','3 × 15 light'],['Cable External Rotation','3 × 15 each, light']]},
+  {h:'Core',x:[['Side Plank','3 × 30s each side']]},
+];
+const LAND_NOTE='Pool closed today — an easy land session in the gym, 30 to 40 minutes: bike easy, shoulder care, a little core, then five minutes of mobility (hips, ankles, upper back). Nothing that leaves the legs or shoulders sore. Log it: it keeps the streak.';
+function poolDayPlans(today){
+  if(!TRAIN_V2)return;
+  for(let k=0;k<7;k++){
+    const d=v2AddDays(today,k);
+    if(d<TRAINING_V2_START)continue;
+    const abbr=WEEK_ABBR[new Date(d+'T12:00:00').getDay()];
+    const sp=SESSION_PLAN[abbr];
+    const w=WORKOUT_WEEK.find(function(x){return x.abbr===abbr;});
+    const isPool=function(b){return /^Pool/.test(b.h);};
+    if(noPoolDay(d)){
+      if(!sp||!sp.blocks.some(isPool))continue;
+      const swimOnly=!sp.blocks.some(function(b){return b!==CORE_MORNING_BLOCK&&!isPool(b);});
+      SESSION_PLAN[abbr]=swimOnly
+        ?Object.assign({},sp,{title:'Land · gym, easy',note:LAND_NOTE,blocks:sp.blocks.filter(function(b){return !isPool(b);}).concat(LAND_BLOCKS)})
+        :Object.assign({},sp,{note:'Pool closed today — no swim, just the lift. '+sp.note.replace(/^Solo swim[^.]*\.\s*/,''),blocks:sp.blocks.filter(function(b){return !isPool(b);})});
+      if(w)w.sub=swimOnly?'Gym · Land session, pool closed':w.sub.replace(/^Swim · [^,]*, then /,'')+' (pool closed)';
+      if(DAY_PLAN[abbr])DAY_PLAN[abbr]=DAY_PLAN[abbr].filter(function(it){
+        return !(it.k==='travel'&&/pool|Pool to/i.test(it.l))&&!(it.k==='swim'&&!swimOnly);
+      }).map(function(it){
+        return it.k==='swim'?Object.assign({},it,{k:'gym',l:'Gym · land session',n:'pool closed · 30 to 40 min, easy · the gym is open 24/7'}):it;
+      });
+    }else if(POOL33_SHORT[d]&&soloRole(abbr,d)&&v2PoolM(d)!==25){
+      const shut=POOL33_SHORT[d];
+      if(sp)SESSION_PLAN[abbr]=Object.assign({},sp,{note:'Pool closes '+shut+' today (holiday hours). '+sp.note});
+      if(DAY_PLAN[abbr])DAY_PLAN[abbr]=DAY_PLAN[abbr].map(function(it){
+        return it.k==='swim'?Object.assign({},it,{n:(it.n?it.n+' · ':'')+'pool closes '+shut}):it;
+      });
+    }
+  }
+}
+poolDayPlans(localToday());
 // 33 → 25 and 66 → 50, the broken 100 becomes 4 × 25, and the metres lost go back
 // into the main free set (or the steady 100s) so the session keeps its size.
 function v2To25(items){
@@ -10984,7 +11039,8 @@ function homeFocusRows(ds){
   if(gm){
     const g=gm[1];
     let f='Full range, controlled lowering.',goal='Clean reps. Stop a set before form breaks.';
-    if(/Lower power/i.test(g)){f='Move every rep fast. Quality over load.';goal='Stop a set when the speed drops, same rule as the sprints.';}
+    if(/Land/i.test(g)){f='Pool closed. Easy bike, shoulder care, a little core, five minutes of mobility.';goal='Streak kept, and fresh for the next swim. Nothing sore tomorrow.';}
+    else if(/Lower power/i.test(g)){f='Move every rep fast. Quality over load.';goal='Stop a set when the speed drops, same rule as the sprints.';}
     else if(/light/i.test(g)){f='Light and crisp. Keep it easy on the legs.';goal='Leave fresh for tomorrow\'s swim.';}
     else if(/press/i.test(g)){f='Pain-free range only on the press. Keep the cuff work.';goal='A strong pull and a quiet shoulder.';}
     else if(/Pull/i.test(g)){f='Lats first. Full stretch at the top, controlled lowering.';goal='Every rep with the back, not the arms.';}
