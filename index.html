@@ -9,6 +9,14 @@
 <meta name="theme-color" content="#070810">
 <title>GRIND</title>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@200;300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&family=Ma+Shan+Zheng&family=Rajdhani:wght@300;400;500&display=swap" rel="stylesheet">
+<script>
+// Pool-blue theme (11 Dec 2026, his Claude Design mock). Off unless chosen: ?theme=blue
+// turns it on for this device, ?theme=off goes back. The original look is untouched.
+(function(){try{var q=String(location.search||'');
+if(/[?&]theme=blue(&|$)/.test(q))localStorage.setItem('grind_theme','blue');
+if(/[?&]theme=(off|original)(&|$)/.test(q))localStorage.removeItem('grind_theme');
+if(localStorage.getItem('grind_theme')==='blue')document.documentElement.classList.add('theme-blue');}catch(_){}})();
+</script>
 <style>
 :root {
   --bg:        #000000;
@@ -1156,6 +1164,42 @@ body.ls-rot #lsTimer .ls-sub { font-size: 13px; }
 .life-stat-bar{height:3px;background:var(--border);border-radius:2px;overflow:hidden;}
 .life-stat-fill{height:100%;background:var(--gold);border-radius:2px;transition:width 0.5s ease;}
 .life-stat-level{font-size:11px;font-weight:700;color:var(--gold);min-width:26px;text-align:right;font-variant-numeric:tabular-nums;}
+
+/* ══ Pool-blue theme ═══════════════════════════════════════════════════════════
+   Only under html.theme-blue. Colours, type and card shape change; nothing moves. */
+html.theme-blue {
+  --bg:#000000; --bg-card:#08131f; --bg-mid:#0b1826; --bg-hi:#10223a;
+  --border:#13263a; --border-hi:#1b3550; --border-glow:#27496b;
+  --text-hi:#f3f7fb; --text:#b3c2d1; --text-dim:#6b8095; --text-faint:#34495e;
+  --gold:#9cc4e4; --gold-hi:#5cbcf0; --gold-dim:#1f3d5c; --gold-glow:rgba(92,188,240,0.08);
+  --green-text:#5fd0a0; --red-text:#e0473a; --red-hi:#ef4a3c;
+  --accent:#5cbcf0; --hero-red:#e33b2e;
+}
+html.theme-blue body::before {
+  background-image:
+    radial-gradient(ellipse 60% 50% at 15% 20%, rgba(70,150,220,0.07) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 55% at 88% 78%, rgba(40,110,190,0.05) 0%, transparent 70%);
+}
+html.theme-blue .header { background: rgba(2,8,15,0.92); }
+html.theme-blue .nav { background: rgba(2,8,15,0.97); }
+html.theme-blue .nav-btn.active .nav-label, html.theme-blue .nav-btn.active .nav-icon { color: var(--accent); }
+html.theme-blue .cal-card, html.theme-blue .study-widget, html.theme-blue .focus-card,
+html.theme-blue .recap-card, html.theme-blue .next-exam-card, html.theme-blue .tmpl-section,
+html.theme-blue .rival-status-card, html.theme-blue .wec, html.theme-blue .title-sheet {
+  background: var(--bg-card); border-color: var(--border); border-radius: 12px;
+}
+html.theme-blue #cmd-palette { background: var(--bg-mid); border-radius: 12px; }
+/* Type: the narrow display face gives way to tight, heavy Inter, as in the mock. */
+html.theme-blue .wordmark, html.theme-blue .streak-num, html.theme-blue .muscle-pct-big,
+html.theme-blue .load-pct, html.theme-blue .sidebar-clock-time, html.theme-blue .sidebar-session-timer,
+html.theme-blue #lsTimer .ls-num, html.theme-blue [style*="Bebas"] {
+  font-family: 'Inter', sans-serif !important; font-weight: 800; letter-spacing: -0.02em !important;
+}
+html.theme-blue .wordmark { letter-spacing: 0.12em !important; text-shadow: none; }
+/* Buttons and inputs pick up the rounder card shape. */
+html.theme-blue .wec-log-btn, html.theme-blue .action-btn, html.theme-blue .sleep-btn,
+html.theme-blue .wec-inp, html.theme-blue .workout-input, html.theme-blue .sil-toggle-btn { border-radius: 10px; }
+html.theme-blue .task-item.done .task-cb { background: rgba(92,188,240,0.15); border-color: var(--accent); color: var(--accent); }
 </style>
 </head>
 <body>
@@ -13773,7 +13817,10 @@ void main() {
 // the top value here starts fighting the text that sits on top of it.
 // Tops out around #2d2d30. --text-faint was raised to #333 to stay above it:
 // at #202020 faint labels ended up darker than the ground behind them.
-const SHADER_COLORS=[
+const SHADER_COLORS=document.documentElement.classList.contains('theme-blue')?[  // pool blue (theme)
+  [0.000,0.004,0.012],[0.008,0.035,0.070],[0.020,0.075,0.140],[0.035,0.130,0.230],
+  [0.050,0.180,0.300],[0.035,0.130,0.230],[0.020,0.090,0.170],[0.010,0.050,0.100],
+]:[
   [0.000,0.000,0.000],
   [0.043,0.043,0.047],
   [0.098,0.098,0.106],
