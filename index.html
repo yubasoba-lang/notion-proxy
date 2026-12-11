@@ -13319,7 +13319,8 @@ const GARMIN_LIFT_MAP={
   'plyo|33':'Box Jumps','plyo|37':'Broad Jumps','cardio|6':'Pogo Hops',
   'lunge|18':'Bulgarian Split Squat','deadlift|23':'Dumbbell Romanian Deadlift',
   'hip_raise|1':'Hip Thrust','calf_raise|19':'Calf Raise Machine',
-  // deadlift|17 (4 sets, 51–60 kg, in the main-lift slot) is left out until he says what it was.
+  'deadlift|17':'Smith Machine Squat',   // his watch has no Smith squat; he picks this one (his word, 11 Dec 2026)
+  // curl|16 below is Hammer Curls on a machine (33–40 kg is the stack, not dumbbells).
   // Upper · Light (5 Dec)
   'flye|11':'Machine Rear Delt Fly','lateral_raise|null':'Cable Lateral Raises',
   'shoulder_stability|0':'Cable 90/90 External Rotation','pull_up|38':'Scapular Pull-ups',
@@ -13384,6 +13385,11 @@ async function watchImportStrength(force){
   let n=0;
   for(const act of acts){
     // 'kept' was the first version's marker (sets saved, nothing logged): those are read again.
+    // A stretch or mobility session on the watch ticks that day's Mobility row (11 Dec 2026).
+    if(act.type==='WeightTraining'&&/stretch|mobility|yoga/i.test(String(act.name||''))){
+      try{const k='grind_mobility_days';const mm=JSON.parse(localStorage.getItem(k)||'{}')||{};const dd=String(act.start||'').slice(0,10);
+        if(/^\d{4}-\d{2}-\d{2}$/.test(dd)&&!mm[dd]){mm[dd]=1;localStorage.setItem(k,JSON.stringify(mm));if(currentTab==='home')renderHome();}}catch(_){}
+    }
     if(act.type!=='WeightTraining'||(mem.done[act.id]&&mem.done[act.id]!=='kept'))continue;
     const date=String(act.start||'').slice(0,10);
     const nm=String(act.name||'');
