@@ -2271,7 +2271,7 @@ function trainingSituation(dateStr,myStudyH){
   if(!state.workoutDaysLoaded)return null;
   const names=(state.workoutNamesByDay||{})[dateStr]||new Set();
   const trained=(state.workoutDaySet||new Set()).has(dateStr);
-  const n=trained?scheduledWorkoutStreak(dateStr):0;
+  const n=trained?workoutStreakParts(dateStr).trained:0;   // her line counts sessions, not days
   if(trained&&[5,10,20,30,50].includes(n))
     return{k:'wkstreak',ctx:`場面: 優和くんがトレーニングを予定どおり${n}回続けている。`};
   if(names.has('Swimming'))
@@ -3521,19 +3521,43 @@ function dayKind(ds){
 // Rest and optional days still can't break it. Today can't either — it only counts
 // once something is logged, so the number never accuses you at 9am.
 // endDs lets 影 ask what the streak was on a past day; defaults to today.
-function scheduledWorkoutStreak(endDs){
+// Rest counts too (his call, 11 Dec 2026): a planned rest day and a day marked sick or
+// exam now add one, like a training day, because following the plan is the discipline.
+// The number is calendar days in the run; the parts say how many were which. A rest or
+// sick day only counts once a trained day sits behind it in the same run, so the days
+// before the streak began, and the dead days that ended an old one, never inflate it.
+// A training day missed for no reason still adds nothing and still uses up the grace.
+function workoutStreakParts(endDs){
   const done=state.workoutDaySet||new Set();
   const end=endDs||localToday();
-  let n=0,gap=0,ds=end;
+  const out={n:0,trained:0,rest:0,sick:0,exam:0};
+  let gap=0,ds=end,pend={rest:0,sick:0,exam:0};
   // Past the 90 loaded days the kept history answers (see STREAK_HIST_FROM).
   const span=Math.max(WORKOUT_DAYS_WINDOW,v2DaysBetween(STREAK_HIST_FROM,end)+1);
   for(let i=0;i<span;i++){
-    if(done.has(ds)||streakHistHas(ds)){n++;gap=0;}
-    else if(dayKind(ds)==='rest'){/* a scheduled rest day is not a gap at all */}
-    else{gap++;if(gap>=STREAK_GRACE)break;}
+    if(done.has(ds)||streakHistHas(ds)){
+      out.trained++;out.rest+=pend.rest;out.sick+=pend.sick;out.exam+=pend.exam;
+      pend={rest:0,sick:0,exam:0};gap=0;
+    }else if(dayKind(ds)==='rest'){
+      const off=typeof offDay==='function'?offDay(ds):null;
+      pend[off||'rest']++;
+    }else{gap++;if(gap>=STREAK_GRACE)break;}
     ds=prevDay(ds);
   }
-  return n;
+  out.n=out.trained+out.rest+out.sick+out.exam;
+  return out;
+}
+function scheduledWorkoutStreak(endDs){return workoutStreakParts(endDs).n;}
+// "98 trained · 4 rest · 2 sick" — the parts that are not zero.
+function workoutStreakSplit(){
+  if(!state.workoutDaysLoaded)return '';
+  const p=workoutStreakParts();
+  if(!p.n||(p.rest+p.sick+p.exam)===0)return '';
+  const bits=[p.trained+' trained'];
+  if(p.rest)bits.push(p.rest+' rest');
+  if(p.sick)bits.push(p.sick+' sick');
+  if(p.exam)bits.push(p.exam+' exam');
+  return bits.join(' · ');
 }
 function todaysSession(){
   const abbr=WEEK_ABBR[new Date().getDay()];
@@ -5898,6 +5922,9 @@ function renderHome(){
       <div id="homePlanNext" style="font-size:11px;color:var(--text);margin-top:4px">${esc(planNextLine())}</div>
     </div>`;
   }
+  // Trained / rest / sick split of the workout streak, only once a rest or sick day is in it.
+  const wkSplit=s?workoutStreakSplit():'';
+  const wkSplitHTML=wkSplit?'<span style="margin-left:auto;font-size:9px;letter-spacing:0.08em;color:var(--text-faint);white-space:nowrap">'+esc(wkSplit)+'</span>':'';
   const streakRow=`<div class="streak-row">
     <div class="streak-item">
       <svg class="streak-svg" width="17" height="17" viewBox="0 0 14 14" fill="currentColor">
@@ -5924,7 +5951,7 @@ function renderHome(){
         <path d="M1,10.5 C2.5,9.2 4,9.2 5.5,10.5 C7,11.8 8.5,11.8 10,10.5 C11.5,9.2 12.5,9.4 13,10"/>
       </svg>
       <span class="streak-num">${swimsLast7()}</span>
-    </div>
+    </div>${wkSplitHTML}
   </div>`;
 
   let html;
