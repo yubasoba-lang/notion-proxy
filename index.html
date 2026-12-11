@@ -1211,6 +1211,14 @@ html.theme-blue .wec-log-btn, html.theme-blue .workout-submit-btn, html.theme-bl
 html.theme-blue .next-exam-name, html.theme-blue .study-active-subject { font-size: 17px !important; font-weight: 700; color: var(--text-hi); text-transform:none !important; letter-spacing:0 !important; }
 html.theme-blue .streak-row { border-bottom-color: var(--border); }
 html.theme-blue .exam-tag, html.theme-blue .diff-pill { text-transform:none !important; letter-spacing:0 !important; border-radius: 999px !important; font-size: 11px !important; }
+html.theme-blue .bh-rows { margin: 4px 0 8px; }
+html.theme-blue .bh-line { display:flex; align-items:center; gap:12px; padding: 11px 2px; border-bottom: 1px solid var(--border); cursor:pointer; }
+html.theme-blue .bh-k { width: 66px; flex-shrink:0; font-size: 13px; color: var(--text-dim); }
+html.theme-blue .bh-v { flex:1; display:flex; align-items:center; gap:8px; font-size: 17px; font-weight: 700; color: var(--text-hi); }
+html.theme-blue .bh-tick { width:16px; height:16px; border-radius:50%; border:1.5px solid var(--text-dim); display:inline-flex; align-items:center; justify-content:center; font-size:10px; flex-shrink:0; }
+html.theme-blue .bh-tick.on { background: var(--accent); border-color: var(--accent); color:#03121f; }
+html.theme-blue .bh-chip { display:inline-flex; align-items:center; gap:5px; font-size: 13px; font-weight: 500; color: var(--text); margin-right: 8px; }
+html.theme-blue .bh-chip.on { color: var(--text-dim); text-decoration: line-through; }
 /* Pool-blue Today block */
 html.theme-blue .bh { margin: 4px 0 14px; }
 html.theme-blue .bh-hero { padding: 6px 2px 4px; }
@@ -5857,9 +5865,44 @@ function bhWeek(){
   });
   return '<div class="bh-week"><div class="bh-split"><div class="bh-sub">This week in the water</div><div class="bh-mono bh-small">'+(dTot/1000).toFixed(1)+' done · '+(pTot/1000).toFixed(1)+' planned</div></div><div class="bh-wrow">'+bars+'</div></div>';
 }
+// Gym · Mobility · Study rows, as in the mock.
+const BH_MOB_KEY='grind_mobility_days';
+function bhMobDone(ds){try{return !!(JSON.parse(localStorage.getItem(BH_MOB_KEY)||'{}')[ds]);}catch(_){return false;}}
+function bhMobToggle(){
+  let m={};try{m=JSON.parse(localStorage.getItem(BH_MOB_KEY)||'{}')||{};}catch(_){}
+  const d=localToday();if(m[d])delete m[d];else m[d]=1;
+  try{localStorage.setItem(BH_MOB_KEY,JSON.stringify(m));}catch(_){}
+  renderHome();
+}
+function bhTick(on){return '<span class="bh-tick'+(on?' on':'')+'">'+(on?'✓':'')+'</span>';}
+function bhRows(){
+  const ds=localToday(),abbr=WEEK_ABBR[new Date(ds+'T12:00:00').getDay()];
+  let out='';
+  const ts=todaysSession();
+  const sp=SESSION_PLAN[abbr];
+  if(ts&&sp&&Array.isArray(sp.blocks)){
+    const ex=[];sp.blocks.forEach(function(b){if(/^(core · at home|pool|if the)/i.test(b.h||''))return;(b.x||[]).forEach(function(x){ex.push(x[0]);});});
+    if(ex.length){
+      const done=(state.workoutDaySet||new Set()).has(ds);
+      out+='<div class="bh-line" onclick="switchTab(\'workout\',navBtnFor(\'workout\'))"><div class="bh-k">Gym</div><div class="bh-v">'+bhTick(done)+esc(String(ts.sub||ts.label||'').replace(/^gym\s*·\s*/i,''))+'</div><div class="bh-mono bh-small">'+ex.length+' ex</div></div>';
+    }
+  }
+  out+='<div class="bh-line" onclick="bhMobToggle()"><div class="bh-k">Mobility</div><div class="bh-v">'+bhTick(bhMobDone(ds))+'10 min</div><div class="bh-sub">ankles · upper back · hips</div></div>';
+  try{
+    const L=planLayout(ds),ix=planIndex();
+    const its=((L&&L.items&&L.items[ds])||[]).map(function(x){return ix.byId[x.id];}).filter(function(t){return t&&t.kind==='study';});
+    if(its.length){
+      const isDone=function(t){const p=state.planDone&&state.planDone[t.id];return !!(p&&p.done);};
+      const n=its.filter(isDone).length;
+      const chips=its.slice(0,4).map(function(t){return '<span class="bh-chip'+(isDone(t)?' on':'')+'">'+bhTick(isDone(t))+esc(t.title)+'</span>';}).join('');
+      out+='<div class="bh-line" onclick="switchTab(\'plan\',navBtnFor(\'plan\'))"><div class="bh-k">Study</div><div class="bh-v" style="flex-wrap:wrap">'+chips+'</div><div class="bh-mono bh-small">'+n+' / '+its.length+'</div></div>';
+    }
+  }catch(e){warn('bhRows study',e);}
+  return out?'<div class="bh-rows">'+out+'</div>':'';
+}
 function blueHomeHTML(){
   if(!themeBlue())return '';
-  return '<div class="bh">'+bhSafe(bhHero)+bhSafe(bhMeet)+bhSafe(bhSwim)+bhSafe(bhWeek)+'</div>';
+  return '<div class="bh">'+bhSafe(bhHero)+bhSafe(bhMeet)+bhSafe(bhSwim)+bhSafe(bhRows)+bhSafe(bhWeek)+'</div>';
 }
 function renderHome(){
   renderTitle();
@@ -13271,6 +13314,19 @@ const GARMIN_LIFT_MAP={
   'leg_raise|1':'Hanging Leg Raises',
   'carry|7':'Dumbbell Farmer Carries',
   'plank|66':'Side Plank',
+  // 11 Dec 2026, from his watch files, set by set against each day's order. Lower ·
+  // Power (10 Dec): the jumps were never logged, so Plyometrics could not rank up.
+  'plyo|33':'Box Jumps','plyo|37':'Broad Jumps','cardio|6':'Pogo Hops',
+  'lunge|18':'Bulgarian Split Squat','deadlift|23':'Dumbbell Romanian Deadlift',
+  'hip_raise|1':'Hip Thrust','calf_raise|19':'Calf Raise Machine',
+  // deadlift|17 (4 sets, 51–60 kg, in the main-lift slot) is left out until he says what it was.
+  // Upper · Light (5 Dec)
+  'flye|11':'Machine Rear Delt Fly','lateral_raise|null':'Cable Lateral Raises',
+  'shoulder_stability|0':'Cable 90/90 External Rotation','pull_up|38':'Scapular Pull-ups',
+  'curl|16':'Hammer Curls','curl|34':'Reverse Curls','curl|18':'Dumbbell Wrist Curls','curl|30':'Dumbbell Wrist Extensions',
+  // Pull and Press (6 Dec)
+  'bench_press|9':'Incline Dumbbell Press','shoulder_press|null':'Machine Shoulder Press',
+  'flye|0':'Pectoral Fly','triceps_extension|5':'Cable Overhead Tricep Extension',
 };
 // One log row per exercise: the sets the watch counted, at the heaviest weight (the
 // least assist on an assisted lift), with the reps done at that weight. A set with no
@@ -13358,6 +13414,22 @@ async function watchImportStrength(force){
       mem.done[act.id]='lifts';n+=g.n;
       showToast('Gym from the watch · '+g.n+' lifts logged'+(g.unmapped.length?' · '+g.unmapped.length+' not recognised':''),3500);
     }catch(e){warn('watchImportStrength lifts',e);}
+  }
+  // Sessions imported before their lifts were in the map kept those sets: log the
+  // ones the map now knows (a lift already in the log that day is skipped).
+  for(const id of Object.keys(mem.kept)){
+    const k=mem.kept[id];
+    if(!k||!Array.isArray(k.sets))continue;
+    const now=k.sets.filter(function(x){return GARMIN_LIFT_MAP[x.cat+'|'+x.sub];});
+    if(!now.length)continue;
+    try{
+      const g=await watchLogLifts(k.date,now);
+      n+=g.n;
+      k.sets=k.sets.filter(function(x){return !GARMIN_LIFT_MAP[x.cat+'|'+x.sub];});   // never logged twice
+      k.unmapped=(k.unmapped||[]).filter(function(u){return !GARMIN_LIFT_MAP[u];});
+      if(!k.unmapped.length)delete mem.kept[id];
+      if(g.n)showToast('Gym from the watch · '+g.n+' more lifts from '+k.date,3500);
+    }catch(e){warn('watchImportStrength kept',e);}
   }
   save();
   if(n&&currentTab==='workout')renderWorkout();
