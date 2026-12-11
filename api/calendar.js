@@ -387,6 +387,21 @@ function pauseDates(byday){
   return out;
 }
 
+// No pool at all (11 Dec 2026): Pesterzsébet, the 33 m pool, is shut for maintenance
+// 19–24 Dec and on 1 Jan, and Ludovika is shut from the 21st (Sat 19 Dec is a Ludovika
+// day, so it stays). Mirrors POOL33_CLOSED / noPoolDay in index.html. On these days the
+// swim, the trip to the pool and the trip back are taken out, and the swim-only days get
+// an easy land session in the gym (open 24/7) in their place.
+const NO_POOL=["2026-12-20","2026-12-21","2026-12-22","2026-12-23","2026-12-24","2027-01-01"];
+const LAND_DAYS=["2026-12-21","2026-12-22","2026-12-24"];
+const isPoolItem = l => /^(Swim practice|Swim · solo|Leave for the pool|Pool to )/.test(l);
+function noPoolDates(byday,l){
+  if(!isPoolItem(l))return [];
+  const want={SU:0,MO:1,TU:2,WE:3,TH:4,FR:5,SA:6}[byday];
+  return NO_POOL.filter(d=>new Date(d+"T12:00:00Z").getUTCDay()===want).map(d=>d.replace(/-/g,""));
+}
+const withNoPool=(ex,byday,l)=>{const all=(ex||[]).concat(noPoolDates(byday,l));return all.length?all:null;};
+
 export default async function handler(req,res){
   const lines=[
     "BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//GRIND//Weekly plan//EN","CALSCALE:GREGORIAN","METHOD:PUBLISH",
@@ -407,14 +422,14 @@ export default async function handler(req,res){
       lines.push(...vevent({
         date:ANCHOR[day],t:it.t,e:it.e,l:it.l,n:it.n,alarm:it.alarm,
         rrule:`FREQ=WEEKLY;BYDAY=${BYDAY[day]};UNTIL=${v2?V2_UNTIL:untilFor(it)}`,
-        id:["w",day,i,it.l],exdates:club?pauseDates(BYDAY[day]):null,
+        id:["w",day,i,it.l],exdates:withNoPool(club?pauseDates(BYDAY[day]):null,BYDAY[day],it.l),
       }));
       if(club){
         lines.push(...vevent({
           date:pauseDates(BYDAY[day])[0],t:"08:00",e:"09:30",l:"Swim · solo",
           n:"Club is paused for exams. "+(BYDAY[day]==="TU"?"Aerobic and technique":"Base, kick and fly")+" — pick it from Solo sessions · any time the pool is open",
           rrule:`FREQ=WEEKLY;BYDAY=${BYDAY[day]};UNTIL=${CLUB_PAUSE.to.replace(/-/g,"")}T235959Z`,
-          id:["pause",day,"solo"],
+          id:["pause",day,"solo"],exdates:withNoPool(null,BYDAY[day],"Swim · solo"),
         }));
       }
     });
@@ -422,7 +437,7 @@ export default async function handler(req,res){
       lines.push(...vevent({
         date:V2_FIRST[day],t:it.t,e:it.e,l:it.l,n:it.n,alarm:it.alarm,
         rrule:`FREQ=WEEKLY;BYDAY=${BYDAY[day]};UNTIL=${untilFor(it)}`,
-        id:["v2",day,i,it.l],
+        id:["v2",day,i,it.l],exdates:withNoPool(null,BYDAY[day],it.l),
       }));
     });
   });
@@ -431,7 +446,13 @@ export default async function handler(req,res){
     let rr=`FREQ=WEEKLY;BYDAY=${BYDAY[it.day]}`;
     if(it.every)rr+=`;INTERVAL=${it.every}`;
     rr+=`;UNTIL=${it.until||untilFor(it)}`;
-    lines.push(...vevent({date:it.start,t:it.t,e:it.e,l:it.l,n:it.n,alarm:it.alarm,rrule:rr,id:["a",i,it.day,it.l]}));
+    lines.push(...vevent({date:it.start,t:it.t,e:it.e,l:it.l,n:it.n,alarm:it.alarm,rrule:rr,id:["a",i,it.day,it.l],exdates:withNoPool(null,BYDAY[it.day],it.l)}));
+  });
+
+  LAND_DAYS.forEach(d=>{
+    lines.push(...vevent({date:d.replace(/-/g,""),t:"10:00",e:"10:45",l:"Gym · land session",
+      n:"Pool closed · 30 to 40 min easy: bike, shoulder care, a little core, mobility. Log it — it keeps the streak",
+      alarm:15,id:["land",d]}));
   });
 
   lines.push(...await examEvents());
