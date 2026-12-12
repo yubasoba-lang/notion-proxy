@@ -1221,10 +1221,11 @@ html.theme-blue .bh-chip { display:inline-flex; align-items:center; gap:5px; fon
 html.theme-blue .bh-chip.on { color: var(--text-dim); text-decoration: line-through; }
 /* Blue, phone: no wordmark or title — Brisbane is the top of the screen; tabs at the bottom. */
 @media (max-width: 899px) {
-  html.theme-blue .header { position: absolute; top: 0; right: 0; z-index: 30; background: transparent !important; border: none; padding: calc(10px + env(safe-area-inset-top)) 14px 0; backdrop-filter: none; }
+  html.theme-blue .header { position: absolute; top: 0; pointer-events: none; right: 0; z-index: 30; background: transparent !important; border: none; padding: calc(10px + env(safe-area-inset-top)) 14px 0; backdrop-filter: none; }
   html.theme-blue .header .wordmark, html.theme-blue .header .player-title { display: none; }
+  html.theme-blue .header button { pointer-events: auto; }
   html.theme-blue .header .sync-btn, html.theme-blue #tz-btn { opacity: 0.7; font-size: 11px !important; padding: 4px 9px !important; }
-  html.theme-blue .scroll { padding-top: calc(18px + env(safe-area-inset-top)); padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+  html.theme-blue .scroll { padding-top: calc(58px + env(safe-area-inset-top)); padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
   html.theme-blue .nav { position: fixed; left: 0; right: 0; bottom: 0; max-width: 430px; margin: 0 auto; z-index: 60;
     background: rgba(4,12,22,0.94); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
     border-bottom: none; border-top: 1px solid var(--border-hi); padding-bottom: env(safe-area-inset-bottom); }
