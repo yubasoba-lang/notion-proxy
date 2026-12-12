@@ -5889,7 +5889,7 @@ function bhSwim(){
     const it=v2Spec(tag,ds).find(function(i){return i.main;});
     if(it){
       const t=v2Line(it).t;
-      const head=t.split(' · ')[0];
+      const head=t.split(' · ')[0].split(' as ')[0].split(', ')[0];
       const lv=/leave every ([\d:]+)/.exec(t),tg=/target ([\d:.]+s?)/.exec(t),rs=/rest ([\d:]+)/.exec(t);
       main='<div class="bh-main"><span class="bh-sub">Main set</span> <b>'+esc(head)+'</b></div>'+
         '<div class="bh-main">'+(lv?'<span class="bh-sub">leave every</span> <span class="bh-mono bh-strong">'+lv[1]+'</span>':(rs?'<span class="bh-sub">rest</span> <span class="bh-mono bh-strong">'+rs[1]+'</span>':''))+
@@ -5938,7 +5938,7 @@ function bhRows(){
     const ex=[];sp.blocks.forEach(function(b){if(/^(core · at home|pool|if the)/i.test(b.h||''))return;(b.x||[]).forEach(function(x){ex.push(x[0]);});});
     if(ex.length){
       const done=(state.workoutDaySet||new Set()).has(ds);
-      out+='<div class="bh-line" onclick="switchTab(\'workout\',navBtnFor(\'workout\'))"><div class="bh-k">Gym</div><div class="bh-v">'+bhTick(done)+esc(String(ts.sub||ts.label||'').replace(/^gym\s*·\s*/i,''))+'</div><div class="bh-mono bh-small">'+ex.length+' ex</div></div>';
+      out+='<div class="bh-line" onclick="switchTab(\'workout\',navBtnFor(\'workout\'))"><div class="bh-k">Gym</div><div class="bh-v">'+bhTick(done)+esc(String(ts.sub||ts.label||'').replace(/^.*gym\s*·\s*/i,'').split(',')[0])+'</div><div class="bh-mono bh-small">'+ex.length+' ex</div></div>';
     }
   }
   out+='<div class="bh-line" onclick="bhMobToggle()"><div class="bh-k">Mobility</div><div class="bh-v">'+bhTick(bhMobDone(ds))+'10 min</div></div>';
