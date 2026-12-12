@@ -1235,6 +1235,10 @@ html.theme-blue .bh-chip.on { color: var(--text-dim); text-decoration: line-thro
   html.theme-blue .nav-btn.active { color: var(--accent); }
   html.theme-blue .nav-btn.active::after { display: none; }
 }
+/* Closer to the mock: near-black page, flat cards, no borders. */
+html.theme-blue body, html.theme-blue .app { background:#000 !important; }
+html.theme-blue #shaderBg { opacity:0.35 !important; }
+html.theme-blue .bh-card { background:#0c1b2a !important; border:none !important; border-radius:10px !important; }
 /* Pool-blue Today block */
 html.theme-blue .bh { margin: 4px 0 14px; }
 html.theme-blue .bh-hero { padding: 6px 2px 4px; }
@@ -5829,6 +5833,15 @@ function bhHero(){
     (st!=null?'<div class="bh-streak"><div class="bh-streak-n">'+st+'</div><div class="bh-sub">day streak</div></div>':'')+'</div>'+
     '<div class="bh-bar"><div class="bh-bar-fill" style="width:'+pct.toFixed(2)+'%"></div><div class="bh-bar-dot" style="left:'+pct.toFixed(2)+'%"></div></div></div>';
 }
+function bhExam(){
+  const today=localToday();
+  const e=(state.exams||[]).filter(function(x){return !x.archive&&x.date&&x.date.slice(0,10)>=today;}).sort(function(a,b){return a.date.localeCompare(b.date);})[0];
+  if(!e)return '';
+  const d=e.date.slice(0,10),n=cpDaysTo(d);
+  const when=new Date(d+'T12:00:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
+  return '<div class="bh-card bh-split" onclick="switchTab(\'exams\',navBtnFor(\'exams\'))"><div><div class="bh-sub">Next exam</div><div class="bh-title">'+esc(e.name||e.title||'Exam')+' <span style="font-weight:400;color:var(--text-dim)">· '+when+'</span></div></div>'+
+    '<div class="bh-right"><span class="bh-num" style="font-size:34px">'+(n===0?'Today':n)+'</span>'+(n===0?'':' <span class="bh-sub">'+(n===1?'day':'days')+'</span>')+'</div></div>';
+}
 function bhMeet(){
   const today=localToday();
   const c=CHECKPOINTS.find(function(x){return x.d>=today&&x.f50&&(x.f100||/meet|mefob|trials/i.test(x.label));});
@@ -5919,7 +5932,7 @@ function bhRows(){
 let _blueStudyBits={timer:'',focus:''};
 function blueHomeHTML(){
   if(!themeBlue())return '';
-  return '<div class="bh">'+bhSafe(bhHero)+bhSafe(bhMeet)+bhSafe(bhSwim)+bhSafe(bhRows)+bhSafe(bhWeek)+'</div>';
+  return '<div class="bh">'+bhSafe(bhHero)+bhSafe(bhMeet)+bhSafe(bhSwim)+bhSafe(bhExam)+bhSafe(bhRows)+bhSafe(bhWeek)+'</div>';
 }
 function renderHome(){
   renderTitle();
@@ -6190,7 +6203,7 @@ function renderHome(){
     // Blue theme (11 Dec 2026, his layout): the Gym row replaces the set-by-set card, Start
     // studying moves to the Plan tab and Today's focus to the Study tab, protein leaves Home.
     _blueStudyBits={timer:timerWidget,focus:focusCard};
-    if(themeBlue())html=blueHomeHTML()+streakRow+catchupCardHTML()+adaptHomeHTML()+todayLine+examCard+planCard+cpHomeHTML()+forecastHomeHTML()+hinaHomeHTML()+recapRowHTML()+shaderToggleHTML();
+    if(themeBlue())html=blueHomeHTML()+streakRow+catchupCardHTML()+adaptHomeHTML()+todayLine+planCard+cpHomeHTML()+forecastHomeHTML()+hinaHomeHTML()+recapRowHTML()+shaderToggleHTML();
     else html=streakRow+catchupCardHTML()+adaptHomeHTML()+todayLine+homeFocusHTML()+reviewCard+examCard+timerWidget+focusCard+planCard+cpHomeHTML()+forecastHomeHTML()+proteinRowHTML()+hinaHomeHTML()+recapRowHTML()+shaderToggleHTML();
     if(themeBlue()){if(currentTab==='plan')renderPlan();else if(currentTab==='study')renderStudyLog();}
   }
