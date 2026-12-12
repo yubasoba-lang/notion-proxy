@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#070810">
 <title>GRIND</title>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@200;300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&family=Ma+Shan+Zheng&family=Rajdhani:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@200;300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&family=Ma+Shan+Zheng&family=Rajdhani:wght@300;400;500&family=Saira:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>
 // Pool-blue theme (11 Dec 2026, his Claude Design mock). Off unless chosen: ?theme=blue
 // turns it on for this device, ?theme=off goes back. The original look is untouched.
@@ -1193,7 +1193,7 @@ html.theme-blue #cmd-palette { background: var(--bg-mid); border-radius: 12px; }
 html.theme-blue .wordmark, html.theme-blue .streak-num, html.theme-blue .muscle-pct-big,
 html.theme-blue .load-pct, html.theme-blue .sidebar-clock-time, html.theme-blue .sidebar-session-timer,
 html.theme-blue #lsTimer .ls-num, html.theme-blue [style*="Bebas"] {
-  font-family: 'Inter', sans-serif !important; font-weight: 800; letter-spacing: -0.02em !important;
+  font-family: 'DSEG7', 'Saira', sans-serif !important; font-weight: 700; letter-spacing: 0 !important;
 }
 html.theme-blue .wordmark { letter-spacing: 0.12em !important; text-shadow: none; }
 /* Buttons and inputs pick up the rounder card shape. */
@@ -1241,6 +1241,13 @@ html.theme-blue .bh-chip.on { color: var(--text-dim); text-decoration: line-thro
 
 
 html.theme-blue .bh-card { background:#0c1b2a !important; border:none !important; border-radius:10px !important; }
+/* Type, 12 Dec 2026 (his pick): digital seven-segment numbers like a pace clock, Saira for text. */
+@font-face { font-family: 'DSEG7'; font-weight: 700; font-display: swap; src: url('https://cdn.jsdelivr.net/npm/dseg@0.46.0/fonts/DSEG7-Classic/DSEG7Classic-Bold.woff2') format('woff2'); }
+html.theme-blue body, html.theme-blue button, html.theme-blue input, html.theme-blue select, html.theme-blue textarea { font-family: 'Saira', -apple-system, sans-serif; }
+html.theme-blue .bh-big, html.theme-blue .bh-num, html.theme-blue .bh-streak-n { font-family: 'DSEG7', 'Saira', sans-serif !important; font-weight: 700 !important; letter-spacing: 0 !important; font-style: normal; }
+html.theme-blue .bh-big { font-size: 84px !important; line-height: 1 !important; }
+html.theme-blue .bh-num { font-size: 36px !important; }
+html.theme-blue .bh-title, html.theme-blue .bh-h, html.theme-blue .bh-v { font-family: 'Saira', sans-serif; letter-spacing: 0; }
 /* Pool-blue Today block */
 html.theme-blue .bh { margin: 4px 0 14px; }
 html.theme-blue .bh-hero { padding: 6px 2px 4px; }
