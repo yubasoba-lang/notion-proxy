@@ -10910,16 +10910,25 @@ function v2Line(it){
     if(it.full||per==null){
       if(it.rest&&n>1)t+=' · rest '+v2Clock(it.rest);
     }else if(n>1){
-      t+=' · leave every '+v2Clock(v2Round5(per+(it.rest||0)));
+      t+=' · leave every '+v2Clock(v2Round5(per+v2WallSec(it)+(it.rest||0)));
     }
     if(per!=null&&it.target){
       let tg=v2Clock(per);
       if(per<60)tg=per.toFixed(1)+'s';
-      t+=' · target '+tg;
+      // A broken swim: the target is swim time, so the clock (which runs through the
+      // wall breaks) is shown too (12 Dec 2026 — "allowed to stop" became ten seconds).
+      if(v2WallSec(it))t+=' · target '+tg+' swim time, about '+v2Clock(per+v2WallSec(it))+' on the clock with the wall breaks';
+      else t+=' · target '+tg;
     }
   }
   if(it.note)t+=' — '+it.note;
   return {t:t,m:n*(it.d||0),n:n,d:it.d||0,main:!!it.main};
+}
+// Seconds of wall breaks inside one broken rep: 3 walls in a 4 × 25, 2 in a 3 × 33.
+function v2WallSec(it){
+  if(!it||!it.wallRest||!it.d)return 0;
+  const len=it.pool===25?25:33;
+  return (Math.round(it.d/len)-1)*it.wallRest;
 }
 // The fly ladder's lines are older than this block and are written in breaths.
 function v2Legacy(l){
@@ -11076,7 +11085,7 @@ function v2Spec33(tag,ds){
     pre=[{d:light?100:200,what:'easy free, breathe every 3, 5 kicks off every wall'},v2Scull(),
          {n:4,d:33,what:'free building to 100 pace',rest:20,note:'carry the scull feel into the catch'}].concat(uw);
     const reps=Math.min(8,3+Math.floor(lv/2));
-    main=[{head:reps+' × broken 100',n:reps,d:100,what:'as 3 × 33 at 100 pace with one breath-and-go at each wall',rest:120,pace:'p100',target:true,main:true,note:'the third length is the one that counts. Full recovery between hundreds'}];
+    main=[{head:reps+' × broken 100',n:reps,d:100,what:'as 3 × 33 at 100 pace, 5 seconds at each wall, one breath-and-go',rest:120,wallRest:5,pace:'p100',target:true,main:true,note:'the third length is the one that counts. Full recovery between hundreds'}];
     if(s.lactate){
       main.push({n:Math.min(6,2+Math.floor(lv/3)),d:66,what:'all out, second length faster than the first',full:true,rest:180,note:'this is the last 35 metres of the 100. Stop when the stroke falls apart'});
     }
@@ -11273,7 +11282,7 @@ function homeFocusRows(ds){
     warm(' Builds to 100 pace.');
     add('Sculling','Pull buoy on. Front scull, then elbows high.','Take that feel straight into the builds: the catch holds, the hand does not slip.');
     uw();
-    add('Broken 100s','Go out controlled. One breath-and-go at each wall.','Win the third length. It should be the fastest of the three.');
+    add('Broken 100s','Go out controlled. 5 seconds at each wall, no more: touch, one breath, go. Leave the clock running to the finish.','Win the third length. It should be the fastest of the three.');
     if(lactate)add('All-out 66s','Second length faster than the first.','Hold the stroke in the last 15 m. Stop when it falls apart.');
     add('Fast kick 33s','Small and fast from the hip, snorkel on, head still.','Legs that keep up at race speed.');
     add('Steady 100s','Same count the whole way.','Easy speed, long strokes.');
