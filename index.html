@@ -5863,7 +5863,7 @@ const BRIS_FROM='2026-12-04';   // the day the 2057-day count started
 function themeBlue(){return document.documentElement.classList.contains('theme-blue');}
 function bhSafe(f){try{return f()||'';}catch(e){warn('blueHome',e);return '';}}
 function bhHero(){
-  const left=cpDaysTo(BRISBANE_DAY);
+  const left=Math.max(0,cpDaysTo(BRISBANE_DAY)-1);   // full days left, as his watch counts (12 Dec 2026)
   const all=Math.max(1,v2DaysBetween(BRIS_FROM,BRISBANE_DAY));
   const pct=Math.max(0,Math.min(100,(1-left/all)*100));
   const st=state.streaks?displayedWorkoutStreak():null;
@@ -13209,7 +13209,7 @@ function closeForecast(){
 function fcCountdownText(){
   try{
     const t=cpTrials();
-    return cpDaysTo(t.d)+' days to the trials · '+cpDaysTo(BRISBANE_DAY)+' days to Brisbane';
+    return cpDaysTo(t.d)+' days to the trials · '+Math.max(0,cpDaysTo(BRISBANE_DAY)-1)+' days to Brisbane';
   }catch(_){return '';}
 }
 function forecastHomeHTML(){
