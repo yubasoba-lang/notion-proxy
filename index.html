@@ -5850,7 +5850,7 @@ function bhExam(){
   if(!e)return '';
   const d=e.date.slice(0,10),n=cpDaysTo(d);
   const when=new Date(d+'T12:00:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
-  return '<div class="bh-card bh-split" onclick="planSubTab=\'exams\';switchTab(\'plan\',navBtnFor(\'plan\'))"><div><div class="bh-sub">Next exam · tap to change date</div><div class="bh-title">'+esc(e.name||e.title||'Exam')+' <span style="font-weight:400;color:var(--text-dim)">· '+when+'</span></div></div>'+
+  return '<div class="bh-card bh-split" onclick="planSubTab=\'exams\';switchTab(\'plan\',navBtnFor(\'plan\'))"><div><div class="bh-sub">Exam</div><div class="bh-title">'+esc(e.name||e.title||'Exam')+' <span style="font-weight:400;color:var(--text-dim)">· '+when+'</span></div></div>'+
     '<div class="bh-right"><span class="bh-num" style="font-size:34px">'+(n===0?'Today':n)+'</span>'+(n===0?'':' <span class="bh-sub">'+(n===1?'day':'days')+'</span>')+'</div></div>';
 }
 function bhMeet(){
@@ -5858,9 +5858,9 @@ function bhMeet(){
   const c=CHECKPOINTS.find(function(x){return x.d>=today&&x.f50&&(x.f100||/meet|mefob|trials/i.test(x.label));});
   if(!c)return '';
   const when=new Date(c.d+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'});
-  return '<div class="bh-card bh-split"><div><div class="bh-sub">Next meet</div><div class="bh-title">'+esc(c.label)+' · '+when+'</div>'+
+  return '<div class="bh-card bh-split"><div><div class="bh-sub">Meet</div><div class="bh-title">'+esc(c.label)+' · '+when+'</div>'+
     '<div class="bh-mono bh-accent-dim">50 free · target '+esc(cpTime(c,'f50'))+'</div></div>'+
-    '<div class="bh-right"><div class="bh-num">'+cpDaysTo(c.d)+'</div><div class="bh-sub">days left</div></div></div>';
+    '<div class="bh-right"><div class="bh-num">'+cpDaysTo(c.d)+'</div><div class="bh-sub">days</div></div></div>';
 }
 function bhSwim(){
   const ds=localToday();
@@ -5884,7 +5884,7 @@ function bhSwim(){
   }else if(m){title='Club';}
   else return '<div class="bh-card"><div class="bh-sub">Today · '+when+'</div><div class="bh-h">Rest day</div></div>';
   let sent='';try{sent=localStorage.getItem('grind_watch_sent')||'';}catch(_){}
-  const watch=tag&&HAS_WATCH?'<div class="bh-watch">✓ '+(sent===ds?'On your watch':'Goes to your watch on sync')+' · logs itself after sync</div>':'';
+  const watch=tag&&HAS_WATCH?'<div class="bh-watch">'+(sent===ds?'✓ On watch':'Sends on sync')+'</div>':'';
   return '<div class="bh-card bh-swim" onclick="switchTab(\'workout\',navBtnFor(\'workout\'))"><div class="bh-split"><div class="bh-accent-dim bh-small">Today · '+when+'</div><div class="bh-mono">'+(m/1000).toFixed(1)+' km</div></div>'+
     '<div class="bh-h">'+esc(title)+'</div>'+main+watch+'</div>';
 }
@@ -5903,7 +5903,7 @@ function bhWeek(){
     bars+='<div class="bh-wcol'+(isT?' today':'')+'"><div class="bh-wslot"><div class="'+cls+'" style="height:'+h+'px"></div></div>'+
       '<div class="bh-wl">'+(v?(v/1000).toFixed(1):'rest')+'</div><div class="bh-wl">'+L[k]+'</div></div>';
   });
-  return '<div class="bh-week"><div class="bh-split"><div class="bh-sub">This week in the water</div><div class="bh-mono bh-small">'+(dTot/1000).toFixed(1)+' done · '+(pTot/1000).toFixed(1)+' planned</div></div><div class="bh-wrow">'+bars+'</div></div>';
+  return '<div class="bh-week"><div class="bh-split"><div class="bh-sub">This week</div><div class="bh-mono bh-small">'+(dTot/1000).toFixed(1)+' / '+((dTot+pTot)/1000).toFixed(1)+' km</div></div><div class="bh-wrow">'+bars+'</div></div>';
 }
 // Gym · Mobility · Study rows, as in the mock.
 const BH_MOB_KEY='grind_mobility_days';
@@ -5927,7 +5927,7 @@ function bhRows(){
       out+='<div class="bh-line" onclick="switchTab(\'workout\',navBtnFor(\'workout\'))"><div class="bh-k">Gym</div><div class="bh-v">'+bhTick(done)+esc(String(ts.sub||ts.label||'').replace(/^gym\s*·\s*/i,''))+'</div><div class="bh-mono bh-small">'+ex.length+' ex</div></div>';
     }
   }
-  out+='<div class="bh-line" onclick="bhMobToggle()"><div class="bh-k">Mobility</div><div class="bh-v">'+bhTick(bhMobDone(ds))+'10 min</div><div class="bh-sub">ankles · upper back · hips</div></div>';
+  out+='<div class="bh-line" onclick="bhMobToggle()"><div class="bh-k">Mobility</div><div class="bh-v">'+bhTick(bhMobDone(ds))+'10 min</div></div>';
   try{
     const L=planLayout(ds),ix=planIndex();
     const its=((L&&L.items&&L.items[ds])||[]).map(function(x){return ix.byId[x.id];}).filter(function(t){return t&&t.kind==='study';});
@@ -5938,7 +5938,7 @@ function bhRows(){
       out+='<div class="bh-line" onclick="switchTab(\'plan\',navBtnFor(\'plan\'))"><div class="bh-k">Study</div><div class="bh-v" style="flex-wrap:wrap">'+chips+'</div><div class="bh-mono bh-small">'+n+' / '+its.length+'</div></div>';
     }
   }catch(e){warn('bhRows study',e);}
-  out+='<div class="bh-line" onclick="switchTab(\'study\',navBtnFor(\'study\'))"><div class="bh-k">Log</div><div class="bh-v" style="font-size:15px;font-weight:600">Study sessions &amp; focus</div><div class="bh-sub">›</div></div>';
+  out+='<div class="bh-line" onclick="switchTab(\'study\',navBtnFor(\'study\'))"><div class="bh-k"></div><div class="bh-v" style="font-size:15px;font-weight:600">Study log</div><div class="bh-sub">›</div></div>';
   return out?'<div class="bh-rows">'+out+'</div>':'';
 }
 let _blueStudyBits={timer:'',focus:''};
@@ -6215,7 +6215,7 @@ function renderHome(){
     // Blue theme (11 Dec 2026, his layout): the Gym row replaces the set-by-set card, Start
     // studying moves to the Plan tab and Today's focus to the Study tab, protein leaves Home.
     _blueStudyBits={timer:timerWidget,focus:focusCard};
-    if(themeBlue())html=blueHomeHTML()+streakRow+catchupCardHTML()+adaptHomeHTML()+todayLine+planCard+cpHomeHTML()+forecastHomeHTML()+hinaHomeHTML()+recapRowHTML()+shaderToggleHTML();
+    if(themeBlue())html=blueHomeHTML()+streakRow+catchupCardHTML()+adaptHomeHTML()+planCard+cpHomeHTML()+forecastHomeHTML()+hinaHomeHTML()+recapRowHTML()+shaderToggleHTML();
     else html=streakRow+catchupCardHTML()+adaptHomeHTML()+todayLine+homeFocusHTML()+reviewCard+examCard+timerWidget+focusCard+planCard+cpHomeHTML()+forecastHomeHTML()+proteinRowHTML()+hinaHomeHTML()+recapRowHTML()+shaderToggleHTML();
     if(themeBlue()){if(currentTab==='plan')renderPlan();else if(currentTab==='study')renderStudyLog();}
   }
