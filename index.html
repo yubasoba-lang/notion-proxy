@@ -8255,10 +8255,12 @@ const PLAN_EPOCH='2026-11-15';
 // Only single numbered topics (Micro II.14) count toward this; blurt, cram and review
 // blocks count toward the day's minutes only.
 const PLAN_MICRO_CAP=3;
-// Exam-prep days, as days before each exam: 15 Nov / 23–24 Nov / 11–13 Dec / 15–16 Dec.
+// Exam-prep days, as days before each exam: 15 Nov / 23–24 Nov / 12–15 Dec (micro final moved to
+// Wed 16 Dec on 12 Dec 2026; the 12th stays a prep day, so it is 4) / 16–17 Dec. The 14 Dec key
+// stays for the older plan files the scenario tests pin (study_plan_14nov.json).
 // They take no catch-up unless it is chosen in the fit options, and the block moves
 // with its exam when the exam date is moved.
-const PLAN_PREP_N={'2026-11-16|pharm':1,'2026-11-25|patho':2,'2026-12-14|micro':3,'2026-12-18|pharm':2};
+const PLAN_PREP_N={'2026-11-16|pharm':1,'2026-11-25|patho':2,'2026-12-14|micro':3,'2026-12-16|micro':4,'2026-12-18|pharm':2};
 // Blocks that belong to their day and never move.
 // Days that never receive catch-up, whatever the fit options say: 21 Nov is MEFOB.
 const PLAN_NO_CATCHUP=['2026-11-21'];
