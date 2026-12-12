@@ -1275,6 +1275,8 @@ html.theme-blue .bh-tile .bh-num { margin: 6px 0 8px; line-height:1; }
 html.theme-blue .bh-tu { font-family:-apple-system,sans-serif; font-size:11px; font-weight:500; letter-spacing:0.18em; text-transform:uppercase; color:rgba(190,210,230,0.55); margin-left:6px; }
 html.theme-blue .bh-tt { font-size:15px; font-weight:500; color:var(--text-hi); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 html.theme-blue .bh-td { font-size:12px; color:var(--accent); margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+html.theme-blue .bh-tv { display:flex; align-items:center; gap:8px; font-size:20px; font-weight:500; color:var(--text-hi); margin:8px 0 4px; white-space:nowrap; overflow:hidden; }
+html.theme-blue .bh-rows > .bh-pair { margin: 4px 0 6px; }
 /* Pool-blue Today block */
 html.theme-blue .bh { margin: 4px 0 14px; }
 html.theme-blue .bh-hero { padding: 6px 2px 4px; }
@@ -5953,17 +5955,18 @@ function bhMobToggle(){
 function bhTick(on){return '<span class="bh-tick'+(on?' on':'')+'">'+(on?'✓':'')+'</span>';}
 function bhRows(){
   const ds=localToday(),abbr=WEEK_ABBR[new Date(ds+'T12:00:00').getDay()];
-  let out='';
+  let out='',pair='';
   const ts=todaysSession();
   const sp=SESSION_PLAN[abbr];
   if(ts&&sp&&Array.isArray(sp.blocks)){
     const ex=[];sp.blocks.forEach(function(b){if(/^(core · at home|pool|if the)/i.test(b.h||''))return;(b.x||[]).forEach(function(x){ex.push(x[0]);});});
     if(ex.length){
       const done=(state.workoutDaySet||new Set()).has(ds);
-      out+='<div class="bh-line" onclick="switchTab(\'workout\',navBtnFor(\'workout\'))"><div class="bh-k">Gym</div><div class="bh-v">'+bhTick(done)+esc(String(ts.sub||ts.label||'').replace(/^.*gym\s*·\s*/i,'').split(',')[0])+'</div><div class="bh-mono bh-small">'+ex.length+' ex</div></div>';
+      pair+='<div class="bh-tile" onclick="switchTab(\'workout\',navBtnFor(\'workout\'))"><div class="bh-sub">Gym</div><div class="bh-tv">'+bhTick(done)+esc(String(ts.sub||ts.label||'').replace(/^.*gym\s*·\s*/i,'').split(',')[0])+'</div><div class="bh-td">'+ex.length+' exercises</div></div>';
     }
   }
-  out+='<div class="bh-line" onclick="bhMobToggle()"><div class="bh-k">Mobility</div><div class="bh-v">'+bhTick(bhMobDone(ds))+'10 min</div></div>';
+  pair+='<div class="bh-tile" onclick="bhMobToggle()"><div class="bh-sub">Mobility</div><div class="bh-tv">'+bhTick(bhMobDone(ds))+'10 min</div><div class="bh-td">'+(bhMobDone(ds)?'done':'tap when done')+'</div></div>';
+  out+='<div class="bh-pair">'+pair+'</div>';
   try{
     const L=planLayout(ds),ix=planIndex();
     const its=((L&&L.items&&L.items[ds])||[]).map(function(x){return ix.byId[x.id];}).filter(function(t){return t&&t.kind==='study';});
