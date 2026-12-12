@@ -1234,6 +1234,8 @@ html.theme-blue .bh-chip.on { color: var(--text-dim); text-decoration: line-thro
   html.theme-blue .nav-icon { font-size: 22px; }
   html.theme-blue .nav-btn.active { color: var(--accent); }
   html.theme-blue .nav-btn.active::after { display: none; }
+  html.theme-blue .nav-btn[onclick*="'study'"], html.theme-blue .nav-btn[onclick*="'hina'"] { display: none; }
+  html.theme-blue #hina-top-btn { display: inline-block !important; }
 }
 /* Closer to the mock: near-black page, flat cards, no borders. */
 html.theme-blue body, html.theme-blue .app { background:#000 !important; }
@@ -1314,6 +1316,7 @@ html.theme-blue .bh-wcol.today .bh-wl { color: var(--accent); }
     <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px">
       <div style="display:flex;gap:6px;align-items:center">
         <button id="tz-btn" onclick="openTzSheet()" style="font-size:8px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;padding:3px 7px;border-radius:4px;border:1px solid var(--border-hi);background:transparent;color:var(--text-dim);cursor:pointer">⏱</button>
+        <button class="sync-btn" id="hina-top-btn" style="display:none" onclick="switchTab('hina',navBtnFor('hina'))">⬡ Hina</button>
         <button class="sync-btn" id="syncBtn" onclick="refresh(true)">↺ Sync</button>
       </div>
       <span id="sync-time" style="font-size:8px;color:var(--text-faint);letter-spacing:0.06em"></span>
@@ -5927,6 +5930,7 @@ function bhRows(){
       out+='<div class="bh-line" onclick="switchTab(\'plan\',navBtnFor(\'plan\'))"><div class="bh-k">Study</div><div class="bh-v" style="flex-wrap:wrap">'+chips+'</div><div class="bh-mono bh-small">'+n+' / '+its.length+'</div></div>';
     }
   }catch(e){warn('bhRows study',e);}
+  out+='<div class="bh-line" onclick="switchTab(\'study\',navBtnFor(\'study\'))"><div class="bh-k">Log</div><div class="bh-v" style="font-size:15px;font-weight:600">Study sessions &amp; focus</div><div class="bh-sub">›</div></div>';
   return out?'<div class="bh-rows">'+out+'</div>':'';
 }
 let _blueStudyBits={timer:'',focus:''};
