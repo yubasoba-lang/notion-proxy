@@ -17172,6 +17172,17 @@ function renderStudyLog(){
 
 let examGradeTargetId=null;let examGradeSelected=null;
 
+// Change an exam's date from its card (12 Dec 2026). Keeps the time if one was set.
+async function setExamDate(id,v){
+  if(!id||!/^\d{4}-\d{2}-\d{2}$/.test(v||''))return;
+  const ex=(state.exams||[]).find(function(e){return e.id===id;});
+  const t=ex&&ex.date&&ex.date.length>10?ex.date.slice(10):'';
+  try{
+    await nPatch(id,{'Exam Date':{date:{start:v+t}}});
+    showToast('Exam moved to '+new Date(v+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'}),2500);
+    await loadExams();renderExams();
+  }catch(e){alert('Error: '+e.message);}
+}
 function openExamGradeModal(examId){
   examGradeTargetId=examId;
   const exam=state.exams.find(e=>e.id===examId);
@@ -17329,6 +17340,7 @@ function renderExams(){
     const actions=isUpcoming
       ?`<div style="display:flex;gap:6px;margin-top:8px">
           <button class="exam-action-btn" onclick="openExamGradeModal('${exam.id}')">＋ Grade</button>
+          <label class="exam-action-btn" style="position:relative;overflow:hidden">✎ Date<input type="date" value="${(exam.date||'').slice(0,10)}" onchange="setExamDate('${exam.id}',this.value)" style="position:absolute;inset:0;opacity:0;width:100%;height:100%"></label>
         </div>`
       :`<div style="display:flex;gap:6px;margin-top:8px">
           <button class="exam-action-btn" onclick="openExamGradeModal('${exam.id}')">✎ Edit</button>
