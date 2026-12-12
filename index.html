@@ -10893,6 +10893,20 @@ function v2StrokeRule(pool){
 }
 // One line of a set, both ways. it: {n,d,what,rest,pace,full,target,count,head,note}
 // rest is always seconds; restBreaths() turns it into breaths when there is no watch.
+// Short form of a set line for the blue theme (12 Dec 2026, he wanted it concise): the
+// coaching note and the long clock wording drop; tapping the line shows the whole text.
+function v2Short(t){
+  if(!themeBlue())return t;
+  let s=String(t||'').split(' — ')[0];
+  s=s.replace(/ swim time, about ([\d:]+) on the clock with the wall breaks/,' ($1 on clock)');
+  s=s.replace(/ · leave every /g,' · @ ').replace(/ with one breath-and-go at each wall/,', breath at walls');
+  return s;
+}
+function v2LineHTML(t,style){
+  const sh=v2Short(t);
+  if(sh===t)return '<span style="'+style+'">'+esc(t)+'</span>';
+  return '<span style="'+style+';cursor:pointer" data-full="'+esc(t)+'" onclick="event.stopPropagation();const f=this.dataset.full;this.dataset.full=this.textContent;this.textContent=f">'+esc(sh)+' <span style="opacity:.45">›</span></span>';
+}
 function v2Line(it){
   if(it.raw)return {t:v2Legacy(it.raw),m:it.m||0};
   const n=it.n||1;
@@ -11209,7 +11223,7 @@ function renderSoloSetsV2(){
     if(!i)bt='none';
     lines+='<div style="display:flex;gap:10px;align-items:baseline;padding:7px 0;border-top:'+bt+'">'+
       '<span style="color:var(--text-dim);font-size:11px;width:14px;flex:none">'+num+'</span>'+
-      '<span style="flex:1;font-size:13px;line-height:1.7;color:var(--text)">'+esc(l.t)+'</span></div>';
+      v2LineHTML(l.t,'flex:1;font-size:13px;line-height:1.7;color:var(--text)')+'</div>';
   });
   let lvBlock='';
   if(x.levels){
@@ -12126,7 +12140,7 @@ function adaptLogHTML(){
   let rows='';
   log.forEach(function(l){
     rows+='<div style="display:flex;gap:10px;align-items:baseline;padding:4px 0"><span style="font-size:10px;color:var(--text-faint);width:44px;flex:none">'+esc(parseInt(l.d.slice(8,10))+' '+CP_MONTHS[parseInt(l.d.slice(5,7))-1])+'</span>'+
-      '<span style="flex:1;font-size:11px;line-height:1.6;color:var(--text-dim)">'+esc(l.t)+'</span></div>';
+      v2LineHTML(l.t,'flex:1;font-size:11px;line-height:1.6;color:var(--text-dim)')+'</div>';
   });
   return '<div style="border-top:1px solid var(--border);padding:14px 0"><div style="font-size:9px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--text-dim);margin-bottom:6px">Changes</div>'+rows+'</div>';
 }
