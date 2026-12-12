@@ -32,7 +32,7 @@
       "target": "Pass — needed for the signature"
     },
     {
-      "date": "2026-12-14",
+      "date": "2026-12-16",
       "subject": "micro",
       "title": "Microbiology final — all 185 questions",
       "target": "Pass"
@@ -2116,16 +2116,24 @@
           "subject": "anki",
           "kind": "study",
           "title": "Anki",
-          "detail": "Light — exam today",
+          "detail": "Due reviews only, all decks — this is what stops the midterm material fading. Virology and mycology first if the queue is big",
           "est_minutes": 20
         },
         {
-          "id": "2026-12-14-02",
+          "id": "2026-12-14-03",
           "subject": "micro",
-          "kind": "exam",
-          "title": "Microbiology final — all 185 questions",
-          "detail": "Sections I–V",
-          "est_minutes": 0
+          "kind": "study",
+          "title": "Micro: blurt section V again",
+          "detail": "Second pass on V.1–37, three to five days after the first. Synthesis: answer from I–IV out loud, look up only where you stall. The final moved to Wed 16 Dec (12 Dec 2026), so this is the extra time",
+          "est_minutes": 60
+        },
+        {
+          "id": "2026-12-14-04",
+          "subject": "micro",
+          "kind": "study",
+          "title": "Micro: blurt section I",
+          "detail": "I.1–37, crammed on the 12th and 13th — check it stuck. 60 seconds each, closed book, mark every miss",
+          "est_minutes": 60
         }
       ]
     },
@@ -2165,6 +2173,22 @@
           "est_minutes": 100,
           "absorbed": true,
           "absorbed_into": "pharm semifinal not taken in December (his call, 7 Dec 2026)"
+        },
+        {
+          "id": "2026-12-15-04",
+          "subject": "micro",
+          "kind": "study",
+          "title": "Micro: weak spots only",
+          "detail": "Everything the blurts on the 13th and 14th marked. Nothing new",
+          "est_minutes": 75
+        },
+        {
+          "id": "2026-12-15-05",
+          "subject": "micro",
+          "kind": "study",
+          "title": "Micro: random 30, out loud",
+          "detail": "Thirty random topics across I–V, one minute each, no notes. Then stop early and sleep — exam tomorrow",
+          "est_minutes": 40
         }
       ]
     },
@@ -2181,7 +2205,7 @@
           "subject": "anki",
           "kind": "study",
           "title": "Anki",
-          "detail": "Due reviews only, all decks — this is what stops the midterm material fading. Virology and mycology first if the queue is big",
+          "detail": "Light — exam today",
           "est_minutes": 20
         },
         {
@@ -2193,6 +2217,14 @@
           "est_minutes": 80,
           "absorbed": true,
           "absorbed_into": "pharm semifinal not taken in December (his call, 7 Dec 2026)"
+        },
+        {
+          "id": "2026-12-16-03",
+          "subject": "micro",
+          "kind": "exam",
+          "title": "Microbiology final — all 185 questions",
+          "detail": "Sections I–V · moved from Mon 14 Dec",
+          "est_minutes": 0
         }
       ]
     },
