@@ -1269,6 +1269,12 @@ html.theme-blue .bh-swim { padding: 18px 20px !important; }
 html.theme-blue .bh-swim > .bh-split { border-top: none !important; padding: 0 !important; }
 html.theme-blue .bh-big { font-weight: 400 !important; }
 html.theme-blue .bh-streak-n { font-weight: 300 !important; }
+html.theme-blue .bh-pair { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin: 12px 0; }
+html.theme-blue .bh-tile { padding:16px 16px 14px; border:1px solid rgba(170,205,235,0.14); border-radius:4px; background: linear-gradient(180deg, rgba(120,170,220,0.07), rgba(120,170,220,0.02)); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); min-width:0; cursor:pointer; }
+html.theme-blue .bh-tile .bh-num { margin: 6px 0 8px; line-height:1; }
+html.theme-blue .bh-tu { font-family:-apple-system,sans-serif; font-size:11px; font-weight:500; letter-spacing:0.18em; text-transform:uppercase; color:rgba(190,210,230,0.55); margin-left:6px; }
+html.theme-blue .bh-tt { font-size:15px; font-weight:500; color:var(--text-hi); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+html.theme-blue .bh-td { font-size:12px; color:var(--accent); margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 /* Pool-blue Today block */
 html.theme-blue .bh { margin: 4px 0 14px; }
 html.theme-blue .bh-hero { padding: 6px 2px 4px; }
@@ -5873,6 +5879,16 @@ function bhExam(){
   return '<div class="bh-card bh-split" onclick="planSubTab=\'exams\';switchTab(\'plan\',navBtnFor(\'plan\'))"><div><div class="bh-sub">Exam</div><div class="bh-title">'+esc(e.name||e.title||'Exam')+' <span style="font-weight:400;color:var(--text-dim)">· '+when+'</span></div></div>'+
     '<div class="bh-right"><span class="bh-num" style="font-size:34px">'+(n===0?'Today':n)+'</span>'+(n===0?'':' <span class="bh-sub">'+(n===1?'day':'days')+'</span>')+'</div></div>';
 }
+// Meet and exam side by side (12 Dec 2026, his idea): two small tiles, number first.
+function bhPair(){
+  const today=localToday(),tiles=[];
+  const c=CHECKPOINTS.find(function(x){return x.d>=today&&x.f50&&(x.f100||/meet|mefob|trials/i.test(x.label));});
+  if(c)tiles.push('<div class="bh-tile"><div class="bh-sub">Meet</div><div class="bh-num">'+cpDaysTo(c.d)+'<span class="bh-tu">days</span></div><div class="bh-tt">'+esc(c.label)+'</div><div class="bh-td">'+new Date(c.d+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'})+' · '+esc(cpTime(c,'f50'))+'</div></div>');
+  const e=(state.exams||[]).filter(function(x){return !x.archive&&x.date&&x.date.slice(0,10)>=today;}).sort(function(a,b){return a.date.localeCompare(b.date);})[0];
+  if(e){const d=e.date.slice(0,10),n=cpDaysTo(d);
+    tiles.push('<div class="bh-tile" onclick="planSubTab=\'exams\';switchTab(\'plan\',navBtnFor(\'plan\'))"><div class="bh-sub">Exam</div><div class="bh-num">'+(n===0?'Today':n+'<span class="bh-tu">'+(n===1?'day':'days')+'</span>')+'</div><div class="bh-tt">'+esc(String(e.name||'Exam').replace(/ (Final|Semifinal|Midterm|End-Term)$/,' $1'))+'</div><div class="bh-td">'+new Date(d+'T12:00:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})+'</div></div>');}
+  return tiles.length?'<div class="bh-pair">'+tiles.join('')+'</div>':'';
+}
 function bhMeet(){
   const today=localToday();
   const c=CHECKPOINTS.find(function(x){return x.d>=today&&x.f50&&(x.f100||/meet|mefob|trials/i.test(x.label));});
@@ -5964,7 +5980,7 @@ function bhRows(){
 let _blueStudyBits={timer:'',focus:''};
 function blueHomeHTML(){
   if(!themeBlue())return '';
-  return '<div class="bh">'+bhSafe(bhHero)+bhSafe(bhMeet)+bhSafe(bhSwim)+bhSafe(bhExam)+bhSafe(bhRows)+bhSafe(bhWeek)+'</div>';
+  return '<div class="bh">'+bhSafe(bhHero)+bhSafe(bhPair)+bhSafe(bhSwim)+bhSafe(bhRows)+bhSafe(bhWeek)+'</div>';
 }
 function renderHome(){
   renderTitle();
