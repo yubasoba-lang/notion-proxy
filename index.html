@@ -5842,7 +5842,7 @@ function bhExam(){
   if(!e)return '';
   const d=e.date.slice(0,10),n=cpDaysTo(d);
   const when=new Date(d+'T12:00:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
-  return '<div class="bh-card bh-split" onclick="switchTab(\'exams\',navBtnFor(\'exams\'))"><div><div class="bh-sub">Next exam</div><div class="bh-title">'+esc(e.name||e.title||'Exam')+' <span style="font-weight:400;color:var(--text-dim)">· '+when+'</span></div></div>'+
+  return '<div class="bh-card bh-split" onclick="planSubTab=\'exams\';switchTab(\'plan\',navBtnFor(\'plan\'))"><div><div class="bh-sub">Next exam · tap to change date</div><div class="bh-title">'+esc(e.name||e.title||'Exam')+' <span style="font-weight:400;color:var(--text-dim)">· '+when+'</span></div></div>'+
     '<div class="bh-right"><span class="bh-num" style="font-size:34px">'+(n===0?'Today':n)+'</span>'+(n===0?'':' <span class="bh-sub">'+(n===1?'day':'days')+'</span>')+'</div></div>';
 }
 function bhMeet(){
