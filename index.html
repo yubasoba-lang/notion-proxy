@@ -8887,7 +8887,8 @@ function planRestore(id){
   const today=localToday();
   const L=planLayout(today);
   const t=(planIndex()||{byId:{}}).byId[id];
-  if(L&&L.unfit.indexOf(id)>=0){planOvSet('pulled',id,{to:today});if(t)showToast(t.title+' is back — on today',2200);}
+  // Always today: restoring one topic can push an earlier restored one back out of its place.
+  if(L&&t){planOvSet('pulled',id,{to:today});if(t)showToast(t.title+' is back — on today',2200);}
   else if(t&&L&&L.place[id])showToast(t.title+' is back — '+planDayLabel(L.place[id],true),2200);
   planChanged();
 }
