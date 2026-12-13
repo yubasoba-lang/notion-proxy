@@ -8879,7 +8879,18 @@ function planDrop(id,openDay){
   if(openDay){planOvSet('open',openDay,{});planOvSet('extra',openDay,{n:2});}
   planChanged();
 }
-function planRestore(id){planOvSet('dropped',id,{off:true});planChanged();}
+// Restore: un-drop it. If the series has no place left for it before the exam, it would
+// only land on the unfit list and seem to vanish, so it goes onto today instead.
+function planRestore(id){
+  planOvSet('dropped',id,{off:true});
+  planBump();
+  const today=localToday();
+  const L=planLayout(today);
+  const t=(planIndex()||{byId:{}}).byId[id];
+  if(L&&L.unfit.indexOf(id)>=0){planOvSet('pulled',id,{to:today});if(t)showToast(t.title+' is back — on today',2200);}
+  else if(t&&L&&L.place[id])showToast(t.title+' is back — '+planDayLabel(L.place[id],true),2200);
+  planChanged();
+}
 function planAllowExtra(days){
   days.forEach(d=>planOvSet('extra',d,{n:2}));
   planChanged();
