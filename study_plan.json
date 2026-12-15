@@ -32,10 +32,10 @@
       "target": "Pass — needed for the signature"
     },
     {
-      "date": "2026-12-16",
+      "date": "2026-12-18",
       "subject": "micro",
-      "title": "Microbiology final — all 185 questions",
-      "target": "Pass"
+      "title": "Microbiology final retake — grade improvement (3 on 14 Dec)",
+      "target": "Better than 3"
     },
     {
       "date": "2027-01-13",
@@ -979,7 +979,9 @@
           "kind": "study",
           "title": "Micro III.20",
           "detail": "Arenaviruses (LCM, Lassa, Machupo). RNA virus — Sketchy + notes, then close them and blurt it before moving on. FLOOR from 26 Nov",
-          "est_minutes": 35
+          "est_minutes": 35,
+          "absorbed": true,
+          "absorbed_into": "covered before the 14 Dec final (his word, 15 Dec 2026)"
         },
         {
           "id": "2026-11-26-04",
@@ -1045,7 +1047,9 @@
           "kind": "study",
           "title": "Micro III.21",
           "detail": "Bunyaviruses (Hanta, Crimean-Congo HF). RNA virus — Sketchy + notes, then close them and blurt it before moving on. FLOOR from 26 Nov",
-          "est_minutes": 35
+          "est_minutes": 35,
+          "absorbed": true,
+          "absorbed_into": "covered before the 14 Dec final (his word, 15 Dec 2026)"
         },
         {
           "id": "2026-11-27-04",
@@ -1085,7 +1089,9 @@
           "kind": "study",
           "title": "Micro: TB + M. leprae (II.34)",
           "detail": "Tuberculosis, M. leprae — pulled out of the series to sit with Pharm C2 (antimycobacterials): learn the organism and its drugs together. Sketchy + notes, then close them and blurt it. Very high yield.",
-          "est_minutes": 35
+          "est_minutes": 35,
+          "absorbed": true,
+          "absorbed_into": "covered before the 14 Dec final (his word, 15 Dec 2026)"
         }
       ]
     },
@@ -1120,7 +1126,9 @@
           "kind": "study",
           "title": "Micro III.22",
           "detail": "Corona- and filoviruses. RNA virus — Sketchy + notes, then close them and blurt it before moving on. FLOOR from 26 Nov",
-          "est_minutes": 35
+          "est_minutes": 35,
+          "absorbed": true,
+          "absorbed_into": "covered before the 14 Dec final (his word, 15 Dec 2026)"
         },
         {
           "id": "2026-11-28-04",
@@ -1187,7 +1195,9 @@
           "kind": "study",
           "title": "Micro III.23",
           "detail": "Flavivirus: yellow fever, Dengue. RNA virus — Sketchy + notes, then close them and blurt it before moving on. FLOOR from 26 Nov",
-          "est_minutes": 35
+          "est_minutes": 35,
+          "absorbed": true,
+          "absorbed_into": "covered before the 14 Dec final (his word, 15 Dec 2026)"
         },
         {
           "id": "2026-11-29-04",
@@ -1253,7 +1263,9 @@
           "kind": "study",
           "title": "Micro III.24",
           "detail": "Flavivirus: TBE, West Nile, Zika. RNA virus — Sketchy + notes, then close them and blurt it before moving on. FLOOR from 26 Nov",
-          "est_minutes": 35
+          "est_minutes": 35,
+          "absorbed": true,
+          "absorbed_into": "covered before the 14 Dec final (his word, 15 Dec 2026)"
         },
         {
           "id": "2026-11-30-04",
@@ -1320,7 +1332,9 @@
           "kind": "study",
           "title": "Micro III.25",
           "detail": "Rota-, calici-, astroviruses. RNA virus — Sketchy + notes, then close them and blurt it before moving on. FLOOR from 26 Nov",
-          "est_minutes": 35
+          "est_minutes": 35,
+          "absorbed": true,
+          "absorbed_into": "covered before the 14 Dec final (his word, 15 Dec 2026)"
         },
         {
           "id": "2026-12-01-04",
@@ -1360,7 +1374,9 @@
           "kind": "study",
           "title": "Micro: Chlamydia (II.36)",
           "detail": "Chlamydia — pulled out of the series so it has a place before the final. Sketchy + notes, then close them and blurt it. High yield for Section V (STIs, pneumonia, eye).",
-          "est_minutes": 35
+          "est_minutes": 35,
+          "absorbed": true,
+          "absorbed_into": "covered before the 14 Dec final (his word, 15 Dec 2026)"
         }
       ]
     },
@@ -1394,7 +1410,9 @@
           "kind": "study",
           "title": "Micro III.26",
           "detail": "Orthomyxoviruses. RNA virus — Sketchy + notes, then close them and blurt it before moving on. FLOOR from 26 Nov",
-          "est_minutes": 35
+          "est_minutes": 35,
+          "absorbed": true,
+          "absorbed_into": "covered before the 14 Dec final (his word, 15 Dec 2026)"
         },
         {
           "id": "2026-12-02-04",
@@ -1460,7 +1478,9 @@
           "kind": "study",
           "title": "Micro III.27",
           "detail": "Paramyxoviruses: mumps, measles. RNA virus — Sketchy + notes, then close them and blurt it before moving on. FLOOR from 26 Nov",
-          "est_minutes": 35
+          "est_minutes": 35,
+          "absorbed": true,
+          "absorbed_into": "covered before the 14 Dec final (his word, 15 Dec 2026)"
         },
         {
           "id": "2026-12-03-04",
@@ -1526,7 +1546,9 @@
           "kind": "study",
           "title": "Micro III.28",
           "detail": "Paramyxoviruses: RSV, parainfluenza. RNA virus — Sketchy + notes, then close them and blurt it before moving on. FLOOR from 26 Nov",
-          "est_minutes": 35
+          "est_minutes": 35,
+          "absorbed": true,
+          "absorbed_into": "covered before the 14 Dec final (his word, 15 Dec 2026)"
         },
         {
           "id": "2026-12-04-04",
@@ -1593,7 +1615,9 @@
           "kind": "study",
           "title": "Micro III.29",
           "detail": "Picornaviruses: polio. RNA virus — Sketchy + notes, then close them and blurt it before moving on. FLOOR from 26 Nov",
-          "est_minutes": 35
+          "est_minutes": 35,
+          "absorbed": true,
+          "absorbed_into": "covered before the 14 Dec final (his word, 15 Dec 2026)"
         },
         {
           "id": "2026-12-05-04",
@@ -1660,7 +1684,9 @@
           "kind": "study",
           "title": "Micro III.30",
           "detail": "Picornaviruses: rhino, Coxsackie, echo, enteroviruses. RNA virus — Sketchy + notes, then close them and blurt it before moving on. FLOOR from 26 Nov",
-          "est_minutes": 35
+          "est_minutes": 35,
+          "absorbed": true,
+          "absorbed_into": "covered before the 14 Dec final (his word, 15 Dec 2026)"
         },
         {
           "id": "2026-12-06-04",
@@ -1730,7 +1756,9 @@
           "kind": "study",
           "title": "Micro III.31",
           "detail": "Rhabdoviruses. RNA virus — Sketchy + notes, then close them and blurt it before moving on. FLOOR from 26 Nov",
-          "est_minutes": 35
+          "est_minutes": 35,
+          "absorbed": true,
+          "absorbed_into": "covered before the 14 Dec final (his word, 15 Dec 2026)"
         },
         {
           "id": "2026-12-07-04",
@@ -1797,7 +1825,9 @@
           "kind": "study",
           "title": "Micro III.32",
           "detail": "Retroviruses and AIDS. RNA virus — Sketchy + notes, then close them and blurt it before moving on. FLOOR from 26 Nov",
-          "est_minutes": 35
+          "est_minutes": 35,
+          "absorbed": true,
+          "absorbed_into": "covered before the 14 Dec final (his word, 15 Dec 2026)"
         },
         {
           "id": "2026-12-08-04",
@@ -1835,7 +1865,9 @@
           "kind": "study",
           "title": "Micro: II.33 + II.35 + II.37 compressed",
           "detail": "Actinomyces, Nocardia, atypical mycobacteria · Rickettsia, Orientia, Coxiella · Mycoplasma, Ureaplasma. One compressed pass: disease, transmission, diagnosis, treatment for each. The 11 Dec section II blurt catches what did not stick.",
-          "est_minutes": 60
+          "est_minutes": 60,
+          "absorbed": true,
+          "absorbed_into": "covered before the 14 Dec final (his word, 15 Dec 2026)"
         }
       ]
     },
@@ -1861,7 +1893,9 @@
           "kind": "study",
           "title": "Micro III.33",
           "detail": "Togaviruses (alpha, rubi). RNA virus — Sketchy + notes, then close them and blurt it before moving on. FLOOR from 26 Nov",
-          "est_minutes": 35
+          "est_minutes": 35,
+          "absorbed": true,
+          "absorbed_into": "covered before the 14 Dec final (his word, 15 Dec 2026)"
         },
         {
           "id": "2026-12-09-03",
@@ -1869,7 +1903,9 @@
           "kind": "study",
           "title": "Micro III.34",
           "detail": "Hepatitis A, E. RNA virus — Sketchy + notes, then close them and blurt it before moving on. FLOOR from 26 Nov",
-          "est_minutes": 35
+          "est_minutes": 35,
+          "absorbed": true,
+          "absorbed_into": "covered before the 14 Dec final (his word, 15 Dec 2026)"
         },
         {
           "id": "2026-12-09-04",
@@ -1877,7 +1913,9 @@
           "kind": "study",
           "title": "Micro III.35",
           "detail": "Hepatitis B, C, D, G. RNA virus — Sketchy + notes, then close them and blurt it before moving on. FLOOR from 26 Nov",
-          "est_minutes": 35
+          "est_minutes": 35,
+          "absorbed": true,
+          "absorbed_into": "covered before the 14 Dec final (his word, 15 Dec 2026)"
         },
         {
           "id": "2026-12-09-05",
@@ -1931,7 +1969,9 @@
           "kind": "study",
           "title": "Micro III.36",
           "detail": "Conventional and non-conventional slow virus infections. RNA virus — Sketchy + notes, then close them and blurt it before moving on. FLOOR from 26 Nov",
-          "est_minutes": 35
+          "est_minutes": 35,
+          "absorbed": true,
+          "absorbed_into": "covered before the 14 Dec final (his word, 15 Dec 2026)"
         },
         {
           "id": "2026-12-10-03",
@@ -1939,7 +1979,9 @@
           "kind": "study",
           "title": "Micro III.37",
           "detail": "Serology in the diagnosis of viral diseases. RNA virus — Sketchy + notes, then close them and blurt it before moving on. FLOOR from 26 Nov",
-          "est_minutes": 35
+          "est_minutes": 35,
+          "absorbed": true,
+          "absorbed_into": "covered before the 14 Dec final (his word, 15 Dec 2026)"
         },
         {
           "id": "2026-12-10-04",
@@ -2179,7 +2221,7 @@
           "subject": "micro",
           "kind": "study",
           "title": "Micro: weak spots only",
-          "detail": "Everything the blurts on the 13th and 14th marked. Nothing new",
+          "detail": "Bacteria, viruses, fungi: only what felt shaky on the 14th. Nothing new",
           "est_minutes": 75
         },
         {
@@ -2187,8 +2229,24 @@
           "subject": "micro",
           "kind": "study",
           "title": "Micro: random 30, out loud",
-          "detail": "Thirty random topics across I–V, one minute each, no notes. Then stop early and sleep — exam tomorrow",
+          "detail": "Thirty random topics across I–V, one minute each, no notes",
           "est_minutes": 40
+        },
+        {
+          "id": "2026-12-15-06",
+          "subject": "micro",
+          "kind": "study",
+          "title": "Parasites: protozoa",
+          "detail": "Entamoeba, Giardia, Cryptosporidium, Trichomonas, Plasmodium, Toxoplasma, Trypanosoma, Leishmania. For each: how you catch it, life cycle in one line, organ + classic disease, diagnosis, drug. Plasmodium and Toxoplasma first",
+          "est_minutes": 150
+        },
+        {
+          "id": "2026-12-15-07",
+          "subject": "micro",
+          "kind": "study",
+          "title": "Parasites: blurt protozoa",
+          "detail": "Close everything and blurt all the protozoa from memory. Mark the gaps for tomorrow",
+          "est_minutes": 30
         }
       ]
     },
@@ -2205,7 +2263,7 @@
           "subject": "anki",
           "kind": "study",
           "title": "Anki",
-          "detail": "Light — exam today",
+          "detail": "Due reviews only",
           "est_minutes": 20
         },
         {
@@ -2219,12 +2277,20 @@
           "absorbed_into": "pharm semifinal not taken in December (his call, 7 Dec 2026)"
         },
         {
-          "id": "2026-12-16-03",
+          "id": "2026-12-16-04",
           "subject": "micro",
-          "kind": "exam",
-          "title": "Microbiology final — all 185 questions",
-          "detail": "Sections I–V · moved from Mon 14 Dec",
-          "est_minutes": 0
+          "kind": "study",
+          "title": "Parasites: helminths",
+          "detail": "Nematodes (Ascaris, Enterobius, Trichuris, hookworms, Strongyloides, Trichinella, Toxocara, filariae), cestodes (Taenia, Echinococcus), trematodes (Schistosoma, liver flukes). Same five points each. Echinococcus and Schistosoma first",
+          "est_minutes": 150
+        },
+        {
+          "id": "2026-12-16-05",
+          "subject": "micro",
+          "kind": "study",
+          "title": "Parasites: blurt helminths + re-blurt protozoa",
+          "detail": "From memory, no notes. Fix only what you missed",
+          "est_minutes": 45
         }
       ]
     },
@@ -2241,7 +2307,7 @@
           "subject": "anki",
           "kind": "study",
           "title": "Anki",
-          "detail": "Light — exam today",
+          "detail": "Due reviews only",
           "est_minutes": 20
         },
         {
@@ -2253,6 +2319,30 @@
           "est_minutes": 80,
           "absorbed": true,
           "absorbed_into": "pharm semifinal not taken in December (his call, 7 Dec 2026)"
+        },
+        {
+          "id": "2026-12-17-04",
+          "subject": "micro",
+          "kind": "study",
+          "title": "Parasites: full blurt",
+          "detail": "All protozoa and helminths from memory, then fix the gaps. Nothing new today",
+          "est_minutes": 45
+        },
+        {
+          "id": "2026-12-17-05",
+          "subject": "micro",
+          "kind": "study",
+          "title": "Micro: weak spots, bacteria/viruses/fungi",
+          "detail": "Fast pass over whatever still feels shaky. Nothing new",
+          "est_minutes": 90
+        },
+        {
+          "id": "2026-12-17-06",
+          "subject": "micro",
+          "kind": "study",
+          "title": "Micro: random 30, out loud",
+          "detail": "Thirty random topics across I–V, one minute each, no notes. Then stop and be in bed by 23:00 — exam tomorrow",
+          "est_minutes": 40
         }
       ]
     },
@@ -2269,6 +2359,14 @@
           "title": "Anki",
           "detail": "Light — exam today",
           "est_minutes": 20
+        },
+        {
+          "id": "2026-12-18-02",
+          "subject": "micro",
+          "kind": "exam",
+          "title": "Microbiology final retake — all 185 questions",
+          "detail": "Grade improvement · 3 on Mon 14 Dec",
+          "est_minutes": 0
         }
       ]
     }
