@@ -1299,6 +1299,55 @@ html.theme-blue #tab-plan .pl-min { font-family:'Inter',-apple-system,sans-serif
 html.theme-blue #tab-plan .pl-chip { border-radius:999px !important; padding:2px 8px !important; font-size:9px !important; border-color:rgba(170,205,235,0.2) !important; }
 html.theme-blue #tab-plan .pl-examrow { border-left:1px solid rgba(190,215,240,0.5) !important; padding-left:14px !important; }
 html.theme-blue #tab-plan .sil-toggle-btn { border-radius:999px !important; }
+/* 15 Dec pass 2: every tab in the Home look, one gold accent, quiet motion. */
+html.theme-blue { --accent:#e2c38a; --gold-soft:rgba(226,195,138,0.14); --gold-line:rgba(226,195,138,0.45); }
+html.theme-blue .task-item.done .task-cb { background: var(--gold-soft); }
+html.theme-blue .bh-wcol.today .bh-wb.plan { background: var(--gold-soft); }
+/* Glass card, shared */
+html.theme-blue #tab-workout .wec, html.theme-blue #tab-workout .wec-day-section, html.theme-blue #tab-exams .exam-card,
+html.theme-blue #tab-workout div:has(> button[onclick^="setOffDay"]) {
+  background:linear-gradient(180deg, rgba(120,170,220,0.07), rgba(120,170,220,0.02)) !important; border:1px solid rgba(170,205,235,0.14) !important; border-radius:4px !important; backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); box-shadow:none !important; }
+html.theme-blue #tab-workout .wec { padding:16px 18px !important; }
+/* Sub-tab pills */
+html.theme-blue .sil-toggle-btn { border-radius:999px !important; font-family:-apple-system,sans-serif !important; font-weight:500 !important; letter-spacing:0.02em !important; border-color:rgba(170,205,235,0.16) !important; background:transparent !important; color:rgba(190,210,230,0.6) !important; }
+html.theme-blue .sil-toggle-btn.active { color:var(--accent) !important; border-color:var(--gold-line) !important; background:var(--gold-soft) !important; }
+/* Workout */
+html.theme-blue #tab-workout button[onclick^="setOffDay"] { border-radius:999px !important; font-family:-apple-system,sans-serif !important; font-size:10px !important; letter-spacing:0.18em !important; border-color:rgba(170,205,235,0.18) !important; color:rgba(220,232,245,0.8) !important; }
+html.theme-blue #tab-workout .wec-name { font-family:-apple-system,sans-serif !important; font-size:16px !important; font-weight:500 !important; color:#eef3f8 !important; letter-spacing:0 !important; }
+html.theme-blue #tab-workout .wec-meta { font-family:-apple-system,sans-serif !important; font-size:12.5px !important; color:rgba(190,210,230,0.6) !important; letter-spacing:0 !important; }
+html.theme-blue #tab-workout .wec-day-title { font-family:-apple-system,sans-serif !important; font-size:16px !important; font-weight:400 !important; color:#eef3f8 !important; }
+html.theme-blue #tab-workout .wec-day-label-sub, html.theme-blue #tab-workout .wec-muscle-group-label, html.theme-blue #tab-exams .exam-section-label, html.theme-blue #tab-exams .exam-countdown-label, html.theme-blue #tab-exams .exam-prep-label, html.theme-blue #tab-body .rival-section-label, html.theme-blue #tab-body .cap {
+  font-family:-apple-system,sans-serif !important; font-size:10.5px !important; font-weight:500 !important; letter-spacing:0.2em !important; text-transform:uppercase !important; color:rgba(190,210,230,0.55) !important; }
+html.theme-blue #tab-workout .wec-day-count { font-family:'Inter',-apple-system,sans-serif !important; font-weight:300 !important; color:rgba(190,210,230,0.55) !important; }
+html.theme-blue #tab-workout .wec-day-section.today, html.theme-blue #tab-workout .today.wec-day-section { border-color:var(--gold-line) !important; }
+html.theme-blue #tab-workout .today .wec-day-dot { background:var(--accent) !important; box-shadow:0 0 8px rgba(226,195,138,0.6); }
+html.theme-blue #tab-workout .today .wec-day-title { color:var(--accent) !important; }
+/* Exams */
+html.theme-blue #tab-exams .exam-card { padding:18px 18px !important; }
+html.theme-blue #tab-exams .exam-countdown-num { font-family:'Inter',-apple-system,sans-serif !important; font-weight:200 !important; font-size:40px !important; letter-spacing:-0.04em !important; color:#eef3f8 !important; line-height:1 !important; }
+html.theme-blue #tab-exams .exam-card.upcoming .exam-countdown-num { color:var(--accent) !important; }
+html.theme-blue #tab-exams .exam-name { font-family:-apple-system,sans-serif !important; font-size:17px !important; font-weight:500 !important; color:#eef3f8 !important; }
+html.theme-blue #tab-exams .exam-date { font-family:-apple-system,sans-serif !important; font-size:12px !important; color:rgba(190,210,230,0.6) !important; }
+html.theme-blue #tab-exams .exam-tag { border-radius:999px !important; background:transparent !important; border:1px solid rgba(170,205,235,0.2) !important; color:rgba(190,210,230,0.7) !important; font-weight:500 !important; }
+html.theme-blue #tab-exams .exam-prep-num { font-family:'Inter',-apple-system,sans-serif !important; font-weight:300 !important; font-size:15px !important; color:#eef3f8 !important; }
+html.theme-blue #tab-exams .exam-prep-divider { background:rgba(170,205,235,0.14) !important; border-color:rgba(170,205,235,0.14) !important; }
+html.theme-blue #tab-exams .exam-action-btn { border-radius:999px !important; background:transparent !important; border:1px solid rgba(170,205,235,0.2) !important; color:rgba(220,232,245,0.85) !important; font-family:-apple-system,sans-serif !important; font-weight:500 !important; letter-spacing:0.02em !important; }
+/* Body: the loud filled buttons become quiet gold outlines */
+html.theme-blue .wec-log-btn, html.theme-blue .workout-submit-btn, html.theme-blue .plan-gen-btn { background:var(--gold-soft) !important; border:1px solid var(--gold-line) !important; color:var(--accent) !important; box-shadow:none !important; font-weight:500 !important; }
+html.theme-blue #tab-body .num-in, html.theme-blue #tab-body .num-in-lg, html.theme-blue #tab-body .num-in-sm { background:linear-gradient(180deg, rgba(120,170,220,0.07), rgba(120,170,220,0.02)) !important; border:1px solid rgba(170,205,235,0.14) !important; border-radius:4px !important; }
+html.theme-blue #tab-body input { font-family:'Inter',-apple-system,sans-serif !important; font-weight:200 !important; }
+/* Plan: done = gold */
+html.theme-blue #tab-plan .pl-done .pl-box { background:var(--gold-soft) !important; border-color:var(--gold-line) !important; color:var(--accent) !important; }
+/* Motion: cards rise in when a tab opens (only then — a re-render does not replay it), ticks pop. */
+@keyframes gr-rise { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:none; } }
+@keyframes gr-pop { 0% { transform:scale(0.6); } 60% { transform:scale(1.15); } 100% { transform:scale(1); } }
+html.theme-blue .gr-enter :is(.bh-card,.bh-tile,.bh-pair,.pl-sec,.pl-exam,.pl-ask,.wec,.wec-day-section,.exam-card) { animation:gr-rise 0.5s cubic-bezier(0.2,0.7,0.2,1) both; }
+html.theme-blue .gr-enter :is(.bh-card,.bh-tile,.bh-pair,.pl-sec,.pl-exam,.pl-ask,.wec,.wec-day-section,.exam-card):nth-child(2) { animation-delay:40ms; }
+html.theme-blue .gr-enter :is(.bh-card,.bh-tile,.bh-pair,.pl-sec,.pl-exam,.pl-ask,.wec,.wec-day-section,.exam-card):nth-child(3) { animation-delay:80ms; }
+html.theme-blue .gr-enter :is(.bh-card,.bh-tile,.bh-pair,.pl-sec,.pl-exam,.pl-ask,.wec,.wec-day-section,.exam-card):nth-child(4) { animation-delay:120ms; }
+html.theme-blue .gr-enter :is(.bh-card,.bh-tile,.bh-pair,.pl-sec,.pl-exam,.pl-ask,.wec,.wec-day-section,.exam-card):nth-child(n+5) { animation-delay:160ms; }
+html.theme-blue .pl-pop .pl-box, html.theme-blue .bh-tick.pop { animation:gr-pop 0.35s cubic-bezier(0.2,0.7,0.2,1); }
+@media (prefers-reduced-motion: reduce) { html.theme-blue .gr-enter *, html.theme-blue .pl-pop .pl-box { animation:none !important; } }
 /* Pool-blue Today block */
 html.theme-blue .bh { margin: 4px 0 14px; }
 html.theme-blue .bh-hero { padding: 6px 2px 4px; }
@@ -5697,6 +5746,39 @@ function switchTab(tab,btn){
   const panel=document.getElementById('tab-'+tab);if(panel){panel.style.display='block';panel.classList.add('active');}
   if(tab!=='home'){clearInterval(examCountdownInterval);examCountdownInterval=null;}
   currentTab=tab;refresh(false);
+  grEnter(panel,tab);
+}
+// 15 Dec: the cards of a tab rise in when it is opened. The class comes off after the
+// animation, so a re-render (a tick, a sync) does not replay it.
+let _grEnterT=null,_grHeroDone=false;
+function grEnter(panel,tab){
+  try{
+    if(!panel||!themeBlue())return;
+    document.querySelectorAll('.gr-enter').forEach(e=>e.classList.remove('gr-enter'));
+    panel.classList.add('gr-enter');
+    clearTimeout(_grEnterT);
+    _grEnterT=setTimeout(()=>panel.classList.remove('gr-enter'),900);
+    if(tab==='home')setTimeout(grHeroCount,30);
+  }catch(_){}
+}
+// The Brisbane number counts down to today's value when Home opens.
+function grHeroCount(){
+  try{
+    const el=document.querySelector('#tab-home .bh-big');
+    if(!el)return;
+    const to=parseInt(el.textContent,10);
+    if(!(to>0))return;
+    if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    const from=to+(_grHeroDone?12:60),t0=performance.now(),dur=_grHeroDone?450:900;
+    _grHeroDone=true;
+    const step=now=>{
+      const k=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-k,3);
+      if(!document.body.contains(el))return;
+      el.textContent=String(Math.round(from+(to-from)*e));
+      if(k<1)requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }catch(_){}
 }
 
 
@@ -8849,12 +8931,15 @@ function planSetDone(id,on,day){
   if(cur.movedTo)rec.movedTo=cur.movedTo;
   state.planDone[id]=rec;
 }
+let _plJustTicked=null;
 function planToggle(id,day){
   const today=localToday();
   const d=day||today;
   if(d>today)return;
   planSetDone(id,!planIsDone(id),d);
+  _plJustTicked=planIsDone(id)?id:null;
   planChanged();
+  setTimeout(()=>{_plJustTicked=null;},600);
 }
 // The one-tap answer for a day left unticked: all of it, the floor, or nothing.
 function planFixDay(ds,k){
@@ -9091,7 +9176,7 @@ function planRowHTML(it,ds,mode){
   if(done){titleCol='var(--text-dim)';strike='text-decoration:line-through';mark='✓';}
   let back='';
   if(it.kind==='pull'&&!done)back='<button class="sil-toggle-btn" style="padding:3px 7px;font-size:8px" onclick="event.stopPropagation();planUnpull(\''+t.id+'\')">Put back</button>';
-  return `<div class="pl-row${done?' pl-done':''}" style="display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-top:1px solid rgba(232,234,240,0.06)">
+  return `<div class="pl-row${done?' pl-done':''}${_plJustTicked===t.id?' pl-pop':''}" style="display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-top:1px solid rgba(232,234,240,0.06)">
     <span class="pl-box" onclick="planToggle('${t.id}','${ds}')" style="width:18px;height:18px;flex:none;margin-top:1px;border-radius:3px;border:1px solid var(--border-hi);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--text-hi);cursor:pointer">${mark}</span>
     <span style="flex:1;min-width:0" onclick="planToggle('${t.id}','${ds}')">
       <span class="pl-title" style="display:block;font-size:13px;line-height:1.5;color:${titleCol};${strike}">${esc(t.title)}</span>
