@@ -17381,6 +17381,8 @@ function openExamGradeModal(examId){
   document.getElementById('examGradeTitle').textContent=exam?.name??'GRADE EXAM';
   document.getElementById('examPctInput').value=exam?.percentage??'';
   renderExamGradePicker();
+  const eb=document.getElementById('examArchiveBtn');
+  if(eb){if(!_examBtnLabel&&eb.textContent!=='Saving…')_examBtnLabel=eb.textContent;eb.disabled=false;if(_examBtnLabel)eb.textContent=_examBtnLabel;}
   document.getElementById('examGradeModal').classList.add('visible');
 }
 function closeExamGradeModal(){
@@ -17392,9 +17394,11 @@ function renderExamGradePicker(){
   const GCLS={1:'g1',2:'g2',3:'g3',4:'g4',5:'g5'};
   document.getElementById('examGradePicker').innerHTML=[1,2,3,4,5].map(n=>`<button class="exam-grade-btn ${examGradeSelected===n?'selected '+GCLS[n]:''}" onclick="pickExamGrade(${n})">${n}</button>`).join('');
 }
+let _examBtnLabel='';
 async function submitExamGrade(doArchive){
   if(!examGradeTargetId)return;
   const btn=document.getElementById('examArchiveBtn');
+  if(!_examBtnLabel)_examBtnLabel=btn.textContent;
   btn.disabled=true;btn.textContent='Saving…';
   try{
     const pct=parseFloat(document.getElementById('examPctInput').value);
@@ -17404,9 +17408,13 @@ async function submitExamGrade(doArchive){
       ...(doArchive?{Archive:{checkbox:true}}:{}),
     };
     await nPatch(examGradeTargetId,props);
-    closeExamGradeModal();
-    await loadExams();renderExams();
-  }catch(e){btn.disabled=false;btn.textContent='ARCHIVE & SAVE';alert('Error: '+e.message);}
+  }catch(e){btn.disabled=false;btn.textContent=_examBtnLabel;alert('Error: '+e.message);return;}
+  // Saved. Reset the button before anything else, so the next exam can be graded even
+  // if the reload below is slow or fails (15 Dec: it stayed on 'Saving…' for good).
+  btn.disabled=false;btn.textContent=_examBtnLabel;
+  closeExamGradeModal();
+  showToast('Saved',1500);
+  try{await loadExams();renderExams();}catch(_){}
 }
 
 async function unarchiveExam(examId){
