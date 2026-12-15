@@ -1280,6 +1280,25 @@ html.theme-blue .bh-rows > .bh-pair { margin: 4px 0 6px; }
 /* 12 Dec: 'days' under 2049 as a quiet label so it no longer runs into the streak. */
 html.theme-blue .bh-unit { font-family:-apple-system,sans-serif !important; font-size:11px !important; font-weight:500 !important; letter-spacing:0.2em !important; text-transform:uppercase; color:rgba(190,210,230,0.55) !important; margin-left:8px; }
 html.theme-blue .bh-streak { margin-left:16px; text-align:right; flex-shrink:0; }
+/* 15 Dec: Plan tab in the Home look — glass cards, hairlines, thin numbers, quiet caps labels. */
+html.theme-blue #tab-plan .pl-day { font-family:'Inter',-apple-system,sans-serif !important; font-weight:200 !important; font-size:46px !important; letter-spacing:-0.03em !important; text-transform:capitalize; line-height:1 !important; }
+html.theme-blue #tab-plan .pl-date, html.theme-blue #tab-plan .pl-lbl, html.theme-blue #tab-plan .pl-subj { font-family:-apple-system,sans-serif !important; font-size:11px !important; font-weight:500 !important; letter-spacing:0.2em !important; text-transform:uppercase !important; color:rgba(190,210,230,0.55) !important; }
+html.theme-blue #tab-plan .pl-hl { font-family:-apple-system,sans-serif !important; font-size:13px !important; color:rgba(220,232,245,0.75) !important; margin-top:12px !important; }
+html.theme-blue #tab-plan .pl-sec, html.theme-blue #tab-plan .pl-exam, html.theme-blue #tab-plan .pl-ask { background:linear-gradient(180deg, rgba(120,170,220,0.07), rgba(120,170,220,0.02)) !important; border:1px solid rgba(170,205,235,0.14) !important; border-radius:4px !important; backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); padding:18px 20px !important; margin:14px 0 0 !important; }
+html.theme-blue #tab-plan .pl-exam .pl-exn { font-family:'Inter',-apple-system,sans-serif !important; font-weight:200 !important; font-size:56px !important; letter-spacing:-0.04em !important; }
+html.theme-blue #tab-plan .pl-exam div { font-family:-apple-system,sans-serif; }
+html.theme-blue #tab-plan .pl-subj { margin-top:16px; }
+html.theme-blue #tab-plan .pl-sec .pl-subj:first-child, html.theme-blue #tab-plan .pl-sec > div:last-child > div:first-child .pl-subj { margin-top:4px; }
+html.theme-blue #tab-plan .pl-row { padding:14px 0 !important; gap:14px !important; border-top:1px solid rgba(170,205,235,0.08) !important; }
+html.theme-blue #tab-plan .pl-box { width:22px !important; height:22px !important; border-radius:50% !important; border:1px solid rgba(190,215,240,0.35) !important; font-size:12px !important; }
+html.theme-blue #tab-plan .pl-done .pl-box { background:rgba(120,180,240,0.28) !important; border-color:rgba(150,200,245,0.5) !important; }
+html.theme-blue #tab-plan .pl-title { font-family:-apple-system,sans-serif !important; font-size:16px !important; font-weight:400 !important; color:#eef3f8; }
+html.theme-blue #tab-plan .pl-done .pl-title { color:rgba(190,210,230,0.45) !important; }
+html.theme-blue #tab-plan .pl-detail { font-family:-apple-system,sans-serif !important; font-size:12.5px !important; line-height:1.5 !important; color:rgba(190,210,230,0.6) !important; margin-top:4px !important; }
+html.theme-blue #tab-plan .pl-min { font-family:'Inter',-apple-system,sans-serif !important; font-weight:300 !important; font-size:12px !important; color:rgba(190,210,230,0.55) !important; }
+html.theme-blue #tab-plan .pl-chip { border-radius:999px !important; padding:2px 8px !important; font-size:9px !important; border-color:rgba(170,205,235,0.2) !important; }
+html.theme-blue #tab-plan .pl-examrow { border-left:1px solid rgba(190,215,240,0.5) !important; padding-left:14px !important; }
+html.theme-blue #tab-plan .sil-toggle-btn { border-radius:999px !important; }
 /* Pool-blue Today block */
 html.theme-blue .bh { margin: 4px 0 14px; }
 html.theme-blue .bh-hero { padding: 6px 2px 4px; }
@@ -9022,14 +9041,14 @@ let planSubTab='today';
 function setPlanSubTab(v){planSubTab=v;renderPlan();}
 function planChip(txt,strong){
   const col=strong?'var(--text-hi)':'var(--text-dim)';
-  return '<span style="display:inline-block;font-size:8px;letter-spacing:0.14em;text-transform:uppercase;color:'+col+';border:1px solid var(--border);border-radius:2px;padding:1px 4px;margin:3px 5px 0 0">'+esc(txt)+'</span>';
+  return '<span class="pl-chip" style="display:inline-block;font-size:8px;letter-spacing:0.14em;text-transform:uppercase;color:'+col+';border:1px solid var(--border);border-radius:2px;padding:1px 4px;margin:3px 5px 0 0">'+esc(txt)+'</span>';
 }
 // One task row. `it` is {id,tier,kind,t}; `ds` the day it is shown on; `mode` is
 // 'tick' (today and past days) or 'read' (days still to come).
 function planRowHTML(it,ds,mode){
   const t=it.t;
   if(t.kind==='exam'){
-    return `<div style="border-left:2px solid var(--text-hi);padding:8px 0 8px 10px;margin:8px 0">
+    return `<div class="pl-examrow" style="border-left:2px solid var(--text-hi);padding:8px 0 8px 10px;margin:8px 0">
       <div style="font-size:9px;letter-spacing:0.16em;text-transform:uppercase;color:var(--text-dim)">Exam</div>
       <div style="font-size:14px;color:var(--text-hi);margin-top:3px">${esc(t.title)}</div>
       <div style="font-size:11px;color:var(--text-dim);margin-top:2px">${esc(t.detail||'')}</div></div>`;
@@ -9040,7 +9059,7 @@ function planRowHTML(it,ds,mode){
   }
   const done=planIsDone(t.id);
   let mins='';
-  if(t.est)mins='<span style="font-size:10px;color:var(--text-dim);white-space:nowrap">'+t.est+'m</span>';
+  if(t.est)mins='<span class="pl-min" style="font-size:10px;color:var(--text-dim);white-space:nowrap">'+t.est+'m</span>';
   let chips='';
   if(!t.fixed){
     if(it.tier==='floor')chips+=planChip('Floor');
@@ -9056,13 +9075,13 @@ function planRowHTML(it,ds,mode){
     chips+=planChip('was '+planDayLabel(t.orig,true));
   }
   let detailHTML='';
-  if(t.detail)detailHTML='<span style="display:block;font-size:10px;line-height:1.6;color:var(--text-dim);margin-top:2px">'+esc(t.detail)+'</span>';
+  if(t.detail)detailHTML='<span class="pl-detail" style="display:block;font-size:10px;line-height:1.6;color:var(--text-dim);margin-top:2px">'+esc(t.detail)+'</span>';
   let chipHTML='';
   if(chips)chipHTML='<span style="display:block">'+chips+'</span>';
   if(mode!=='tick'){
-    return `<div style="display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-top:1px solid rgba(232,234,240,0.06)">
+    return `<div class="pl-row" style="display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-top:1px solid rgba(232,234,240,0.06)">
     <span style="flex:1;min-width:0">
-      <span style="display:block;font-size:13px;line-height:1.5;color:var(--text)">${esc(t.title)}</span>
+      <span class="pl-title" style="display:block;font-size:13px;line-height:1.5;color:var(--text)">${esc(t.title)}</span>
       ${chipHTML}${detailHTML}
     </span>
     <span style="display:flex;align-items:center;gap:6px;flex:none">${mins}</span>
@@ -9072,19 +9091,19 @@ function planRowHTML(it,ds,mode){
   if(done){titleCol='var(--text-dim)';strike='text-decoration:line-through';mark='✓';}
   let back='';
   if(it.kind==='pull'&&!done)back='<button class="sil-toggle-btn" style="padding:3px 7px;font-size:8px" onclick="event.stopPropagation();planUnpull(\''+t.id+'\')">Put back</button>';
-  return `<div style="display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-top:1px solid rgba(232,234,240,0.06)">
-    <span onclick="planToggle('${t.id}','${ds}')" style="width:18px;height:18px;flex:none;margin-top:1px;border-radius:3px;border:1px solid var(--border-hi);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--text-hi);cursor:pointer">${mark}</span>
+  return `<div class="pl-row${done?' pl-done':''}" style="display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-top:1px solid rgba(232,234,240,0.06)">
+    <span class="pl-box" onclick="planToggle('${t.id}','${ds}')" style="width:18px;height:18px;flex:none;margin-top:1px;border-radius:3px;border:1px solid var(--border-hi);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--text-hi);cursor:pointer">${mark}</span>
     <span style="flex:1;min-width:0" onclick="planToggle('${t.id}','${ds}')">
-      <span style="display:block;font-size:13px;line-height:1.5;color:${titleCol};${strike}">${esc(t.title)}</span>
+      <span class="pl-title" style="display:block;font-size:13px;line-height:1.5;color:${titleCol};${strike}">${esc(t.title)}</span>
       ${chipHTML}${detailHTML}
     </span>
     <span style="display:flex;align-items:center;gap:6px;flex:none">${mins}${back}</span>
   </div>`;
 }
 function planSection(label,inner,extra){
-  return `<div style="border-top:1px solid var(--border);padding:14px 0 6px;margin-top:8px">
+  return `<div class="pl-sec" style="border-top:1px solid var(--border);padding:14px 0 6px;margin-top:8px">
     <div style="display:flex;justify-content:space-between;align-items:baseline">
-      <div style="font-size:9px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--text-dim)">${esc(label)}</div>
+      <div class="pl-lbl" style="font-size:9px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--text-dim)">${esc(label)}</div>
       ${extra||''}
     </div>
     <div style="margin-top:6px">${inner}</div></div>`;
@@ -9105,7 +9124,7 @@ function planAskHTML(ds,more){
   let moreLine='';
   if(more>0)moreLine='<div style="font-size:10px;color:var(--text-dim);margin-top:8px">'+more+' more '+(more===1?'day':'days')+' after this one</div>';
   const btn=(k,l)=>'<button class="sil-toggle-btn" style="flex:1;text-align:center;padding:9px 4px" onclick="planFixDay(\''+ds+'\',\''+k+'\')">'+l+'</button>';
-  return `<div style="border:1px solid var(--border-hi);border-radius:4px;padding:12px;margin:10px 0">
+  return `<div class="pl-ask" style="border:1px solid var(--border-hi);border-radius:4px;padding:12px;margin:10px 0">
     <div style="font-size:9px;letter-spacing:0.16em;text-transform:uppercase;color:var(--text-dim)">Nothing ticked</div>
     <div style="font-size:14px;color:var(--text-hi);margin-top:3px">${esc(planDayLabel(ds,true))} — what happened?</div>
     <div style="font-size:10px;line-height:1.6;color:var(--text-dim);margin-top:4px">${esc(names)}</div>
@@ -9163,14 +9182,14 @@ function renderPlanToday(){
   const ex=planNextExam();
   if(ex){
     const dleft=planDaysUntil(ex.date);
-    html+=`<div style="display:flex;justify-content:space-between;align-items:flex-end;border-top:1px solid var(--border);padding:12px 0">
-      <div>
-        <div style="font-size:9px;letter-spacing:0.16em;text-transform:uppercase;color:var(--text-dim)">Next exam</div>
+    html+=`<div class="pl-exam" style="display:flex;justify-content:space-between;align-items:flex-end;border-top:1px solid var(--border);padding:12px 0">
+      <div style="min-width:0">
+        <div class="pl-lbl" style="font-size:9px;letter-spacing:0.16em;text-transform:uppercase;color:var(--text-dim)">Next exam</div>
         <div style="font-size:14px;color:var(--text-hi);margin-top:3px">${esc(ex.title)}</div>
         <div style="font-size:10px;color:var(--text-dim);margin-top:2px">${esc(ex.target||'')}</div>
       </div>
       <div style="text-align:right;line-height:1">
-        <span style="font-family:'Bebas Neue',sans-serif;font-size:38px;color:var(--text-hi)">${dleft}</span>
+        <span class="pl-exn" style="font-family:'Bebas Neue',sans-serif;font-size:38px;color:var(--text-hi)">${dleft}</span>
         <div style="font-size:8px;letter-spacing:0.18em;text-transform:uppercase;color:var(--text-dim);margin-top:3px">${dleft===1?'day':'days'}</div>
       </div></div>`;
   }
@@ -9195,7 +9214,7 @@ function renderPlanToday(){
     let rows='';
     groups[k].forEach(it=>{rows+=planRowHTML(it,today,'tick');});
     body+=`<div style="margin-bottom:14px">
-      <div style="font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:var(--text-dim)">${esc(subs[k]||k)}</div>
+      <div class="pl-subj" style="font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:var(--text-dim)">${esc(subs[k]||k)}</div>
       ${rows}</div>`;
   });
   // Getting ahead: the next unfinished topic of each series, one tap from today.
@@ -9215,9 +9234,9 @@ function renderPlanToday(){
   }
   const d=new Date(today+'T12:00:00');
   html=`<div style="padding-top:4px">
-    <div style="font-family:'Bebas Neue',sans-serif;font-size:30px;letter-spacing:0.05em;color:var(--text-hi);line-height:1">${esc(d.toLocaleDateString('en-GB',{weekday:'long'}).toUpperCase())}</div>
-    <div style="font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:var(--text-dim);margin-top:5px">${esc(d.toLocaleDateString('en-GB',{day:'numeric',month:'long'}))}${wk}${swim}${hol}</div>
-    <div style="font-size:11px;color:var(--text-dim);margin-top:8px">${planHeaderLine(items)}</div>
+    <div class="pl-day" style="font-family:'Bebas Neue',sans-serif;font-size:30px;letter-spacing:0.05em;color:var(--text-hi);line-height:1">${esc(d.toLocaleDateString('en-GB',{weekday:'long'}).toUpperCase())}</div>
+    <div class="pl-date" style="font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:var(--text-dim);margin-top:5px">${esc(d.toLocaleDateString('en-GB',{day:'numeric',month:'long'}))}${wk}${swim}${hol}</div>
+    <div class="pl-hl" style="font-size:11px;color:var(--text-dim);margin-top:8px">${planHeaderLine(items)}</div>
   </div>`+html+planSection('Today',body);
   if(pulls)html+=planSection('Do next topic now','<div style="font-size:10px;line-height:1.6;color:var(--text-dim);margin-bottom:8px">Brings the next topic into today. Tick it and the rest of that series moves earlier.</div>'+pulls);
   return html;
