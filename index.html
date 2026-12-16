@@ -11134,7 +11134,8 @@ function v2Scull(){
 const LUDOVIKA_CLOSED=[{from:'2026-12-21',to:'2027-01-17'}];
 const LUDOVIKA_DAYS=['Mon','Sat'];
 // Single days at Ludovika outside the pause. Sat 12 Dec 2026: Aniko said yes to starting early.
-const LUDOVIKA_EXTRA=['2026-12-12'];
+// Wed 16 Dec 2026: micro final day, a short swim in the 25 m pool (his ask).
+const LUDOVIKA_EXTRA=['2026-12-12','2026-12-16'];
 function v2PoolM(ds){
   ds=ds||localToday();
   if(LUDOVIKA_EXTRA.indexOf(ds)>=0)return 25;
@@ -11215,7 +11216,26 @@ function v2To25(items){
   if(fill&&before>after)fill.n=Math.min(24,(fill.n||1)+Math.round((before-after)/fill.d));
   return out;
 }
+// One-off sets for a single day, written in the day's own lengths (no conversion). They
+// replace that day's solo session only, so the other session cards are untouched.
+// Wed 16 Dec 2026: micro final, so a very short 25 m set — 900 m, about 30 minutes.
+const DAY_SETS={
+  '2026-12-16':{tag:'v2aer',t:'Short 25 m · exam day',items:[
+    {d:200,what:'easy free, long strokes, loosen the shoulders',pool:25},
+    {n:4,d:25,what:'catch-up drill, clean entry, no crossing over',rest:15,pool:25},
+    {n:4,d:25,what:'side kick, switch sides every length, bottom arm long',rest:15,pool:25},
+    {n:4,d:50,what:'free, easy first length, fast second length',rest:20,pool:25},
+    {n:6,d:25,what:'max free from a push, tight streamline, no breath first strokes',full:true,rest:40,main:true,pool:25,note:'three or four dolphin kicks off the wall. Exam today: four is enough, stop when one gets sloppy'},
+    {d:150,what:'easy, any stroke',pool:25},
+  ]},
+};
+function daySet(tag,ds){
+  const o=DAY_SETS[ds||localToday()];
+  return o&&o.tag===tag?o:null;
+}
 function v2Spec(tag,ds){
+  const one=daySet(tag,ds);
+  if(one)return one.items.map(function(it){return Object.assign({},it);});
   const it=v2Spec33(tag,ds);
   return v2PoolM(ds)===25?v2To25(it):it;
 }
@@ -13798,7 +13818,8 @@ function v2WorkoutText(tag,ds){
     else block(['- '+lap+cue+' '+v2WatchM(it.d)+'mtr']);
   });
   block(['pool length: '+v2PoolM(ds)+'m']);
-  return {name:'GRIND · '+se.x.t,description:out.join('\n'),metres:se.full};
+  const one=daySet(tag,ds);
+  return {name:'GRIND · '+(one?one.t:se.x.t),description:out.join('\n'),metres:se.full};
 }
 // The next seven days' solo sessions, as intervals.icu events (one per solo day,
 // replaced in place each time, so a level change or a deload reaches the watch).
