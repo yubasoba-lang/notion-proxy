@@ -10268,8 +10268,10 @@ const V2_LIFT={
     // His gym has no trap bar (10 Dec 2026): the Smith squat is the main lift. The trap
     // bar name stays in the strength readers so old logs still count.
     {h:'Main lift',x:[['Smith Machine Squat','4 × 5 heavy, fast on the way up']]},
-    {h:'Strength',x:[['Bulgarian Split Squat','3 × 6 each'],['Dumbbell Romanian Deadlift','3 × 8'],['Hip Thrust','3 × 8'],['Calf Raise Machine','3 × 12 heavy']]},
-    {h:'If the rack is taken',x:[['Leg Press','4 × 6 heavy'],['Leg Extension','3 × 12'],['Hamstring Curl Machine','3 × 12']]},
+    // Hamstring curls in place of the dumbbell RDL (his ask, 16 Dec 2026). The RDL name
+    // stays in GARMIN_LIFT_MAP and the strength readers so old logs still count.
+    {h:'Strength',x:[['Bulgarian Split Squat','3 × 6 each'],['Hamstring Curl Machine','3 × 10, slow on the way down'],['Hip Thrust','3 × 8'],['Calf Raise Machine','3 × 12 heavy']]},
+    {h:'If the rack is taken',x:[['Leg Press','4 × 6 heavy'],['Leg Extension','3 × 12']]},
   ]},
   press:{title:'Pull and press',note:'After the morning swim · pull leads, pressing second, the shoulder press stays light. Moderate, not heavy: Monday is a club swim.',blocks:[
     {h:'Pull',x:[['Assisted Pull-ups','3 × 6–8, second go at these this week'],['Lat Pulldown','3 × 10, lighter than the Pull day']]},
