@@ -18,6 +18,9 @@ if(/[?&]theme=(off|original)(&|$)/.test(q))localStorage.removeItem('grind_theme'
 if(localStorage.getItem('grind_theme')==='blue')document.documentElement.classList.add('theme-blue');}catch(_){}})();
 </script>
 <style>
+/* iOS Safari enlarged an over-long nowrap line (the back extension note, 16 Dec 2026). */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}  /* iOS Safari blew up an over-wide line (16 Dec 2026) */
 :root {
   --bg:        #000000;
   --bg-card:   #0c0c0c;
@@ -13944,7 +13947,7 @@ function renderSessionPlan(){
         const done=isToday&&doneToday.has(pair[0]);
         rows+=`<div onclick="logFromPlan('${esc(pair[0]).replace(/'/g,"\\'")}')" style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:12px;line-height:2;cursor:pointer;padding:2px 0">
           <span style="color:${done?'var(--text-dim)':'var(--text)'}">${done?'✓ ':''}${esc(pair[0])}</span>
-          <span style="color:var(--text-dim);font-variant-numeric:tabular-nums;white-space:nowrap">${esc(pair[1])}</span></div>`;
+          <span style="color:var(--text-dim);font-variant-numeric:tabular-nums;text-align:right;min-width:0;overflow-wrap:anywhere">${esc(pair[1])}</span></div>`;
         const adv=liftAdvice(pair[0],pair[1],abbr);
         if(adv)rows+='<div style="font-size:10px;line-height:1.5;color:var(--gold);margin:-3px 0 5px">'+esc(adv)+'</div>';
       });
