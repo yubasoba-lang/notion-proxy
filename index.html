@@ -11564,7 +11564,7 @@ function v2SwimFormTimed(d){
   ['25 m','50 m','33 m'].forEach(function(c){
     let st='color:var(--text-dim)';
     if(cur===c)st='background:rgba(232,234,240,0.12);color:var(--text)';
-    chips+='<button class="sil-toggle-btn" style="flex:1;text-align:center;'+st+'" onclick="swimSetCourse(\''+c+'\')">'+c+' pool</button>';
+    chips+='<button class="sil-toggle-btn'+(cur===c?' active':'')+'" style="flex:1;text-align:center;'+st+'" onclick="swimSetCourse(\''+c+'\')">'+c+' pool</button>';
   });
   let out='<div style="display:flex;gap:4px;margin:-8px 0 16px">'+chips+'</div>';
   if(SWIM_HAS_STROKE_PROP){
@@ -11572,7 +11572,7 @@ function v2SwimFormTimed(d){
     ['Free','Fly'].forEach(function(s){
       let st='color:var(--text-dim)';
       if((d.stroke||'Free')===s)st='background:rgba(232,234,240,0.12);color:var(--text)';
-      sc+='<button class="sil-toggle-btn" style="flex:1;text-align:center;'+st+'" onclick="swimSetStroke(\''+s+'\')">'+s+'</button>';
+      sc+='<button class="sil-toggle-btn'+((d.stroke||'Free')===s?' active':'')+'" style="flex:1;text-align:center;'+st+'" onclick="swimSetStroke(\''+s+'\')">'+s+'</button>';
     });
     out+='<div style="display:flex;gap:4px;margin:-8px 0 16px">'+sc+'</div>';
   }
@@ -12499,11 +12499,14 @@ function renderTrainCheck(){
   const row=function(label,f,opts){
     let chips='';
     opts.forEach(function(o){
-      let st='color:var(--text-dim)';
-      if(_tc[f]===o[0])st='background:rgba(232,234,240,0.14);color:var(--text)';
+      let st='color:var(--text-dim)',on='';
+      // The blue theme forces every toggle transparent with !important, so the inline
+      // highlight never showed and the chips looked dead (16 Dec 2026). .active is the
+      // class both themes style as selected.
+      if(_tc[f]===o[0]){st='background:rgba(232,234,240,0.14);color:var(--text)';on=' active';}
       let val=o[0];
       if(typeof val==='string')val='\''+val+'\'';
-      chips+='<button class="sil-toggle-btn" style="flex:1;text-align:center;padding:9px 2px;'+st+'" onclick="tcSet(\''+f+'\','+val+')">'+o[1]+'</button>';
+      chips+='<button class="sil-toggle-btn'+on+'" style="flex:1;text-align:center;padding:9px 2px;'+st+'" onclick="tcSet(\''+f+'\','+val+')">'+o[1]+'</button>';
     });
     return '<div class="wec-lbl">'+label+'</div><div style="display:flex;gap:4px;margin:6px 0 14px">'+chips+'</div>';
   };
