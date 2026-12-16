@@ -18,8 +18,6 @@ if(/[?&]theme=(off|original)(&|$)/.test(q))localStorage.removeItem('grind_theme'
 if(localStorage.getItem('grind_theme')==='blue')document.documentElement.classList.add('theme-blue');}catch(_){}})();
 </script>
 <style>
-/* iOS Safari enlarged an over-long nowrap line (the back extension note, 16 Dec 2026). */
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}  /* iOS Safari blew up an over-wide line (16 Dec 2026) */
 :root {
   --bg:        #000000;
