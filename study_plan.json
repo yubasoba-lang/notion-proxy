@@ -2,7 +2,7 @@
   "schema_version": 1,
   "title": "Winter plan — 1 Nov to 17 Dec 2026",
   "timezone": "Europe/Budapest",
-  "generated": "2026-11-14",
+  "generated": "2026-12-19",
   "subjects": {
     "anki": "Anki",
     "micro": "Microbiology",
@@ -38,15 +38,27 @@
       "target": "Better than 3"
     },
     {
-      "date": "2027-01-13",
+      "date": "2027-01-05",
       "subject": "pathophys",
-      "title": "Pathophysiology — January slot (date to confirm)",
+      "title": "Clinical Pathophysiology I — oral",
+      "target": "Pass both parts"
+    },
+    {
+      "date": "2027-01-11",
+      "subject": "micro",
+      "title": "Microbiology final resit — written + oral",
+      "target": "Pass (written part 100%)"
+    },
+    {
+      "date": "2027-01-14",
+      "subject": "pharm",
+      "title": "Pharmacology I semifinal — oral",
       "target": "Pass"
     },
     {
-      "date": "2027-01-28",
+      "date": "2027-01-20",
       "subject": "immuno",
-      "title": "Genetics + immunology — late January slot (date to confirm)",
+      "title": "Genetics + immunology II — written",
       "target": "50% in BOTH halves"
     }
   ],
@@ -54,11 +66,10 @@
     "THE DAILY FLOOR is what happens even on a bad day. Until 25 Nov: Anki + one Section II topic + one pharm topic (~1¼ h). From 26 Nov: Anki + one bacteria topic + one RNA virus topic + one pharm topic (~2 h).",
     "Anything marked TARGET is for good days. If it is skipped it slides to the next good day. Never do three to catch up — that is how the old plan broke.",
     "Anki due reviews every day, all decks. That is the review of the midterm material — do not re-read old notes until the blurt days in December.",
-    "Micro final Monday 14 Dec, so everything micro is done by Sunday the 13th. There is no exam-week buffer before it.",
     "List C overlaps micro: penicillins, cephalosporins, aminoglycosides, macrolides, antituberculotics, antivirals, antifungals. Learn each once, for both exams.",
-    "Pathophysiology is out of the plan until after the December exams.",
-    "Every winter date is yours to choose. Pathophys and genetics/immunology are January.",
-    "Pharm semifinal is not taken in December (decided 7 Dec 2026). Its January date is still to choose."
+    "January block (set 19 Dec 2026): patho oral 5 Jan, micro resit 11 Jan, pharm oral 14 Jan, gen/imm 20 Jan. Dev Biology 6 Jan is a registration only.",
+    "Break: patho first pass ~3 topics a day (2 on holidays), pharm 45 min, micro keep-warm 25 min. Patho comes first, so it gets the most time.",
+    "Micro written part needs 100%: the abbreviations deck is drilled daily until nothing is missed."
   ],
   "days": [
     {
@@ -2366,6 +2377,1288 @@
           "kind": "exam",
           "title": "Microbiology final retake — all 185 questions",
           "detail": "Grade improvement · 3 on Mon 14 Dec",
+          "est_minutes": 0
+        }
+      ]
+    },
+    {
+      "date": "2026-12-19",
+      "weekday": "Saturday",
+      "semester_week": null,
+      "tags": [],
+      "tasks": [
+        {
+          "id": "2026-12-19-01",
+          "kind": "study",
+          "subject": "anki",
+          "title": "Anki",
+          "detail": "Due reviews only, all decks",
+          "est_minutes": 20
+        },
+        {
+          "id": "2026-12-19-02",
+          "kind": "study",
+          "subject": "pathophys",
+          "title": "Patho 1/1",
+          "detail": "Definition and forms of hypertension; hypertension of known causes; complications. Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Lecture notes in Downloads/pathophys.",
+          "est_minutes": 35
+        },
+        {
+          "id": "2026-12-19-03",
+          "kind": "study",
+          "subject": "pathophys",
+          "title": "Patho 1/2",
+          "detail": "Essential hypertension; principles of treatment. Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Lecture notes in Downloads/pathophys.",
+          "est_minutes": 35
+        },
+        {
+          "id": "2026-12-19-04",
+          "kind": "study",
+          "subject": "pathophys",
+          "title": "Patho 1/3",
+          "detail": "Heart failure: causes and symptoms. Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Lecture notes in Downloads/pathophys.",
+          "est_minutes": 35
+        },
+        {
+          "id": "2026-12-19-05",
+          "kind": "study",
+          "subject": "pharm",
+          "title": "Pharm: C12",
+          "detail": "Tetracyclines and glycylcyclines. Topic list C, first proper pass (it was absorbed in December): class boxes, then the oral outline out loud",
+          "est_minutes": 45
+        },
+        {
+          "id": "2026-12-19-06",
+          "kind": "study",
+          "subject": "micro",
+          "title": "Micro: light keep-warm",
+          "detail": "Due micro cards plus the abbreviations deck (MRSA = methicillin-resistant, VRE, ESBL, MRSE, CRE and the rest, full names). The written part needs 100%, so these get drilled until nothing is missed",
+          "est_minutes": 25
+        }
+      ]
+    },
+    {
+      "date": "2026-12-20",
+      "weekday": "Sunday",
+      "semester_week": null,
+      "tags": [],
+      "tasks": [
+        {
+          "id": "2026-12-20-01",
+          "kind": "study",
+          "subject": "anki",
+          "title": "Anki",
+          "detail": "Due reviews only, all decks",
+          "est_minutes": 20
+        },
+        {
+          "id": "2026-12-20-02",
+          "kind": "study",
+          "subject": "pathophys",
+          "title": "Patho 1/4",
+          "detail": "Secondary effects of heart failure; therapeutic options. Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Lecture notes in Downloads/pathophys.",
+          "est_minutes": 35
+        },
+        {
+          "id": "2026-12-20-03",
+          "kind": "study",
+          "subject": "pathophys",
+          "title": "Patho 1/5",
+          "detail": "Prevalence, causes and definition of obesity. Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Lecture notes in Downloads/pathophys.",
+          "est_minutes": 35
+        },
+        {
+          "id": "2026-12-20-04",
+          "kind": "study",
+          "subject": "pathophys",
+          "title": "Patho 1/6",
+          "detail": "Adipose tissue function and dysfunction. Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Lecture notes in Downloads/pathophys.",
+          "est_minutes": 35
+        },
+        {
+          "id": "2026-12-20-05",
+          "kind": "study",
+          "subject": "pharm",
+          "title": "Pharm: C13",
+          "detail": "Aminoglycosides. Topic list C, first proper pass (it was absorbed in December): class boxes, then the oral outline out loud",
+          "est_minutes": 45
+        },
+        {
+          "id": "2026-12-20-06",
+          "kind": "study",
+          "subject": "micro",
+          "title": "Micro: light keep-warm",
+          "detail": "Due micro cards plus the abbreviations deck (MRSA = methicillin-resistant, VRE, ESBL, MRSE, CRE and the rest, full names). The written part needs 100%, so these get drilled until nothing is missed",
+          "est_minutes": 25
+        }
+      ]
+    },
+    {
+      "date": "2026-12-21",
+      "weekday": "Monday",
+      "semester_week": null,
+      "tags": [],
+      "tasks": [
+        {
+          "id": "2026-12-21-01",
+          "kind": "study",
+          "subject": "anki",
+          "title": "Anki",
+          "detail": "Due reviews only, all decks",
+          "est_minutes": 20
+        },
+        {
+          "id": "2026-12-21-02",
+          "kind": "study",
+          "subject": "pathophys",
+          "title": "Patho 1/7",
+          "detail": "Systemic consequences of obesity. Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Lecture notes in Downloads/pathophys.",
+          "est_minutes": 35
+        },
+        {
+          "id": "2026-12-21-03",
+          "kind": "study",
+          "subject": "pathophys",
+          "title": "Patho 1/8",
+          "detail": "Pathogenesis of type 1 DM. Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Lecture notes in Downloads/pathophys.",
+          "est_minutes": 35
+        },
+        {
+          "id": "2026-12-21-04",
+          "kind": "study",
+          "subject": "pathophys",
+          "title": "Patho 1/9",
+          "detail": "Pathogenesis of type 2 DM. Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Lecture notes in Downloads/pathophys.",
+          "est_minutes": 35
+        },
+        {
+          "id": "2026-12-21-05",
+          "kind": "study",
+          "subject": "pharm",
+          "title": "Pharm: C14",
+          "detail": "Quinolones and fluoroquinolones. Topic list C, first proper pass (it was absorbed in December): class boxes, then the oral outline out loud",
+          "est_minutes": 45
+        },
+        {
+          "id": "2026-12-21-06",
+          "kind": "study",
+          "subject": "micro",
+          "title": "Micro: light keep-warm",
+          "detail": "Due micro cards plus the abbreviations deck (MRSA = methicillin-resistant, VRE, ESBL, MRSE, CRE and the rest, full names). The written part needs 100%, so these get drilled until nothing is missed",
+          "est_minutes": 25
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "weekday": "Tuesday",
+      "semester_week": null,
+      "tags": [],
+      "tasks": [
+        {
+          "id": "2026-12-22-01",
+          "kind": "study",
+          "subject": "anki",
+          "title": "Anki",
+          "detail": "Due reviews only, all decks",
+          "est_minutes": 20
+        },
+        {
+          "id": "2026-12-22-02",
+          "kind": "study",
+          "subject": "pathophys",
+          "title": "Patho 1/10",
+          "detail": "Microvascular complications of DM. Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Lecture notes in Downloads/pathophys.",
+          "est_minutes": 35
+        },
+        {
+          "id": "2026-12-22-03",
+          "kind": "study",
+          "subject": "pathophys",
+          "title": "Patho 1/11",
+          "detail": "Macrovascular complications of DM. Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Lecture notes in Downloads/pathophys.",
+          "est_minutes": 35
+        },
+        {
+          "id": "2026-12-22-04",
+          "kind": "study",
+          "subject": "pathophys",
+          "title": "Patho 1/12",
+          "detail": "Classification of dyslipidemias; primary hyperlipoproteinemias. Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Lecture notes in Downloads/pathophys.",
+          "est_minutes": 35
+        },
+        {
+          "id": "2026-12-22-05",
+          "kind": "study",
+          "subject": "pharm",
+          "title": "Pharm: C15",
+          "detail": "Macrolides, pleuromutilins. Topic list C, first proper pass (it was absorbed in December): class boxes, then the oral outline out loud",
+          "est_minutes": 45
+        },
+        {
+          "id": "2026-12-22-06",
+          "kind": "study",
+          "subject": "micro",
+          "title": "Micro: light keep-warm",
+          "detail": "Due micro cards plus the abbreviations deck (MRSA = methicillin-resistant, VRE, ESBL, MRSE, CRE and the rest, full names). The written part needs 100%, so these get drilled until nothing is missed",
+          "est_minutes": 25
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "weekday": "Wednesday",
+      "semester_week": null,
+      "tags": [],
+      "tasks": [
+        {
+          "id": "2026-12-23-01",
+          "kind": "study",
+          "subject": "anki",
+          "title": "Anki",
+          "detail": "Due reviews only, all decks",
+          "est_minutes": 20
+        },
+        {
+          "id": "2026-12-23-02",
+          "kind": "study",
+          "subject": "pathophys",
+          "title": "Patho 1/13",
+          "detail": "Secondary hyperlipoproteinemias. Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Lecture notes in Downloads/pathophys.",
+          "est_minutes": 35
+        },
+        {
+          "id": "2026-12-23-03",
+          "kind": "study",
+          "subject": "pathophys",
+          "title": "Patho 1/14",
+          "detail": "Atherosclerosis. Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Lecture notes in Downloads/pathophys.",
+          "est_minutes": 35
+        },
+        {
+          "id": "2026-12-23-04",
+          "kind": "study",
+          "subject": "pathophys",
+          "title": "Patho 1/15",
+          "detail": "Bleeding disorders (coagulation underactivity). Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Moodle lecture material (week 7).",
+          "est_minutes": 35
+        },
+        {
+          "id": "2026-12-23-05",
+          "kind": "study",
+          "subject": "pharm",
+          "title": "Pharm: C16",
+          "detail": "Clindamycin, streptogramins, oxazolidinones, fusidans. Topic list C, first proper pass (it was absorbed in December): class boxes, then the oral outline out loud",
+          "est_minutes": 45
+        },
+        {
+          "id": "2026-12-23-06",
+          "kind": "study",
+          "subject": "micro",
+          "title": "Micro: light keep-warm",
+          "detail": "Due micro cards plus the abbreviations deck (MRSA = methicillin-resistant, VRE, ESBL, MRSE, CRE and the rest, full names). The written part needs 100%, so these get drilled until nothing is missed",
+          "est_minutes": 25
+        }
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "weekday": "Thursday",
+      "semester_week": null,
+      "tags": [
+        "holiday"
+      ],
+      "tasks": [
+        {
+          "id": "2026-12-24-01",
+          "kind": "study",
+          "subject": "anki",
+          "title": "Anki",
+          "detail": "Due reviews only, all decks",
+          "est_minutes": 20
+        },
+        {
+          "id": "2026-12-24-02",
+          "kind": "study",
+          "subject": "pathophys",
+          "title": "Patho 1/16",
+          "detail": "Thrombophilia (excess coagulation). Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Moodle lecture material (week 7).",
+          "est_minutes": 35
+        },
+        {
+          "id": "2026-12-24-03",
+          "kind": "study",
+          "subject": "pathophys",
+          "title": "Patho 1/17",
+          "detail": "Simultaneous under- and overactivity of coagulation (DIC). Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Moodle lecture material (week 7).",
+          "est_minutes": 35
+        },
+        {
+          "id": "2026-12-24-04",
+          "kind": "study",
+          "subject": "micro",
+          "title": "Micro: light keep-warm",
+          "detail": "Due micro cards plus the abbreviations deck (MRSA = methicillin-resistant, VRE, ESBL, MRSE, CRE and the rest, full names). The written part needs 100%, so these get drilled until nothing is missed",
+          "est_minutes": 25
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "weekday": "Friday",
+      "semester_week": null,
+      "tags": [
+        "holiday"
+      ],
+      "tasks": [
+        {
+          "id": "2026-12-25-01",
+          "kind": "study",
+          "subject": "anki",
+          "title": "Anki",
+          "detail": "Due reviews only, all decks",
+          "est_minutes": 20
+        },
+        {
+          "id": "2026-12-25-02",
+          "kind": "study",
+          "subject": "pathophys",
+          "title": "Patho 1/18",
+          "detail": "Hypothyroidism: pathogenesis and symptoms. Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Moodle lecture material (week 9).",
+          "est_minutes": 35
+        },
+        {
+          "id": "2026-12-25-03",
+          "kind": "study",
+          "subject": "pathophys",
+          "title": "Patho 1/19",
+          "detail": "Hyperthyroidism syndromes; thyrotoxicosis. Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Moodle lecture material (week 9).",
+          "est_minutes": 35
+        },
+        {
+          "id": "2026-12-25-04",
+          "kind": "study",
+          "subject": "micro",
+          "title": "Micro: light keep-warm",
+          "detail": "Due micro cards plus the abbreviations deck (MRSA = methicillin-resistant, VRE, ESBL, MRSE, CRE and the rest, full names). The written part needs 100%, so these get drilled until nothing is missed",
+          "est_minutes": 25
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "weekday": "Saturday",
+      "semester_week": null,
+      "tags": [
+        "holiday"
+      ],
+      "tasks": [
+        {
+          "id": "2026-12-26-01",
+          "kind": "study",
+          "subject": "anki",
+          "title": "Anki",
+          "detail": "Due reviews only, all decks",
+          "est_minutes": 20
+        },
+        {
+          "id": "2026-12-26-02",
+          "kind": "study",
+          "subject": "pathophys",
+          "title": "Patho 1/20",
+          "detail": "Adrenocortical insufficiency, acute and chronic; CAH. Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Moodle lecture material (week 10).",
+          "est_minutes": 35
+        },
+        {
+          "id": "2026-12-26-03",
+          "kind": "study",
+          "subject": "pathophys",
+          "title": "Patho 1/21",
+          "detail": "Cushing’s syndrome: pathogenesis, symptoms, diagnosis. Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Moodle lecture material (week 10).",
+          "est_minutes": 35
+        },
+        {
+          "id": "2026-12-26-04",
+          "kind": "study",
+          "subject": "pharm",
+          "title": "Pharm: C17",
+          "detail": "Glycopeptides, lipopeptides, bacitracin, mupirocin. Topic list C, first proper pass (it was absorbed in December): class boxes, then the oral outline out loud",
+          "est_minutes": 45
+        },
+        {
+          "id": "2026-12-26-05",
+          "kind": "study",
+          "subject": "micro",
+          "title": "Micro: light keep-warm",
+          "detail": "Due micro cards plus the abbreviations deck (MRSA = methicillin-resistant, VRE, ESBL, MRSE, CRE and the rest, full names). The written part needs 100%, so these get drilled until nothing is missed",
+          "est_minutes": 25
+        }
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "weekday": "Sunday",
+      "semester_week": null,
+      "tags": [],
+      "tasks": [
+        {
+          "id": "2026-12-27-01",
+          "kind": "study",
+          "subject": "anki",
+          "title": "Anki",
+          "detail": "Due reviews only, all decks",
+          "est_minutes": 20
+        },
+        {
+          "id": "2026-12-27-02",
+          "kind": "study",
+          "subject": "pathophys",
+          "title": "Patho 1/22",
+          "detail": "Primary and secondary hyperaldosteronism. Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Moodle lecture material (week 10).",
+          "est_minutes": 35
+        },
+        {
+          "id": "2026-12-27-03",
+          "kind": "study",
+          "subject": "pathophys",
+          "title": "Patho 1/23",
+          "detail": "GH and prolactin overproduction. Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Moodle lecture material (week 8).",
+          "est_minutes": 35
+        },
+        {
+          "id": "2026-12-27-04",
+          "kind": "study",
+          "subject": "pathophys",
+          "title": "Patho 1/24",
+          "detail": "Male hypogonadism; androgen insensitivity. Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Moodle lecture material (week 8).",
+          "est_minutes": 35
+        },
+        {
+          "id": "2026-12-27-05",
+          "kind": "study",
+          "subject": "pharm",
+          "title": "Pharm: C18",
+          "detail": "Metronidazole, fidaxomicin, rifaximin, nitrofurantoin, fosfomycin. Topic list C, first proper pass (it was absorbed in December): class boxes, then the oral outline out loud",
+          "est_minutes": 45
+        },
+        {
+          "id": "2026-12-27-06",
+          "kind": "study",
+          "subject": "micro",
+          "title": "Micro: light keep-warm",
+          "detail": "Due micro cards plus the abbreviations deck (MRSA = methicillin-resistant, VRE, ESBL, MRSE, CRE and the rest, full names). The written part needs 100%, so these get drilled until nothing is missed",
+          "est_minutes": 25
+        }
+      ]
+    },
+    {
+      "date": "2026-12-28",
+      "weekday": "Monday",
+      "semester_week": null,
+      "tags": [],
+      "tasks": [
+        {
+          "id": "2026-12-28-01",
+          "kind": "study",
+          "subject": "anki",
+          "title": "Anki",
+          "detail": "Due reviews only, all decks",
+          "est_minutes": 20
+        },
+        {
+          "id": "2026-12-28-02",
+          "kind": "study",
+          "subject": "pathophys",
+          "title": "Patho 1/25",
+          "detail": "Disorders of female hormonal regulation. Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Moodle lecture material (week 8).",
+          "est_minutes": 35
+        },
+        {
+          "id": "2026-12-28-03",
+          "kind": "study",
+          "subject": "pathophys",
+          "title": "Patho 1/26",
+          "detail": "Menopausal transition and menopause. Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Moodle lecture material (week 11).",
+          "est_minutes": 35
+        },
+        {
+          "id": "2026-12-28-04",
+          "kind": "study",
+          "subject": "pathophys",
+          "title": "Patho 1/27",
+          "detail": "Postmenopause. Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Moodle lecture material (week 11).",
+          "est_minutes": 35
+        },
+        {
+          "id": "2026-12-28-05",
+          "kind": "study",
+          "subject": "pharm",
+          "title": "Pharm: CC1–CC3 review",
+          "detail": "Core concepts 1–10 out loud, two or three sentences each. One is guaranteed on the exam",
+          "est_minutes": 45
+        },
+        {
+          "id": "2026-12-28-06",
+          "kind": "study",
+          "subject": "micro",
+          "title": "Micro: light keep-warm",
+          "detail": "Due micro cards plus the abbreviations deck (MRSA = methicillin-resistant, VRE, ESBL, MRSE, CRE and the rest, full names). The written part needs 100%, so these get drilled until nothing is missed",
+          "est_minutes": 25
+        }
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "weekday": "Tuesday",
+      "semester_week": null,
+      "tags": [],
+      "tasks": [
+        {
+          "id": "2026-12-29-01",
+          "kind": "study",
+          "subject": "anki",
+          "title": "Anki",
+          "detail": "Due reviews only, all decks",
+          "est_minutes": 20
+        },
+        {
+          "id": "2026-12-29-02",
+          "kind": "study",
+          "subject": "pathophys",
+          "title": "Patho 1/28",
+          "detail": "Hormonal regulation of Ca/phosphate. Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Moodle lecture material (week 12).",
+          "est_minutes": 35
+        },
+        {
+          "id": "2026-12-29-03",
+          "kind": "study",
+          "subject": "pathophys",
+          "title": "Patho 1/29",
+          "detail": "Ca/phosphate regulation: effects on the skeleton. Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Moodle lecture material (week 12).",
+          "est_minutes": 35
+        },
+        {
+          "id": "2026-12-29-04",
+          "kind": "study",
+          "subject": "pathophys",
+          "title": "Patho 1/30",
+          "detail": "Non-osteoporotic bone disease; extraskeletal vitamin D deficiency. Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Moodle lecture material (week 12).",
+          "est_minutes": 35
+        },
+        {
+          "id": "2026-12-29-05",
+          "kind": "study",
+          "subject": "pharm",
+          "title": "Pharm: CC4–CC6 review",
+          "detail": "Core concepts 11–22 out loud",
+          "est_minutes": 45
+        },
+        {
+          "id": "2026-12-29-06",
+          "kind": "study",
+          "subject": "micro",
+          "title": "Micro: light keep-warm",
+          "detail": "Due micro cards plus the abbreviations deck (MRSA = methicillin-resistant, VRE, ESBL, MRSE, CRE and the rest, full names). The written part needs 100%, so these get drilled until nothing is missed",
+          "est_minutes": 25
+        }
+      ]
+    },
+    {
+      "date": "2026-12-30",
+      "weekday": "Wednesday",
+      "semester_week": null,
+      "tags": [],
+      "tasks": [
+        {
+          "id": "2026-12-30-01",
+          "kind": "study",
+          "subject": "anki",
+          "title": "Anki",
+          "detail": "Due reviews only, all decks",
+          "est_minutes": 20
+        },
+        {
+          "id": "2026-12-30-02",
+          "kind": "study",
+          "subject": "pathophys",
+          "title": "Patho 1/31",
+          "detail": "General mechanisms of systemic autoimmune disease. Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Moodle lecture material (week 13).",
+          "est_minutes": 35
+        },
+        {
+          "id": "2026-12-30-03",
+          "kind": "study",
+          "subject": "pathophys",
+          "title": "Patho 1/32",
+          "detail": "RA, ankylosing spondylitis. Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Moodle lecture material (week 13).",
+          "est_minutes": 35
+        },
+        {
+          "id": "2026-12-30-04",
+          "kind": "study",
+          "subject": "pathophys",
+          "title": "Patho 1/33",
+          "detail": "SLE, systemic sclerosis, Sjögren’s. Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Moodle lecture material (week 13).",
+          "est_minutes": 35
+        },
+        {
+          "id": "2026-12-30-05",
+          "kind": "study",
+          "subject": "pharm",
+          "title": "Pharm: CC7–CC9 review",
+          "detail": "Core concepts 23–36 out loud",
+          "est_minutes": 45
+        },
+        {
+          "id": "2026-12-30-06",
+          "kind": "study",
+          "subject": "micro",
+          "title": "Micro: light keep-warm",
+          "detail": "Due micro cards plus the abbreviations deck (MRSA = methicillin-resistant, VRE, ESBL, MRSE, CRE and the rest, full names). The written part needs 100%, so these get drilled until nothing is missed",
+          "est_minutes": 25
+        }
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "weekday": "Thursday",
+      "semester_week": null,
+      "tags": [
+        "holiday"
+      ],
+      "tasks": [
+        {
+          "id": "2026-12-31-01",
+          "kind": "study",
+          "subject": "anki",
+          "title": "Anki",
+          "detail": "Due reviews only, all decks",
+          "est_minutes": 20
+        },
+        {
+          "id": "2026-12-31-02",
+          "kind": "study",
+          "subject": "pathophys",
+          "title": "Patho 1/34",
+          "detail": "Immobilization syndrome: somatic effects. Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Moodle lecture material (week 14).",
+          "est_minutes": 35
+        },
+        {
+          "id": "2026-12-31-03",
+          "kind": "study",
+          "subject": "pathophys",
+          "title": "Patho 1/35",
+          "detail": "Immobilization syndrome: autonomic effects. Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Moodle lecture material (week 14).",
+          "est_minutes": 35
+        },
+        {
+          "id": "2026-12-31-04",
+          "kind": "study",
+          "subject": "pharm",
+          "title": "Pharm: CC10–CC11 review",
+          "detail": "Core concepts 37–46 out loud",
+          "est_minutes": 45
+        },
+        {
+          "id": "2026-12-31-05",
+          "kind": "study",
+          "subject": "micro",
+          "title": "Micro: light keep-warm",
+          "detail": "Due micro cards plus the abbreviations deck (MRSA = methicillin-resistant, VRE, ESBL, MRSE, CRE and the rest, full names). The written part needs 100%, so these get drilled until nothing is missed",
+          "est_minutes": 25
+        }
+      ]
+    },
+    {
+      "date": "2027-01-01",
+      "weekday": "Friday",
+      "semester_week": null,
+      "tags": [
+        "holiday"
+      ],
+      "tasks": [
+        {
+          "id": "2027-01-01-01",
+          "kind": "study",
+          "subject": "anki",
+          "title": "Anki",
+          "detail": "Due reviews only, all decks",
+          "est_minutes": 20
+        },
+        {
+          "id": "2027-01-01-02",
+          "kind": "study",
+          "subject": "pathophys",
+          "title": "Patho practical: cases 1–8",
+          "detail": "Hypertension cases 1–4 and obesity/diabetes cases 5–8. Talk each case through out loud like the exam",
+          "est_minutes": 75
+        },
+        {
+          "id": "2027-01-01-03",
+          "kind": "study",
+          "subject": "pharm",
+          "title": "Pharm: C1–C4 out loud",
+          "detail": "Disinfectants, antimycobacterials, antiprotozoal/antihelminthic, antifungals. Oral outline, 3–5 minutes each",
+          "est_minutes": 45
+        },
+        {
+          "id": "2027-01-01-04",
+          "kind": "study",
+          "subject": "micro",
+          "title": "Micro: light keep-warm",
+          "detail": "Due micro cards plus the abbreviations deck (MRSA = methicillin-resistant, VRE, ESBL, MRSE, CRE and the rest, full names). The written part needs 100%, so these get drilled until nothing is missed",
+          "est_minutes": 25
+        }
+      ]
+    },
+    {
+      "date": "2027-01-02",
+      "weekday": "Saturday",
+      "semester_week": null,
+      "tags": [],
+      "tasks": [
+        {
+          "id": "2027-01-02-01",
+          "kind": "study",
+          "subject": "anki",
+          "title": "Anki",
+          "detail": "Due reviews only, all decks",
+          "est_minutes": 20
+        },
+        {
+          "id": "2027-01-02-02",
+          "kind": "study",
+          "subject": "pathophys",
+          "title": "Patho practical: cases 9–16",
+          "detail": "Endocrine cases 9–12, menopause and osteoporosis cases 13–16",
+          "est_minutes": 75
+        },
+        {
+          "id": "2027-01-02-03",
+          "kind": "study",
+          "subject": "pathophys",
+          "title": "Patho practical: tasks 17–22",
+          "detail": "BP measurement technique, ABPM, HTN diagnostic criteria and home BP, vascular aging and PWV, arterial pulse wave, ankle-brachial index",
+          "est_minutes": 60
+        },
+        {
+          "id": "2027-01-02-04",
+          "kind": "study",
+          "subject": "pharm",
+          "title": "Pharm: C5–C8 out loud",
+          "detail": "Antivirals, antiretrovirals, hepatitis agents, penicillins",
+          "est_minutes": 45
+        },
+        {
+          "id": "2027-01-02-05",
+          "kind": "study",
+          "subject": "micro",
+          "title": "Micro: light keep-warm",
+          "detail": "Due micro cards plus the abbreviations deck (MRSA = methicillin-resistant, VRE, ESBL, MRSE, CRE and the rest, full names). The written part needs 100%, so these get drilled until nothing is missed",
+          "est_minutes": 25
+        }
+      ]
+    },
+    {
+      "date": "2027-01-03",
+      "weekday": "Sunday",
+      "semester_week": null,
+      "tags": [],
+      "tasks": [
+        {
+          "id": "2027-01-03-01",
+          "kind": "study",
+          "subject": "anki",
+          "title": "Anki",
+          "detail": "Due reviews only, all decks",
+          "est_minutes": 20
+        },
+        {
+          "id": "2027-01-03-02",
+          "kind": "study",
+          "subject": "pathophys",
+          "title": "Patho practical: tasks 23–27",
+          "detail": "Diabetic neuropathy, somatic neuropathy exam, Ewing test, laser Doppler + tcPO2 (heating, post-occlusive hyperaemia)",
+          "est_minutes": 50
+        },
+        {
+          "id": "2027-01-03-03",
+          "kind": "study",
+          "subject": "pathophys",
+          "title": "Patho: blurt theory 1/1–1/18",
+          "detail": "Closed book, 60–90 seconds each out loud, mark every stall, then fix only those",
+          "est_minutes": 75
+        },
+        {
+          "id": "2027-01-03-04",
+          "kind": "study",
+          "subject": "pharm",
+          "title": "Pharm: C9–C11 out loud",
+          "detail": "Cephalosporins, carbapenems/monobactams/BLIs, chloramphenicol/polymyxins/antifolates",
+          "est_minutes": 45
+        },
+        {
+          "id": "2027-01-03-05",
+          "kind": "study",
+          "subject": "micro",
+          "title": "Micro: light keep-warm",
+          "detail": "Due micro cards plus the abbreviations deck (MRSA = methicillin-resistant, VRE, ESBL, MRSE, CRE and the rest, full names). The written part needs 100%, so these get drilled until nothing is missed",
+          "est_minutes": 25
+        }
+      ]
+    },
+    {
+      "date": "2027-01-04",
+      "weekday": "Monday",
+      "semester_week": null,
+      "tags": [],
+      "tasks": [
+        {
+          "id": "2027-01-04-01",
+          "kind": "study",
+          "subject": "anki",
+          "title": "Anki",
+          "detail": "Light",
+          "est_minutes": 20
+        },
+        {
+          "id": "2027-01-04-02",
+          "kind": "study",
+          "subject": "pathophys",
+          "title": "Patho: blurt theory 1/19–1/35",
+          "detail": "Same as yesterday, second half",
+          "est_minutes": 75
+        },
+        {
+          "id": "2027-01-04-03",
+          "kind": "study",
+          "subject": "pathophys",
+          "title": "Patho: full mock out loud",
+          "detail": "Random theory topic + random practical topic, out loud, no notes, twice. You need a pass on BOTH parts",
+          "est_minutes": 40
+        },
+        {
+          "id": "2027-01-04-04",
+          "kind": "study",
+          "subject": "micro",
+          "title": "Micro: light keep-warm",
+          "detail": "Due micro cards plus the abbreviations deck (MRSA = methicillin-resistant, VRE, ESBL, MRSE, CRE and the rest, full names). The written part needs 100%, so these get drilled until nothing is missed",
+          "est_minutes": 25
+        }
+      ]
+    },
+    {
+      "date": "2027-01-05",
+      "weekday": "Tuesday",
+      "semester_week": null,
+      "tags": [],
+      "tasks": [
+        {
+          "id": "2027-01-05-01",
+          "kind": "study",
+          "subject": "anki",
+          "title": "Anki",
+          "detail": "Light — exam today",
+          "est_minutes": 20
+        },
+        {
+          "id": "2027-01-05-02",
+          "kind": "exam",
+          "subject": "pathophys",
+          "title": "Clinical Pathophysiology I — oral, 08:00",
+          "detail": "One theory topic (1/1–1/35) + one practical topic. Pass needed on both",
+          "est_minutes": 0
+        }
+      ]
+    },
+    {
+      "date": "2027-01-06",
+      "weekday": "Wednesday",
+      "semester_week": null,
+      "tags": [],
+      "tasks": [
+        {
+          "id": "2027-01-06-01",
+          "kind": "study",
+          "subject": "anki",
+          "title": "Anki",
+          "detail": "Due reviews only, all decks",
+          "est_minutes": 20
+        },
+        {
+          "id": "2027-01-06-02",
+          "kind": "study",
+          "subject": "micro",
+          "title": "Micro: blurt sections I and II",
+          "detail": "General + systematic bacteriology, 74 questions. 60 seconds each closed book, mark misses. Developmental Biology is registered today (15:00) but already done",
+          "est_minutes": 100
+        },
+        {
+          "id": "2027-01-06-03",
+          "kind": "study",
+          "subject": "pharm",
+          "title": "Pharm: A1–A5 out loud",
+          "detail": "List A, oral outline 3–5 minutes each, then read only where you stalled",
+          "est_minutes": 60
+        }
+      ]
+    },
+    {
+      "date": "2027-01-07",
+      "weekday": "Thursday",
+      "semester_week": null,
+      "tags": [],
+      "tasks": [
+        {
+          "id": "2027-01-07-01",
+          "kind": "study",
+          "subject": "anki",
+          "title": "Anki",
+          "detail": "Due reviews only, all decks",
+          "est_minutes": 20
+        },
+        {
+          "id": "2027-01-07-02",
+          "kind": "study",
+          "subject": "micro",
+          "title": "Micro: blurt sections III and IV",
+          "detail": "Virology, mycology, parasitology",
+          "est_minutes": 100
+        },
+        {
+          "id": "2027-01-07-03",
+          "kind": "study",
+          "subject": "pharm",
+          "title": "Pharm: A6–A10 out loud",
+          "detail": "List A, oral outline 3–5 minutes each, then read only where you stalled",
+          "est_minutes": 60
+        }
+      ]
+    },
+    {
+      "date": "2027-01-08",
+      "weekday": "Friday",
+      "semester_week": null,
+      "tags": [],
+      "tasks": [
+        {
+          "id": "2027-01-08-01",
+          "kind": "study",
+          "subject": "anki",
+          "title": "Anki",
+          "detail": "Due reviews only, all decks",
+          "est_minutes": 20
+        },
+        {
+          "id": "2027-01-08-02",
+          "kind": "study",
+          "subject": "micro",
+          "title": "Micro: blurt section V",
+          "detail": "Clinical synthesis — answer from I–IV out loud",
+          "est_minutes": 90
+        },
+        {
+          "id": "2027-01-08-03",
+          "kind": "study",
+          "subject": "pharm",
+          "title": "Pharm: A11–A16 out loud",
+          "detail": "List A, oral outline 3–5 minutes each, then read only where you stalled",
+          "est_minutes": 60
+        }
+      ]
+    },
+    {
+      "date": "2027-01-09",
+      "weekday": "Saturday",
+      "semester_week": null,
+      "tags": [],
+      "tasks": [
+        {
+          "id": "2027-01-09-01",
+          "kind": "study",
+          "subject": "anki",
+          "title": "Anki",
+          "detail": "Due reviews only, all decks",
+          "est_minutes": 20
+        },
+        {
+          "id": "2027-01-09-02",
+          "kind": "study",
+          "subject": "micro",
+          "title": "Micro: weak spots + written must-knows",
+          "detail": "Every miss from the blurts, and the written-part list until it is 100%",
+          "est_minutes": 90
+        },
+        {
+          "id": "2027-01-09-03",
+          "kind": "study",
+          "subject": "pharm",
+          "title": "Pharm: A17–A22 out loud",
+          "detail": "List A, oral outline 3–5 minutes each, then read only where you stalled",
+          "est_minutes": 60
+        }
+      ]
+    },
+    {
+      "date": "2027-01-10",
+      "weekday": "Sunday",
+      "semester_week": null,
+      "tags": [],
+      "tasks": [
+        {
+          "id": "2027-01-10-01",
+          "kind": "study",
+          "subject": "anki",
+          "title": "Anki",
+          "detail": "Light",
+          "est_minutes": 20
+        },
+        {
+          "id": "2027-01-10-02",
+          "kind": "study",
+          "subject": "micro",
+          "title": "Micro: light final run",
+          "detail": "Written-part list once more (100%), then 40 random questions. Early night",
+          "est_minutes": 60
+        }
+      ]
+    },
+    {
+      "date": "2027-01-11",
+      "weekday": "Monday",
+      "semester_week": null,
+      "tags": [],
+      "tasks": [
+        {
+          "id": "2027-01-11-01",
+          "kind": "study",
+          "subject": "anki",
+          "title": "Anki",
+          "detail": "Light — exam today",
+          "est_minutes": 20
+        },
+        {
+          "id": "2027-01-11-02",
+          "kind": "exam",
+          "subject": "micro",
+          "title": "Microbiology final resit — written + oral, 08:15",
+          "detail": "185 questions. The written part needs 100%",
+          "est_minutes": 0
+        }
+      ]
+    },
+    {
+      "date": "2027-01-12",
+      "weekday": "Tuesday",
+      "semester_week": null,
+      "tags": [],
+      "tasks": [
+        {
+          "id": "2027-01-12-01",
+          "kind": "study",
+          "subject": "anki",
+          "title": "Anki",
+          "detail": "Light",
+          "est_minutes": 20
+        },
+        {
+          "id": "2027-01-12-02",
+          "kind": "study",
+          "subject": "pharm",
+          "title": "Pharm: core concepts out loud, light",
+          "detail": "Decompress day after micro. Skim CC1–46 out loud, nothing heavy",
+          "est_minutes": 60
+        }
+      ]
+    },
+    {
+      "date": "2027-01-13",
+      "weekday": "Wednesday",
+      "semester_week": null,
+      "tags": [],
+      "tasks": [
+        {
+          "id": "2027-01-13-01",
+          "kind": "study",
+          "subject": "anki",
+          "title": "Anki",
+          "detail": "Due reviews only, all decks",
+          "est_minutes": 20
+        },
+        {
+          "id": "2027-01-13-02",
+          "kind": "study",
+          "subject": "pharm",
+          "title": "Pharm: full mock out loud",
+          "detail": "Three rounds: one core concept, one A, one C, random, out loud, no notes. Fix only the stalls",
+          "est_minutes": 120
+        }
+      ]
+    },
+    {
+      "date": "2027-01-14",
+      "weekday": "Thursday",
+      "semester_week": null,
+      "tags": [],
+      "tasks": [
+        {
+          "id": "2027-01-14-01",
+          "kind": "study",
+          "subject": "anki",
+          "title": "Anki",
+          "detail": "Light — exam today",
+          "est_minutes": 20
+        },
+        {
+          "id": "2027-01-14-02",
+          "kind": "exam",
+          "subject": "pharm",
+          "title": "Pharmacology I semifinal — oral",
+          "detail": "Core concept + list A + list C",
+          "est_minutes": 0
+        }
+      ]
+    },
+    {
+      "date": "2027-01-15",
+      "weekday": "Friday",
+      "semester_week": null,
+      "tags": [],
+      "tasks": [
+        {
+          "id": "2027-01-15-01",
+          "kind": "study",
+          "subject": "anki",
+          "title": "Anki",
+          "detail": "Due reviews only, all decks",
+          "est_minutes": 20
+        },
+        {
+          "id": "2027-01-15-02",
+          "kind": "study",
+          "subject": "immuno",
+          "title": "Gen/imm: question bank — genetics",
+          "detail": "Bank first, lectures only for the topics you keep missing. Aim for 150+ questions. You need 50% in BOTH halves",
+          "est_minutes": 180
+        }
+      ]
+    },
+    {
+      "date": "2027-01-16",
+      "weekday": "Saturday",
+      "semester_week": null,
+      "tags": [],
+      "tasks": [
+        {
+          "id": "2027-01-16-01",
+          "kind": "study",
+          "subject": "anki",
+          "title": "Anki",
+          "detail": "Due reviews only, all decks",
+          "est_minutes": 20
+        },
+        {
+          "id": "2027-01-16-02",
+          "kind": "study",
+          "subject": "immuno",
+          "title": "Gen/imm: question bank — immunology",
+          "detail": "Bank first, lectures only for the topics you keep missing. Aim for 150+ questions. You need 50% in BOTH halves",
+          "est_minutes": 180
+        }
+      ]
+    },
+    {
+      "date": "2027-01-17",
+      "weekday": "Sunday",
+      "semester_week": null,
+      "tags": [],
+      "tasks": [
+        {
+          "id": "2027-01-17-01",
+          "kind": "study",
+          "subject": "anki",
+          "title": "Anki",
+          "detail": "Due reviews only, all decks",
+          "est_minutes": 20
+        },
+        {
+          "id": "2027-01-17-02",
+          "kind": "study",
+          "subject": "immuno",
+          "title": "Gen/imm: question bank — genetics + immunology",
+          "detail": "Bank first, lectures only for the topics you keep missing. Aim for 150+ questions. You need 50% in BOTH halves",
+          "est_minutes": 180
+        }
+      ]
+    },
+    {
+      "date": "2027-01-18",
+      "weekday": "Monday",
+      "semester_week": null,
+      "tags": [],
+      "tasks": [
+        {
+          "id": "2027-01-18-01",
+          "kind": "study",
+          "subject": "anki",
+          "title": "Anki",
+          "detail": "Due reviews only, all decks",
+          "est_minutes": 20
+        },
+        {
+          "id": "2027-01-18-02",
+          "kind": "study",
+          "subject": "immuno",
+          "title": "Gen/imm: weak spots",
+          "detail": "Lecture pass only on the topics the bank keeps exposing, then redo those questions",
+          "est_minutes": 180
+        }
+      ]
+    },
+    {
+      "date": "2027-01-19",
+      "weekday": "Tuesday",
+      "semester_week": null,
+      "tags": [],
+      "tasks": [
+        {
+          "id": "2027-01-19-01",
+          "kind": "study",
+          "subject": "anki",
+          "title": "Anki",
+          "detail": "Light",
+          "est_minutes": 20
+        },
+        {
+          "id": "2027-01-19-02",
+          "kind": "study",
+          "subject": "immuno",
+          "title": "Gen/imm: light timed run",
+          "detail": "80 questions in 70 minutes, like the real thing. Then check both halves are over 50%. Early night",
+          "est_minutes": 100
+        }
+      ]
+    },
+    {
+      "date": "2027-01-20",
+      "weekday": "Wednesday",
+      "semester_week": null,
+      "tags": [],
+      "tasks": [
+        {
+          "id": "2027-01-20-01",
+          "kind": "study",
+          "subject": "anki",
+          "title": "Anki",
+          "detail": "Light — exam today",
+          "est_minutes": 20
+        },
+        {
+          "id": "2027-01-20-02",
+          "kind": "exam",
+          "subject": "immuno",
+          "title": "Genetics + immunology II — written, 10:30",
+          "detail": "80-point Moodle MCQ, 70 minutes, 50% in both halves",
           "est_minutes": 0
         }
       ]
