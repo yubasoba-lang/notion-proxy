@@ -69,7 +69,8 @@
     "List C overlaps micro: penicillins, cephalosporins, aminoglycosides, macrolides, antituberculotics, antivirals, antifungals. Learn each once, for both exams.",
     "January block (set 19 Dec 2026): patho oral 5 Jan, micro resit 11 Jan, pharm oral 14 Jan, gen/imm 20 Jan. Dev Biology 6 Jan is a registration only.",
     "Break: patho first pass ~3 topics a day (2 on holidays), pharm 45 min, micro keep-warm 25 min. Patho comes first, so it gets the most time.",
-    "Micro written part needs 100%: the abbreviations deck is drilled daily until nothing is missed."
+    "Micro written part needs 100%: the abbreviations deck is drilled daily until nothing is missed.",
+    "Gen/imm: one lecture a day from 19 Dec (his ask), each followed by ~20 bank questions on it. Skipped on exam days and the day before micro and pharm."
   ],
   "days": [
     {
@@ -2434,6 +2435,14 @@
           "title": "Micro: light keep-warm",
           "detail": "Due micro cards plus the abbreviations deck (MRSA = methicillin-resistant, VRE, ESBL, MRSE, CRE and the rest, full names). The written part needs 100%, so these get drilled until nothing is missed",
           "est_minutes": 25
+        },
+        {
+          "id": "2026-12-19-07",
+          "subject": "immuno",
+          "kind": "study",
+          "title": "Gen/imm: lecture + recall questions",
+          "detail": "Next lecture in order, about 30 minutes, then ~20 bank questions on that same topic. Not tied to a date: if a day is skipped, just pick up with the next lecture",
+          "est_minutes": 45
         }
       ]
     },
@@ -2490,6 +2499,14 @@
           "title": "Micro: light keep-warm",
           "detail": "Due micro cards plus the abbreviations deck (MRSA = methicillin-resistant, VRE, ESBL, MRSE, CRE and the rest, full names). The written part needs 100%, so these get drilled until nothing is missed",
           "est_minutes": 25
+        },
+        {
+          "id": "2026-12-20-07",
+          "subject": "immuno",
+          "kind": "study",
+          "title": "Gen/imm: lecture + recall questions",
+          "detail": "Next lecture in order, about 30 minutes, then ~20 bank questions on that same topic. Not tied to a date: if a day is skipped, just pick up with the next lecture",
+          "est_minutes": 45
         }
       ]
     },
@@ -2546,6 +2563,14 @@
           "title": "Micro: light keep-warm",
           "detail": "Due micro cards plus the abbreviations deck (MRSA = methicillin-resistant, VRE, ESBL, MRSE, CRE and the rest, full names). The written part needs 100%, so these get drilled until nothing is missed",
           "est_minutes": 25
+        },
+        {
+          "id": "2026-12-21-07",
+          "subject": "immuno",
+          "kind": "study",
+          "title": "Gen/imm: lecture + recall questions",
+          "detail": "Next lecture in order, about 30 minutes, then ~20 bank questions on that same topic. Not tied to a date: if a day is skipped, just pick up with the next lecture",
+          "est_minutes": 45
         }
       ]
     },
@@ -2602,6 +2627,14 @@
           "title": "Micro: light keep-warm",
           "detail": "Due micro cards plus the abbreviations deck (MRSA = methicillin-resistant, VRE, ESBL, MRSE, CRE and the rest, full names). The written part needs 100%, so these get drilled until nothing is missed",
           "est_minutes": 25
+        },
+        {
+          "id": "2026-12-22-07",
+          "subject": "immuno",
+          "kind": "study",
+          "title": "Gen/imm: lecture + recall questions",
+          "detail": "Next lecture in order, about 30 minutes, then ~20 bank questions on that same topic. Not tied to a date: if a day is skipped, just pick up with the next lecture",
+          "est_minutes": 45
         }
       ]
     },
@@ -2658,6 +2691,14 @@
           "title": "Micro: light keep-warm",
           "detail": "Due micro cards plus the abbreviations deck (MRSA = methicillin-resistant, VRE, ESBL, MRSE, CRE and the rest, full names). The written part needs 100%, so these get drilled until nothing is missed",
           "est_minutes": 25
+        },
+        {
+          "id": "2026-12-23-07",
+          "subject": "immuno",
+          "kind": "study",
+          "title": "Gen/imm: lecture + recall questions",
+          "detail": "Next lecture in order, about 30 minutes, then ~20 bank questions on that same topic. Not tied to a date: if a day is skipped, just pick up with the next lecture",
+          "est_minutes": 45
         }
       ]
     },
@@ -2700,6 +2741,14 @@
           "title": "Micro: light keep-warm",
           "detail": "Due micro cards plus the abbreviations deck (MRSA = methicillin-resistant, VRE, ESBL, MRSE, CRE and the rest, full names). The written part needs 100%, so these get drilled until nothing is missed",
           "est_minutes": 25
+        },
+        {
+          "id": "2026-12-24-05",
+          "subject": "immuno",
+          "kind": "study",
+          "title": "Gen/imm: lecture + recall questions",
+          "detail": "Next lecture in order, about 30 minutes, then ~20 bank questions on that same topic. Not tied to a date: if a day is skipped, just pick up with the next lecture",
+          "est_minutes": 45
         }
       ]
     },
@@ -2742,6 +2791,14 @@
           "title": "Micro: light keep-warm",
           "detail": "Due micro cards plus the abbreviations deck (MRSA = methicillin-resistant, VRE, ESBL, MRSE, CRE and the rest, full names). The written part needs 100%, so these get drilled until nothing is missed",
           "est_minutes": 25
+        },
+        {
+          "id": "2026-12-25-05",
+          "subject": "immuno",
+          "kind": "study",
+          "title": "Gen/imm: lecture + recall questions",
+          "detail": "Next lecture in order, about 30 minutes, then ~20 bank questions on that same topic. Not tied to a date: if a day is skipped, just pick up with the next lecture",
+          "est_minutes": 45
         }
       ]
     },
@@ -2792,6 +2849,14 @@
           "title": "Micro: light keep-warm",
           "detail": "Due micro cards plus the abbreviations deck (MRSA = methicillin-resistant, VRE, ESBL, MRSE, CRE and the rest, full names). The written part needs 100%, so these get drilled until nothing is missed",
           "est_minutes": 25
+        },
+        {
+          "id": "2026-12-26-06",
+          "subject": "immuno",
+          "kind": "study",
+          "title": "Gen/imm: lecture + recall questions",
+          "detail": "Next lecture in order, about 30 minutes, then ~20 bank questions on that same topic. Not tied to a date: if a day is skipped, just pick up with the next lecture",
+          "est_minutes": 45
         }
       ]
     },
@@ -2848,6 +2913,14 @@
           "title": "Micro: light keep-warm",
           "detail": "Due micro cards plus the abbreviations deck (MRSA = methicillin-resistant, VRE, ESBL, MRSE, CRE and the rest, full names). The written part needs 100%, so these get drilled until nothing is missed",
           "est_minutes": 25
+        },
+        {
+          "id": "2026-12-27-07",
+          "subject": "immuno",
+          "kind": "study",
+          "title": "Gen/imm: lecture + recall questions",
+          "detail": "Next lecture in order, about 30 minutes, then ~20 bank questions on that same topic. Not tied to a date: if a day is skipped, just pick up with the next lecture",
+          "est_minutes": 45
         }
       ]
     },
@@ -2904,6 +2977,14 @@
           "title": "Micro: light keep-warm",
           "detail": "Due micro cards plus the abbreviations deck (MRSA = methicillin-resistant, VRE, ESBL, MRSE, CRE and the rest, full names). The written part needs 100%, so these get drilled until nothing is missed",
           "est_minutes": 25
+        },
+        {
+          "id": "2026-12-28-07",
+          "subject": "immuno",
+          "kind": "study",
+          "title": "Gen/imm: lecture + recall questions",
+          "detail": "Next lecture in order, about 30 minutes, then ~20 bank questions on that same topic. Not tied to a date: if a day is skipped, just pick up with the next lecture",
+          "est_minutes": 45
         }
       ]
     },
@@ -2960,6 +3041,14 @@
           "title": "Micro: light keep-warm",
           "detail": "Due micro cards plus the abbreviations deck (MRSA = methicillin-resistant, VRE, ESBL, MRSE, CRE and the rest, full names). The written part needs 100%, so these get drilled until nothing is missed",
           "est_minutes": 25
+        },
+        {
+          "id": "2026-12-29-07",
+          "subject": "immuno",
+          "kind": "study",
+          "title": "Gen/imm: lecture + recall questions",
+          "detail": "Next lecture in order, about 30 minutes, then ~20 bank questions on that same topic. Not tied to a date: if a day is skipped, just pick up with the next lecture",
+          "est_minutes": 45
         }
       ]
     },
@@ -3016,6 +3105,14 @@
           "title": "Micro: light keep-warm",
           "detail": "Due micro cards plus the abbreviations deck (MRSA = methicillin-resistant, VRE, ESBL, MRSE, CRE and the rest, full names). The written part needs 100%, so these get drilled until nothing is missed",
           "est_minutes": 25
+        },
+        {
+          "id": "2026-12-30-07",
+          "subject": "immuno",
+          "kind": "study",
+          "title": "Gen/imm: lecture + recall questions",
+          "detail": "Next lecture in order, about 30 minutes, then ~20 bank questions on that same topic. Not tied to a date: if a day is skipped, just pick up with the next lecture",
+          "est_minutes": 45
         }
       ]
     },
@@ -3066,6 +3163,14 @@
           "title": "Micro: light keep-warm",
           "detail": "Due micro cards plus the abbreviations deck (MRSA = methicillin-resistant, VRE, ESBL, MRSE, CRE and the rest, full names). The written part needs 100%, so these get drilled until nothing is missed",
           "est_minutes": 25
+        },
+        {
+          "id": "2026-12-31-06",
+          "subject": "immuno",
+          "kind": "study",
+          "title": "Gen/imm: lecture + recall questions",
+          "detail": "Next lecture in order, about 30 minutes, then ~20 bank questions on that same topic. Not tied to a date: if a day is skipped, just pick up with the next lecture",
+          "est_minutes": 45
         }
       ]
     },
@@ -3108,6 +3213,14 @@
           "title": "Micro: light keep-warm",
           "detail": "Due micro cards plus the abbreviations deck (MRSA = methicillin-resistant, VRE, ESBL, MRSE, CRE and the rest, full names). The written part needs 100%, so these get drilled until nothing is missed",
           "est_minutes": 25
+        },
+        {
+          "id": "2027-01-01-05",
+          "subject": "immuno",
+          "kind": "study",
+          "title": "Gen/imm: lecture + recall questions",
+          "detail": "Next lecture in order, about 30 minutes, then ~20 bank questions on that same topic. Not tied to a date: if a day is skipped, just pick up with the next lecture",
+          "est_minutes": 45
         }
       ]
     },
@@ -3156,6 +3269,14 @@
           "title": "Micro: light keep-warm",
           "detail": "Due micro cards plus the abbreviations deck (MRSA = methicillin-resistant, VRE, ESBL, MRSE, CRE and the rest, full names). The written part needs 100%, so these get drilled until nothing is missed",
           "est_minutes": 25
+        },
+        {
+          "id": "2027-01-02-06",
+          "subject": "immuno",
+          "kind": "study",
+          "title": "Gen/imm: lecture + recall questions",
+          "detail": "Next lecture in order, about 30 minutes, then ~20 bank questions on that same topic. Not tied to a date: if a day is skipped, just pick up with the next lecture",
+          "est_minutes": 45
         }
       ]
     },
@@ -3204,6 +3325,14 @@
           "title": "Micro: light keep-warm",
           "detail": "Due micro cards plus the abbreviations deck (MRSA = methicillin-resistant, VRE, ESBL, MRSE, CRE and the rest, full names). The written part needs 100%, so these get drilled until nothing is missed",
           "est_minutes": 25
+        },
+        {
+          "id": "2027-01-03-06",
+          "subject": "immuno",
+          "kind": "study",
+          "title": "Gen/imm: lecture + recall questions",
+          "detail": "Next lecture in order, about 30 minutes, then ~20 bank questions on that same topic. Not tied to a date: if a day is skipped, just pick up with the next lecture",
+          "est_minutes": 45
         }
       ]
     },
@@ -3244,6 +3373,14 @@
           "title": "Micro: light keep-warm",
           "detail": "Due micro cards plus the abbreviations deck (MRSA = methicillin-resistant, VRE, ESBL, MRSE, CRE and the rest, full names). The written part needs 100%, so these get drilled until nothing is missed",
           "est_minutes": 25
+        },
+        {
+          "id": "2027-01-04-05",
+          "subject": "immuno",
+          "kind": "study",
+          "title": "Gen/imm: lecture + recall questions",
+          "detail": "Next lecture in order, about 30 minutes, then ~20 bank questions on that same topic. Not tied to a date: if a day is skipped, just pick up with the next lecture",
+          "est_minutes": 45
         }
       ]
     },
@@ -3300,6 +3437,14 @@
           "title": "Pharm: A1–A5 out loud",
           "detail": "List A, oral outline 3–5 minutes each, then read only where you stalled",
           "est_minutes": 60
+        },
+        {
+          "id": "2027-01-06-04",
+          "subject": "immuno",
+          "kind": "study",
+          "title": "Gen/imm: lecture + recall questions",
+          "detail": "Next lecture in order, about 30 minutes, then ~20 bank questions on that same topic. Not tied to a date: if a day is skipped, just pick up with the next lecture",
+          "est_minutes": 45
         }
       ]
     },
@@ -3332,6 +3477,14 @@
           "title": "Pharm: A6–A10 out loud",
           "detail": "List A, oral outline 3–5 minutes each, then read only where you stalled",
           "est_minutes": 60
+        },
+        {
+          "id": "2027-01-07-04",
+          "subject": "immuno",
+          "kind": "study",
+          "title": "Gen/imm: lecture + recall questions",
+          "detail": "Next lecture in order, about 30 minutes, then ~20 bank questions on that same topic. Not tied to a date: if a day is skipped, just pick up with the next lecture",
+          "est_minutes": 45
         }
       ]
     },
@@ -3364,6 +3517,14 @@
           "title": "Pharm: A11–A16 out loud",
           "detail": "List A, oral outline 3–5 minutes each, then read only where you stalled",
           "est_minutes": 60
+        },
+        {
+          "id": "2027-01-08-04",
+          "subject": "immuno",
+          "kind": "study",
+          "title": "Gen/imm: lecture + recall questions",
+          "detail": "Next lecture in order, about 30 minutes, then ~20 bank questions on that same topic. Not tied to a date: if a day is skipped, just pick up with the next lecture",
+          "est_minutes": 45
         }
       ]
     },
@@ -3396,6 +3557,14 @@
           "title": "Pharm: A17–A22 out loud",
           "detail": "List A, oral outline 3–5 minutes each, then read only where you stalled",
           "est_minutes": 60
+        },
+        {
+          "id": "2027-01-09-04",
+          "subject": "immuno",
+          "kind": "study",
+          "title": "Gen/imm: lecture + recall questions",
+          "detail": "Next lecture in order, about 30 minutes, then ~20 bank questions on that same topic. Not tied to a date: if a day is skipped, just pick up with the next lecture",
+          "est_minutes": 45
         }
       ]
     },
@@ -3468,6 +3637,14 @@
           "title": "Pharm: core concepts out loud, light",
           "detail": "Decompress day after micro. Skim CC1–46 out loud, nothing heavy",
           "est_minutes": 60
+        },
+        {
+          "id": "2027-01-12-03",
+          "subject": "immuno",
+          "kind": "study",
+          "title": "Gen/imm: lecture + recall questions",
+          "detail": "Next lecture in order, about 30 minutes, then ~20 bank questions on that same topic. Not tied to a date: if a day is skipped, just pick up with the next lecture",
+          "est_minutes": 45
         }
       ]
     },
