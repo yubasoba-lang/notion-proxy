@@ -44,6 +44,12 @@
       "target": "Pass both parts"
     },
     {
+      "date": "2027-01-07",
+      "subject": "patho",
+      "title": "Pathology I — written (800-question bank)",
+      "target": "Pass"
+    },
+    {
       "date": "2027-01-11",
       "subject": "micro",
       "title": "Microbiology final resit — written + oral",
@@ -67,7 +73,7 @@
     "Anything marked TARGET is for good days. If it is skipped it slides to the next good day. Never do three to catch up — that is how the old plan broke.",
     "Anki due reviews every day, all decks. That is the review of the midterm material — do not re-read old notes until the blurt days in December.",
     "List C overlaps micro: penicillins, cephalosporins, aminoglycosides, macrolides, antituberculotics, antivirals, antifungals. Learn each once, for both exams.",
-    "January block (set 19 Dec 2026): patho oral 5 Jan, micro resit 11 Jan, pharm oral 14 Jan, gen/imm 20 Jan. Dev Biology 6 Jan is a registration only.",
+    "January block (set 19 Dec 2026): patho oral 5 Jan, pathology written 7 Jan, micro resit 11 Jan, pharm oral 14 Jan, gen/imm 20 Jan. Dev Biology 6 Jan is a registration only.",
     "Break: patho first pass ~3 topics a day (2 on holidays), pharm 45 min, micro keep-warm 25 min. Patho comes first, so it gets the most time.",
     "Micro written part needs 100%: the abbreviations deck is drilled daily until nothing is missed.",
     "Gen/imm: one lecture a day from 19 Dec (his ask), each followed by ~20 bank questions on it. Skipped on exam days and the day before micro and pharm."
@@ -3416,35 +3422,19 @@
       "tasks": [
         {
           "id": "2027-01-06-01",
-          "kind": "study",
           "subject": "anki",
+          "kind": "study",
           "title": "Anki",
-          "detail": "Due reviews only, all decks",
+          "detail": "Light",
           "est_minutes": 20
         },
         {
           "id": "2027-01-06-02",
           "kind": "study",
-          "subject": "micro",
-          "title": "Micro: blurt sections I and II",
-          "detail": "General + systematic bacteriology, 74 questions. 60 seconds each closed book, mark misses. Developmental Biology is registered today (15:00) but already done",
-          "est_minutes": 100
-        },
-        {
-          "id": "2027-01-06-03",
-          "kind": "study",
-          "subject": "pharm",
-          "title": "Pharm: A1–A5 out loud",
-          "detail": "List A, oral outline 3–5 minutes each, then read only where you stalled",
-          "est_minutes": 60
-        },
-        {
-          "id": "2027-01-06-04",
-          "subject": "immuno",
-          "kind": "study",
-          "title": "Gen/imm: lecture + recall questions",
-          "detail": "Next lecture in order, about 30 minutes, then ~20 bank questions on that same topic. Not tied to a date: if a day is skipped, just pick up with the next lecture",
-          "est_minutes": 45
+          "subject": "patho",
+          "title": "Pathology: question bank, full run",
+          "detail": "All 800, fast: answer, check, flag every miss. Then a second pass on the flagged ones only. Developmental Biology is registered today (15:00) but already done",
+          "est_minutes": 240
         }
       ]
     },
@@ -3456,35 +3446,27 @@
       "tasks": [
         {
           "id": "2027-01-07-01",
-          "kind": "study",
           "subject": "anki",
+          "kind": "study",
           "title": "Anki",
-          "detail": "Due reviews only, all decks",
+          "detail": "Light — exam today",
           "est_minutes": 20
         },
         {
           "id": "2027-01-07-02",
-          "kind": "study",
-          "subject": "micro",
-          "title": "Micro: blurt sections III and IV",
-          "detail": "Virology, mycology, parasitology",
-          "est_minutes": 100
+          "kind": "exam",
+          "subject": "patho",
+          "title": "Pathology I — written, 08:30",
+          "detail": "From the 800-question bank",
+          "est_minutes": 0
         },
         {
           "id": "2027-01-07-03",
           "kind": "study",
-          "subject": "pharm",
-          "title": "Pharm: A6–A10 out loud",
-          "detail": "List A, oral outline 3–5 minutes each, then read only where you stalled",
-          "est_minutes": 60
-        },
-        {
-          "id": "2027-01-07-04",
-          "subject": "immuno",
-          "kind": "study",
-          "title": "Gen/imm: lecture + recall questions",
-          "detail": "Next lecture in order, about 30 minutes, then ~20 bank questions on that same topic. Not tied to a date: if a day is skipped, just pick up with the next lecture",
-          "est_minutes": 45
+          "subject": "micro",
+          "title": "Micro: blurt sections I and II",
+          "detail": "After the exam, once you have eaten. General + systematic bacteriology, 60 seconds each closed book, mark misses",
+          "est_minutes": 90
         }
       ]
     },
@@ -3496,8 +3478,8 @@
       "tasks": [
         {
           "id": "2027-01-08-01",
-          "kind": "study",
           "subject": "anki",
+          "kind": "study",
           "title": "Anki",
           "detail": "Due reviews only, all decks",
           "est_minutes": 20
@@ -3506,24 +3488,24 @@
           "id": "2027-01-08-02",
           "kind": "study",
           "subject": "micro",
-          "title": "Micro: blurt section V",
-          "detail": "Clinical synthesis — answer from I–IV out loud",
-          "est_minutes": 90
+          "title": "Micro: blurt sections III and IV",
+          "detail": "Virology, mycology, parasitology",
+          "est_minutes": 100
         },
         {
           "id": "2027-01-08-03",
           "kind": "study",
           "subject": "pharm",
-          "title": "Pharm: A11–A16 out loud",
+          "title": "Pharm: A1–A11 out loud",
           "detail": "List A, oral outline 3–5 minutes each, then read only where you stalled",
-          "est_minutes": 60
+          "est_minutes": 75
         },
         {
           "id": "2027-01-08-04",
-          "subject": "immuno",
           "kind": "study",
+          "subject": "immuno",
           "title": "Gen/imm: lecture + recall questions",
-          "detail": "Next lecture in order, about 30 minutes, then ~20 bank questions on that same topic. Not tied to a date: if a day is skipped, just pick up with the next lecture",
+          "detail": "Next lecture in order, about 30 minutes, then ~20 bank questions on it",
           "est_minutes": 45
         }
       ]
@@ -3536,8 +3518,8 @@
       "tasks": [
         {
           "id": "2027-01-09-01",
-          "kind": "study",
           "subject": "anki",
+          "kind": "study",
           "title": "Anki",
           "detail": "Due reviews only, all decks",
           "est_minutes": 20
@@ -3546,25 +3528,17 @@
           "id": "2027-01-09-02",
           "kind": "study",
           "subject": "micro",
-          "title": "Micro: weak spots + written must-knows",
-          "detail": "Every miss from the blurts, and the written-part list until it is 100%",
-          "est_minutes": 90
+          "title": "Micro: blurt section V + weak spots",
+          "detail": "Clinical synthesis out loud, then every miss from the blurts",
+          "est_minutes": 120
         },
         {
           "id": "2027-01-09-03",
           "kind": "study",
-          "subject": "pharm",
-          "title": "Pharm: A17–A22 out loud",
-          "detail": "List A, oral outline 3–5 minutes each, then read only where you stalled",
-          "est_minutes": 60
-        },
-        {
-          "id": "2027-01-09-04",
-          "subject": "immuno",
-          "kind": "study",
-          "title": "Gen/imm: lecture + recall questions",
-          "detail": "Next lecture in order, about 30 minutes, then ~20 bank questions on that same topic. Not tied to a date: if a day is skipped, just pick up with the next lecture",
-          "est_minutes": 45
+          "subject": "micro",
+          "title": "Micro: written must-knows",
+          "detail": "The written-part list until it is 100% (MRSA = methicillin-resistant)",
+          "est_minutes": 30
         }
       ]
     },
@@ -3624,8 +3598,8 @@
       "tasks": [
         {
           "id": "2027-01-12-01",
-          "kind": "study",
           "subject": "anki",
+          "kind": "study",
           "title": "Anki",
           "detail": "Light",
           "est_minutes": 20
@@ -3634,16 +3608,16 @@
           "id": "2027-01-12-02",
           "kind": "study",
           "subject": "pharm",
-          "title": "Pharm: core concepts out loud, light",
-          "detail": "Decompress day after micro. Skim CC1–46 out loud, nothing heavy",
-          "est_minutes": 60
+          "title": "Pharm: A12–A22 out loud",
+          "detail": "List A, second half. Day after micro, so steady, not a sprint",
+          "est_minutes": 75
         },
         {
           "id": "2027-01-12-03",
-          "subject": "immuno",
           "kind": "study",
-          "title": "Gen/imm: lecture + recall questions",
-          "detail": "Next lecture in order, about 30 minutes, then ~20 bank questions on that same topic. Not tied to a date: if a day is skipped, just pick up with the next lecture",
+          "subject": "pharm",
+          "title": "Pharm: core concepts out loud, light",
+          "detail": "Skim CC1–46 out loud",
           "est_minutes": 45
         }
       ]
