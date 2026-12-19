@@ -2447,7 +2447,7 @@
           "subject": "immuno",
           "kind": "study",
           "title": "Gen/imm: lecture 1 + recall questions",
-          "detail": "One lecture, about 30 minutes each, then ~20 bank questions on the same topic. 28 lectures in all. If you fall behind, just carry on from the next one you have not done",
+          "detail": "Genetics: introduction to human genetics (G&G ch 1, 9; MGI_I L1). About 30 minutes each from the lecture slides, then ~20 bank questions on it. If you fall behind, carry on from the next one not done.",
           "est_minutes": 45
         }
       ]
@@ -2511,7 +2511,7 @@
           "subject": "immuno",
           "kind": "study",
           "title": "Gen/imm: lecture 2 + recall questions",
-          "detail": "One lecture, about 30 minutes each, then ~20 bank questions on the same topic. 28 lectures in all. If you fall behind, just carry on from the next one you have not done",
+          "detail": "Immunology 1: introduction, cells and organs, cytokines (Abbas ch 1) + practical 1 (antibodies, hybridoma). About 30 minutes each from the lecture slides, then ~20 bank questions on it. If you fall behind, carry on from the next one not done.",
           "est_minutes": 45
         }
       ]
@@ -2575,7 +2575,7 @@
           "subject": "immuno",
           "kind": "study",
           "title": "Gen/imm: lecture 3 + recall questions",
-          "detail": "One lecture, about 30 minutes each, then ~20 bank questions on the same topic. 28 lectures in all. If you fall behind, just carry on from the next one you have not done",
+          "detail": "Genetics: errors in mitosis and meiosis (G&G ch 2; practice 1–2). About 30 minutes each from the lecture slides, then ~20 bank questions on it. If you fall behind, carry on from the next one not done.",
           "est_minutes": 45
         }
       ]
@@ -2639,7 +2639,7 @@
           "subject": "immuno",
           "kind": "study",
           "title": "Gen/imm: lecture 4 + recall questions",
-          "detail": "One lecture, about 30 minutes each, then ~20 bank questions on the same topic. 28 lectures in all. If you fall behind, just carry on from the next one you have not done",
+          "detail": "Immunology 2: innate immunity, PRRs, phagocytes, ILCs (Abbas ch 2). About 30 minutes each from the lecture slides, then ~20 bank questions on it. If you fall behind, carry on from the next one not done.",
           "est_minutes": 45
         }
       ]
@@ -2703,7 +2703,7 @@
           "subject": "immuno",
           "kind": "study",
           "title": "Gen/imm: lecture 5 + recall questions",
-          "detail": "One lecture, about 30 minutes each, then ~20 bank questions on the same topic. 28 lectures in all. If you fall behind, just carry on from the next one you have not done",
+          "detail": "Genetics: variants, mutations, DNA repair (G&G ch 3; MGI_I L2). About 30 minutes each from the lecture slides, then ~20 bank questions on it. If you fall behind, carry on from the next one not done.",
           "est_minutes": 45
         }
       ]
@@ -2753,7 +2753,7 @@
           "subject": "immuno",
           "kind": "study",
           "title": "Gen/imm: lecture 6–7 + recall questions",
-          "detail": "Two lectures today (lighter day), about 30 minutes each, then ~20 bank questions on the same topic. 28 lectures in all. If you fall behind, just carry on from the next one you have not done",
+          "detail": "Immunology 3: complement (Abbas ch 2, 8) + practical 5 (CH50, HAE) · Genetics: cytogenetics, karyotypes, chromosome syndromes (G&G ch 4; L3, practice 3–4). About 30 minutes each from the lecture slides, then ~20 bank questions on it. If you fall behind, carry on from the next one not done.",
           "est_minutes": 80
         }
       ]
@@ -2803,7 +2803,7 @@
           "subject": "immuno",
           "kind": "study",
           "title": "Gen/imm: lecture 8–9 + recall questions",
-          "detail": "Two lectures today (lighter day), about 30 minutes each, then ~20 bank questions on the same topic. 28 lectures in all. If you fall behind, just carry on from the next one you have not done",
+          "detail": "Immunology 4: inflammation and the acute phase reaction (Abbas ch 2) · Genetics: epigenetics, imprinting, X inactivation (G&G ch 5, 7.5–7.7; L4). About 30 minutes each from the lecture slides, then ~20 bank questions on it. If you fall behind, carry on from the next one not done.",
           "est_minutes": 80
         }
       ]
@@ -2861,7 +2861,7 @@
           "subject": "immuno",
           "kind": "study",
           "title": "Gen/imm: lecture 10–11 + recall questions",
-          "detail": "Two lectures today (lighter day), about 30 minutes each, then ~20 bank questions on the same topic. 28 lectures in all. If you fall behind, just carry on from the next one you have not done",
+          "detail": "Immunology 5: antigen presentation, MHC (Abbas ch 3) + HLA typing (practical 10) · Genetics: autosomal inheritance + pedigree analysis (G&G ch 6; L5–6, practice 5). About 30 minutes each from the lecture slides, then ~20 bank questions on it. If you fall behind, carry on from the next one not done.",
           "est_minutes": 80
         }
       ]
@@ -2925,7 +2925,7 @@
           "subject": "immuno",
           "kind": "study",
           "title": "Gen/imm: lecture 12 + recall questions",
-          "detail": "One lecture, about 30 minutes each, then ~20 bank questions on the same topic. 28 lectures in all. If you fall behind, just carry on from the next one you have not done",
+          "detail": "Immunology 6: antigen receptors, Ig and TCR genes, diversity (Abbas ch 4). About 30 minutes each from the lecture slides, then ~20 bank questions on it. If you fall behind, carry on from the next one not done.",
           "est_minutes": 45
         }
       ]
@@ -2989,7 +2989,7 @@
           "subject": "immuno",
           "kind": "study",
           "title": "Gen/imm: lecture 13 + recall questions",
-          "detail": "One lecture, about 30 minutes each, then ~20 bank questions on the same topic. 28 lectures in all. If you fall behind, just carry on from the next one you have not done",
+          "detail": "Genetics: molecular genetic methods (PCR, MLPA, Sanger, NGS; practice 6–7). About 30 minutes each from the lecture slides, then ~20 bank questions on it. If you fall behind, carry on from the next one not done.",
           "est_minutes": 45
         }
       ]
@@ -3053,7 +3053,7 @@
           "subject": "immuno",
           "kind": "study",
           "title": "Gen/imm: lecture 14 + recall questions",
-          "detail": "One lecture, about 30 minutes each, then ~20 bank questions on the same topic. 28 lectures in all. If you fall behind, just carry on from the next one you have not done",
+          "detail": "Immunology 7: T cells and cell-mediated immunity (Abbas ch 5–6). About 30 minutes each from the lecture slides, then ~20 bank questions on it. If you fall behind, carry on from the next one not done.",
           "est_minutes": 45
         }
       ]
@@ -3117,7 +3117,7 @@
           "subject": "immuno",
           "kind": "study",
           "title": "Gen/imm: lecture 15 + recall questions",
-          "detail": "One lecture, about 30 minutes each, then ~20 bank questions on the same topic. 28 lectures in all. If you fall behind, just carry on from the next one you have not done",
+          "detail": "Genetics: role of sex in inheritance, mitochondrial (G&G ch 7; L7). About 30 minutes each from the lecture slides, then ~20 bank questions on it. If you fall behind, carry on from the next one not done.",
           "est_minutes": 45
         }
       ]
@@ -3175,7 +3175,7 @@
           "subject": "immuno",
           "kind": "study",
           "title": "Gen/imm: lecture 16–17 + recall questions",
-          "detail": "Two lectures today (lighter day), about 30 minutes each, then ~20 bank questions on the same topic. 28 lectures in all. If you fall behind, just carry on from the next one you have not done",
+          "detail": "Immunology 8: B cells and humoral immunity (Abbas ch 7–8) + practicals 2–3 (immunoserology, ELISA) · Genetics: complex traits, population genetics, Hardy-Weinberg (ch 10; MGI_II L1). About 30 minutes each from the lecture slides, then ~20 bank questions on it. If you fall behind, carry on from the next one not done.",
           "est_minutes": 80
         }
       ]
@@ -3225,7 +3225,7 @@
           "subject": "immuno",
           "kind": "study",
           "title": "Gen/imm: lecture 18–19 + recall questions",
-          "detail": "Two lectures today (lighter day), about 30 minutes each, then ~20 bank questions on the same topic. 28 lectures in all. If you fall behind, just carry on from the next one you have not done",
+          "detail": "Immunology 9: immune response in infections (Abbas ch 2, 6, 8) + practical 7 (vaccination) · Genetics: oncogenetics (ch 8; MGI_II L2). About 30 minutes each from the lecture slides, then ~20 bank questions on it. If you fall behind, carry on from the next one not done.",
           "est_minutes": 80
         }
       ]
@@ -3281,7 +3281,7 @@
           "subject": "immuno",
           "kind": "study",
           "title": "Gen/imm: lecture 20 + recall questions",
-          "detail": "One lecture, about 30 minutes each, then ~20 bank questions on the same topic. 28 lectures in all. If you fall behind, just carry on from the next one you have not done",
+          "detail": "Immunology 10: mucosal immunity, IgA (Abbas ch 8). About 30 minutes each from the lecture slides, then ~20 bank questions on it. If you fall behind, carry on from the next one not done.",
           "est_minutes": 45
         }
       ]
@@ -3337,7 +3337,7 @@
           "subject": "immuno",
           "kind": "study",
           "title": "Gen/imm: lecture 21 + recall questions",
-          "detail": "One lecture, about 30 minutes each, then ~20 bank questions on the same topic. 28 lectures in all. If you fall behind, just carry on from the next one you have not done",
+          "detail": "Genetics: genome and environment + nutrigenomics (ch 12–13; MGI_II L3, L7). About 30 minutes each from the lecture slides, then ~20 bank questions on it. If you fall behind, carry on from the next one not done.",
           "est_minutes": 45
         }
       ]
@@ -3385,7 +3385,7 @@
           "subject": "immuno",
           "kind": "study",
           "title": "Gen/imm: lecture 22 + recall questions",
-          "detail": "One lecture, about 30 minutes each, then ~20 bank questions on the same topic. 28 lectures in all. If you fall behind, just carry on from the next one you have not done",
+          "detail": "Immunology 11: hypersensitivity I–IV (Abbas ch 11) + practicals 8–9. About 30 minutes each from the lecture slides, then ~20 bank questions on it. If you fall behind, carry on from the next one not done.",
           "est_minutes": 45
         }
       ]
@@ -3505,7 +3505,7 @@
           "kind": "study",
           "subject": "immuno",
           "title": "Gen/imm: lecture 23 + recall questions",
-          "detail": "One lecture, about 30 minutes each, then ~20 bank questions on the same topic. 28 lectures in all. If you fall behind, just carry on from the next one you have not done",
+          "detail": "Genetics: genomics and screening + gene therapy (ch 15; MGI_II L4–5). About 30 minutes each from the lecture slides, then ~20 bank questions on it. If you fall behind, carry on from the next one not done.",
           "est_minutes": 45
         }
       ]
@@ -3546,7 +3546,7 @@
           "kind": "study",
           "title": "Gen/imm: lecture 24 + recall questions",
           "est_minutes": 45,
-          "detail": "One lecture, about 30 minutes each, then ~20 bank questions on the same topic. 28 lectures in all. If you fall behind, just carry on from the next one you have not done"
+          "detail": "Immunology 12: transplantation, GVHD (Abbas ch 10). About 30 minutes each from the lecture slides, then ~20 bank questions on it. If you fall behind, carry on from the next one not done."
         }
       ]
     },
@@ -3578,7 +3578,7 @@
           "kind": "study",
           "title": "Gen/imm: lecture 25 + recall questions",
           "est_minutes": 45,
-          "detail": "One lecture, about 30 minutes each, then ~20 bank questions on the same topic. 28 lectures in all. If you fall behind, just carry on from the next one you have not done"
+          "detail": "Genetics: pharmacogenomics + gametogenesis and prenatal testing (ch 14; MGI_II L6). About 30 minutes each from the lecture slides, then ~20 bank questions on it. If you fall behind, carry on from the next one not done."
         }
       ]
     },
@@ -3642,7 +3642,7 @@
           "kind": "study",
           "title": "Gen/imm: lecture 26 + recall questions",
           "est_minutes": 45,
-          "detail": "One lecture, about 30 minutes each, then ~20 bank questions on the same topic. 28 lectures in all. If you fall behind, just carry on from the next one you have not done"
+          "detail": "Immunology 13: tolerance and autoimmunity (Abbas ch 4, 9) + autoantibody screening (practical 10). About 30 minutes each from the lecture slides, then ~20 bank questions on it. If you fall behind, carry on from the next one not done."
         }
       ]
     },
@@ -3713,7 +3713,7 @@
           "subject": "immuno",
           "kind": "study",
           "title": "Gen/imm: lecture 27–28 + recall questions",
-          "detail": "The last 2 lectures, then straight into the bank",
+          "detail": "Immunology 14: immune deficiencies (Abbas ch 12) + practical 4 (flow cytometry) · Immunology 15: anti-tumour and pregnancy immunity (Abbas ch 10) + practical 6 (biological therapies). About 30 minutes each from the lecture slides, then ~20 bank questions on it. If you fall behind, carry on from the next one not done.",
           "est_minutes": 60
         },
         {
@@ -3721,7 +3721,7 @@
           "kind": "study",
           "subject": "immuno",
           "title": "Gen/imm: question bank — genetics",
-          "detail": "Bank first, lectures only for the topics you keep missing. Aim for 150+ questions. You need 50% in BOTH halves",
+          "detail": "Bank first, lectures only for the topics you keep missing. Aim for 150+ questions. You need 50% in BOTH halves. The test is mostly MCQ but can include short open questions, table fill-in, matching and drawing, so practise writing short answers too.",
           "est_minutes": 120
         }
       ]
@@ -3745,7 +3745,7 @@
           "kind": "study",
           "subject": "immuno",
           "title": "Gen/imm: question bank — immunology",
-          "detail": "Bank first, lectures only for the topics you keep missing. Aim for 150+ questions. You need 50% in BOTH halves",
+          "detail": "Bank first, lectures only for the topics you keep missing. Aim for 150+ questions. You need 50% in BOTH halves. The test is mostly MCQ but can include short open questions, table fill-in, matching and drawing, so practise writing short answers too.",
           "est_minutes": 180
         }
       ]
@@ -3769,7 +3769,7 @@
           "kind": "study",
           "subject": "immuno",
           "title": "Gen/imm: question bank — genetics + immunology",
-          "detail": "Bank first, lectures only for the topics you keep missing. Aim for 150+ questions. You need 50% in BOTH halves",
+          "detail": "Bank first, lectures only for the topics you keep missing. Aim for 150+ questions. You need 50% in BOTH halves. The test is mostly MCQ but can include short open questions, table fill-in, matching and drawing, so practise writing short answers too.",
           "est_minutes": 180
         }
       ]
@@ -3793,7 +3793,7 @@
           "kind": "study",
           "subject": "immuno",
           "title": "Gen/imm: weak spots",
-          "detail": "Lecture pass only on the topics the bank keeps exposing, then redo those questions",
+          "detail": "Lecture pass only on the topics the bank keeps exposing, then redo those questions. The test is mostly MCQ but can include short open questions, table fill-in, matching and drawing, so practise writing short answers too.",
           "est_minutes": 180
         }
       ]
@@ -3817,7 +3817,7 @@
           "kind": "study",
           "subject": "immuno",
           "title": "Gen/imm: light timed run",
-          "detail": "80 questions in 70 minutes, like the real thing. Then check both halves are over 50%. Early night",
+          "detail": "80 questions in 70 minutes, like the real thing. Then check both halves are over 50%. Early night. The test is mostly MCQ but can include short open questions, table fill-in, matching and drawing, so practise writing short answers too.",
           "est_minutes": 100
         }
       ]
