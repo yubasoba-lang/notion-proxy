@@ -8362,7 +8362,11 @@ const PLAN_MICRO_CAP=3;
 // stays for the older plan files the scenario tests pin (study_plan_14nov.json).
 // They take no catch-up unless it is chosen in the fit options, and the block moves
 // with its exam when the exam date is moved.
-const PLAN_PREP_N={'2026-11-16|pharm':1,'2026-11-25|patho':2,'2026-12-14|micro':3,'2026-12-16|micro':4,'2026-12-18|pharm':2};
+const PLAN_PREP_N={'2026-11-16|pharm':1,'2026-11-25|patho':2,'2026-12-14|micro':3,'2026-12-16|micro':4,'2026-12-18|pharm':2,'2027-01-05|pathophys':4,'2027-01-11|micro':2,'2027-01-14|pharm':2,'2027-01-20|immuno':2};
+// January block, rebuilt 19 Dec 2026 (patho 5 Jan, micro resit 11 Jan, pharm 14 Jan, gen/imm 20 Jan).
+// Old tasks dated before the rebuild never carry into a 2027 exam: the new days already
+// hold everything still to do, so unticked November/December work stays where it was.
+const PLAN_JAN_REBUILD='2026-12-19',PLAN_JAN_EXAMS_FROM='2027-01-01';
 // Blocks that belong to their day and never move.
 // Days that never receive catch-up, whatever the fit options say: 21 Nov is MEFOB.
 const PLAN_NO_CATCHUP=['2026-11-21'];
@@ -8607,7 +8611,7 @@ function planIndex(){
       let examKey=null;
       if(t.kind==='exam'){if(examByKey[d.date+'|'+t.subject])examKey=d.date+'|'+t.subject;}
       else{const ex=exams.find(e=>e.subject===t.subject&&e.orig>d.date);if(ex)examKey=ex.key;}
-      const fixed=t.kind!=='study'||t.subject==='anki'||!est||PLAN_FIXED_RE.test(title)||d.date<PLAN_EPOCH||!examKey;
+      const fixed=t.kind!=='study'||t.subject==='anki'||!est||PLAN_FIXED_RE.test(title)||d.date<PLAN_EPOCH||!examKey||(d.date<PLAN_JAN_REBUILD&&examKey.slice(0,10)>=PLAN_JAN_EXAMS_FROM);
       // A fixed block inside an exam's prep window rides with that exam if it is moved.
       let block=null;
       if(t.kind==='exam'){block=examKey;}
