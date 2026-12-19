@@ -76,7 +76,7 @@
     "January block (set 19 Dec 2026): patho oral 5 Jan, pathology written 7 Jan, micro resit 11 Jan, pharm oral 14 Jan, gen/imm 20 Jan. Dev Biology 6 Jan is a registration only.",
     "Break: patho first pass ~3 topics a day (2 on holidays), pharm 45 min, micro keep-warm 25 min. Patho comes first, so it gets the most time.",
     "Micro written part needs 100%: the abbreviations deck is drilled daily until nothing is missed.",
-    "Gen/imm: one lecture a day from 19 Dec (his ask), each followed by ~20 bank questions on it. Skipped on exam days and the day before micro and pharm."
+    "Gen/imm: 28 lectures, numbered in the plan, one a day from 19 Dec (two on 24–26 Dec, 31 Dec, 1 Jan), the last two on 15 Jan. Each followed by ~20 bank questions on it."
   ],
   "days": [
     {
@@ -2446,8 +2446,8 @@
           "id": "2026-12-19-07",
           "subject": "immuno",
           "kind": "study",
-          "title": "Gen/imm: lecture + recall questions",
-          "detail": "Next lecture in order, about 30 minutes, then ~20 bank questions on that same topic. Not tied to a date: if a day is skipped, just pick up with the next lecture",
+          "title": "Gen/imm: lecture 1 + recall questions",
+          "detail": "One lecture, about 30 minutes each, then ~20 bank questions on the same topic. 28 lectures in all. If you fall behind, just carry on from the next one you have not done",
           "est_minutes": 45
         }
       ]
@@ -2510,8 +2510,8 @@
           "id": "2026-12-20-07",
           "subject": "immuno",
           "kind": "study",
-          "title": "Gen/imm: lecture + recall questions",
-          "detail": "Next lecture in order, about 30 minutes, then ~20 bank questions on that same topic. Not tied to a date: if a day is skipped, just pick up with the next lecture",
+          "title": "Gen/imm: lecture 2 + recall questions",
+          "detail": "One lecture, about 30 minutes each, then ~20 bank questions on the same topic. 28 lectures in all. If you fall behind, just carry on from the next one you have not done",
           "est_minutes": 45
         }
       ]
@@ -2574,8 +2574,8 @@
           "id": "2026-12-21-07",
           "subject": "immuno",
           "kind": "study",
-          "title": "Gen/imm: lecture + recall questions",
-          "detail": "Next lecture in order, about 30 minutes, then ~20 bank questions on that same topic. Not tied to a date: if a day is skipped, just pick up with the next lecture",
+          "title": "Gen/imm: lecture 3 + recall questions",
+          "detail": "One lecture, about 30 minutes each, then ~20 bank questions on the same topic. 28 lectures in all. If you fall behind, just carry on from the next one you have not done",
           "est_minutes": 45
         }
       ]
@@ -2638,8 +2638,8 @@
           "id": "2026-12-22-07",
           "subject": "immuno",
           "kind": "study",
-          "title": "Gen/imm: lecture + recall questions",
-          "detail": "Next lecture in order, about 30 minutes, then ~20 bank questions on that same topic. Not tied to a date: if a day is skipped, just pick up with the next lecture",
+          "title": "Gen/imm: lecture 4 + recall questions",
+          "detail": "One lecture, about 30 minutes each, then ~20 bank questions on the same topic. 28 lectures in all. If you fall behind, just carry on from the next one you have not done",
           "est_minutes": 45
         }
       ]
@@ -2702,8 +2702,8 @@
           "id": "2026-12-23-07",
           "subject": "immuno",
           "kind": "study",
-          "title": "Gen/imm: lecture + recall questions",
-          "detail": "Next lecture in order, about 30 minutes, then ~20 bank questions on that same topic. Not tied to a date: if a day is skipped, just pick up with the next lecture",
+          "title": "Gen/imm: lecture 5 + recall questions",
+          "detail": "One lecture, about 30 minutes each, then ~20 bank questions on the same topic. 28 lectures in all. If you fall behind, just carry on from the next one you have not done",
           "est_minutes": 45
         }
       ]
@@ -2752,9 +2752,9 @@
           "id": "2026-12-24-05",
           "subject": "immuno",
           "kind": "study",
-          "title": "Gen/imm: lecture + recall questions",
-          "detail": "Next lecture in order, about 30 minutes, then ~20 bank questions on that same topic. Not tied to a date: if a day is skipped, just pick up with the next lecture",
-          "est_minutes": 45
+          "title": "Gen/imm: lecture 6–7 + recall questions",
+          "detail": "Two lectures today (lighter day), about 30 minutes each, then ~20 bank questions on the same topic. 28 lectures in all. If you fall behind, just carry on from the next one you have not done",
+          "est_minutes": 80
         }
       ]
     },
@@ -2802,9 +2802,9 @@
           "id": "2026-12-25-05",
           "subject": "immuno",
           "kind": "study",
-          "title": "Gen/imm: lecture + recall questions",
-          "detail": "Next lecture in order, about 30 minutes, then ~20 bank questions on that same topic. Not tied to a date: if a day is skipped, just pick up with the next lecture",
-          "est_minutes": 45
+          "title": "Gen/imm: lecture 8–9 + recall questions",
+          "detail": "Two lectures today (lighter day), about 30 minutes each, then ~20 bank questions on the same topic. 28 lectures in all. If you fall behind, just carry on from the next one you have not done",
+          "est_minutes": 80
         }
       ]
     },
@@ -2860,9 +2860,9 @@
           "id": "2026-12-26-06",
           "subject": "immuno",
           "kind": "study",
-          "title": "Gen/imm: lecture + recall questions",
-          "detail": "Next lecture in order, about 30 minutes, then ~20 bank questions on that same topic. Not tied to a date: if a day is skipped, just pick up with the next lecture",
-          "est_minutes": 45
+          "title": "Gen/imm: lecture 10–11 + recall questions",
+          "detail": "Two lectures today (lighter day), about 30 minutes each, then ~20 bank questions on the same topic. 28 lectures in all. If you fall behind, just carry on from the next one you have not done",
+          "est_minutes": 80
         }
       ]
     },
@@ -2924,8 +2924,8 @@
           "id": "2026-12-27-07",
           "subject": "immuno",
           "kind": "study",
-          "title": "Gen/imm: lecture + recall questions",
-          "detail": "Next lecture in order, about 30 minutes, then ~20 bank questions on that same topic. Not tied to a date: if a day is skipped, just pick up with the next lecture",
+          "title": "Gen/imm: lecture 12 + recall questions",
+          "detail": "One lecture, about 30 minutes each, then ~20 bank questions on the same topic. 28 lectures in all. If you fall behind, just carry on from the next one you have not done",
           "est_minutes": 45
         }
       ]
@@ -2988,8 +2988,8 @@
           "id": "2026-12-28-07",
           "subject": "immuno",
           "kind": "study",
-          "title": "Gen/imm: lecture + recall questions",
-          "detail": "Next lecture in order, about 30 minutes, then ~20 bank questions on that same topic. Not tied to a date: if a day is skipped, just pick up with the next lecture",
+          "title": "Gen/imm: lecture 13 + recall questions",
+          "detail": "One lecture, about 30 minutes each, then ~20 bank questions on the same topic. 28 lectures in all. If you fall behind, just carry on from the next one you have not done",
           "est_minutes": 45
         }
       ]
@@ -3052,8 +3052,8 @@
           "id": "2026-12-29-07",
           "subject": "immuno",
           "kind": "study",
-          "title": "Gen/imm: lecture + recall questions",
-          "detail": "Next lecture in order, about 30 minutes, then ~20 bank questions on that same topic. Not tied to a date: if a day is skipped, just pick up with the next lecture",
+          "title": "Gen/imm: lecture 14 + recall questions",
+          "detail": "One lecture, about 30 minutes each, then ~20 bank questions on the same topic. 28 lectures in all. If you fall behind, just carry on from the next one you have not done",
           "est_minutes": 45
         }
       ]
@@ -3116,8 +3116,8 @@
           "id": "2026-12-30-07",
           "subject": "immuno",
           "kind": "study",
-          "title": "Gen/imm: lecture + recall questions",
-          "detail": "Next lecture in order, about 30 minutes, then ~20 bank questions on that same topic. Not tied to a date: if a day is skipped, just pick up with the next lecture",
+          "title": "Gen/imm: lecture 15 + recall questions",
+          "detail": "One lecture, about 30 minutes each, then ~20 bank questions on the same topic. 28 lectures in all. If you fall behind, just carry on from the next one you have not done",
           "est_minutes": 45
         }
       ]
@@ -3174,9 +3174,9 @@
           "id": "2026-12-31-06",
           "subject": "immuno",
           "kind": "study",
-          "title": "Gen/imm: lecture + recall questions",
-          "detail": "Next lecture in order, about 30 minutes, then ~20 bank questions on that same topic. Not tied to a date: if a day is skipped, just pick up with the next lecture",
-          "est_minutes": 45
+          "title": "Gen/imm: lecture 16–17 + recall questions",
+          "detail": "Two lectures today (lighter day), about 30 minutes each, then ~20 bank questions on the same topic. 28 lectures in all. If you fall behind, just carry on from the next one you have not done",
+          "est_minutes": 80
         }
       ]
     },
@@ -3224,9 +3224,9 @@
           "id": "2027-01-01-05",
           "subject": "immuno",
           "kind": "study",
-          "title": "Gen/imm: lecture + recall questions",
-          "detail": "Next lecture in order, about 30 minutes, then ~20 bank questions on that same topic. Not tied to a date: if a day is skipped, just pick up with the next lecture",
-          "est_minutes": 45
+          "title": "Gen/imm: lecture 18–19 + recall questions",
+          "detail": "Two lectures today (lighter day), about 30 minutes each, then ~20 bank questions on the same topic. 28 lectures in all. If you fall behind, just carry on from the next one you have not done",
+          "est_minutes": 80
         }
       ]
     },
@@ -3280,8 +3280,8 @@
           "id": "2027-01-02-06",
           "subject": "immuno",
           "kind": "study",
-          "title": "Gen/imm: lecture + recall questions",
-          "detail": "Next lecture in order, about 30 minutes, then ~20 bank questions on that same topic. Not tied to a date: if a day is skipped, just pick up with the next lecture",
+          "title": "Gen/imm: lecture 20 + recall questions",
+          "detail": "One lecture, about 30 minutes each, then ~20 bank questions on the same topic. 28 lectures in all. If you fall behind, just carry on from the next one you have not done",
           "est_minutes": 45
         }
       ]
@@ -3336,8 +3336,8 @@
           "id": "2027-01-03-06",
           "subject": "immuno",
           "kind": "study",
-          "title": "Gen/imm: lecture + recall questions",
-          "detail": "Next lecture in order, about 30 minutes, then ~20 bank questions on that same topic. Not tied to a date: if a day is skipped, just pick up with the next lecture",
+          "title": "Gen/imm: lecture 21 + recall questions",
+          "detail": "One lecture, about 30 minutes each, then ~20 bank questions on the same topic. 28 lectures in all. If you fall behind, just carry on from the next one you have not done",
           "est_minutes": 45
         }
       ]
@@ -3384,8 +3384,8 @@
           "id": "2027-01-04-05",
           "subject": "immuno",
           "kind": "study",
-          "title": "Gen/imm: lecture + recall questions",
-          "detail": "Next lecture in order, about 30 minutes, then ~20 bank questions on that same topic. Not tied to a date: if a day is skipped, just pick up with the next lecture",
+          "title": "Gen/imm: lecture 22 + recall questions",
+          "detail": "One lecture, about 30 minutes each, then ~20 bank questions on the same topic. 28 lectures in all. If you fall behind, just carry on from the next one you have not done",
           "est_minutes": 45
         }
       ]
@@ -3433,7 +3433,7 @@
           "kind": "study",
           "subject": "patho",
           "title": "Pathology: question bank, full run",
-          "detail": "All 800, fast: answer, check, flag every miss. Then a second pass on the flagged ones only. Developmental Biology is registered today (15:00) but already done",
+          "detail": "Pathology I written. 1) MCQ bank by Moodle category (cardiovascular, cell pathology, circulation, inflammation, neoplasia, others): answer, check, flag misses, then redo only the flagged. 2) Image questions file. 3) Essay questions file: outline answers. 4) The 19 specimens in Winter exam macroscopy.pptx (Downloads): name each one. Developmental Biology is registered today (15:00) but already done",
           "est_minutes": 240
         }
       ]
@@ -3504,8 +3504,8 @@
           "id": "2027-01-08-04",
           "kind": "study",
           "subject": "immuno",
-          "title": "Gen/imm: lecture + recall questions",
-          "detail": "Next lecture in order, about 30 minutes, then ~20 bank questions on it",
+          "title": "Gen/imm: lecture 23 + recall questions",
+          "detail": "One lecture, about 30 minutes each, then ~20 bank questions on the same topic. 28 lectures in all. If you fall behind, just carry on from the next one you have not done",
           "est_minutes": 45
         }
       ]
@@ -3539,6 +3539,14 @@
           "title": "Micro: written must-knows",
           "detail": "All 381 minimum questions, fast. Every miss goes on a list; redo the list until it is 100% (MRSA = methicillin-resistant)",
           "est_minutes": 30
+        },
+        {
+          "id": "2027-01-09-04",
+          "subject": "immuno",
+          "kind": "study",
+          "title": "Gen/imm: lecture 24 + recall questions",
+          "est_minutes": 45,
+          "detail": "One lecture, about 30 minutes each, then ~20 bank questions on the same topic. 28 lectures in all. If you fall behind, just carry on from the next one you have not done"
         }
       ]
     },
@@ -3563,6 +3571,14 @@
           "title": "Micro: light final run",
           "detail": "Minimum deck once more (100%), then 40 random oral questions. Early night",
           "est_minutes": 60
+        },
+        {
+          "id": "2027-01-10-03",
+          "subject": "immuno",
+          "kind": "study",
+          "title": "Gen/imm: lecture 25 + recall questions",
+          "est_minutes": 45,
+          "detail": "One lecture, about 30 minutes each, then ~20 bank questions on the same topic. 28 lectures in all. If you fall behind, just carry on from the next one you have not done"
         }
       ]
     },
@@ -3619,6 +3635,14 @@
           "title": "Pharm: core concepts out loud, light",
           "detail": "Skim CC1–46 out loud",
           "est_minutes": 45
+        },
+        {
+          "id": "2027-01-12-04",
+          "subject": "immuno",
+          "kind": "study",
+          "title": "Gen/imm: lecture 26 + recall questions",
+          "est_minutes": 45,
+          "detail": "One lecture, about 30 minutes each, then ~20 bank questions on the same topic. 28 lectures in all. If you fall behind, just carry on from the next one you have not done"
         }
       ]
     },
@@ -3685,12 +3709,20 @@
           "est_minutes": 20
         },
         {
+          "id": "2027-01-15-03",
+          "subject": "immuno",
+          "kind": "study",
+          "title": "Gen/imm: lecture 27–28 + recall questions",
+          "detail": "The last 2 lectures, then straight into the bank",
+          "est_minutes": 60
+        },
+        {
           "id": "2027-01-15-02",
           "kind": "study",
           "subject": "immuno",
           "title": "Gen/imm: question bank — genetics",
           "detail": "Bank first, lectures only for the topics you keep missing. Aim for 150+ questions. You need 50% in BOTH halves",
-          "est_minutes": 180
+          "est_minutes": 120
         }
       ]
     },
