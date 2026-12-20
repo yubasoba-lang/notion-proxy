@@ -389,10 +389,10 @@ function pauseDates(byday){
 
 // No pool at all (11 Dec 2026): Pesterzsébet, the 33 m pool, is shut for maintenance
 // 19–24 Dec and on 1 Jan, and Ludovika is shut from the 21st (Sat 19 Dec is a Ludovika
-// day, so it stays). Mirrors POOL33_CLOSED / noPoolDay in index.html. On these days the
+// day, so it stays; so is Sun 20 Dec, his ask on the day). Mirrors POOL33_CLOSED / noPoolDay in index.html. On these days the
 // swim, the trip to the pool and the trip back are taken out, and the swim-only days get
 // an easy land session in the gym (open 24/7) in their place.
-const NO_POOL=["2026-12-20","2026-12-21","2026-12-22","2026-12-23","2026-12-24","2027-01-01"];
+const NO_POOL=["2026-12-21","2026-12-22","2026-12-23","2026-12-24","2027-01-01"];
 const LAND_DAYS=["2026-12-21","2026-12-22","2026-12-24"];
 const isPoolItem = l => /^(Swim practice|Swim · solo|Leave for the pool|Pool to )/.test(l);
 function noPoolDates(byday,l){
