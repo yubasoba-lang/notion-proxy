@@ -1843,6 +1843,7 @@ function fmtExamDateTime(d){
 let journalFormOpen=false;let journalSelectedEmotions=new Set();let journalSelectedJournalId=null;
 let timerInterval=null;
 let examCountdownInterval=null;
+let _pomoSavedAt=0,_pomoPulling=false;
 let pomoMode=false,pomoPhase='work',pomoPhaseEnd=null,pomoCount=0,lastSubject=localStorage.getItem('grind-last-subject')||null;
 let pomoGoal=(()=>{const v=parseInt(localStorage.getItem('pomo-goal'));return(v>0&&v<=30)?v:8;})();
 
@@ -1950,6 +1951,7 @@ function savePomoPersist(){
       startedAt:state.activeSession?.startedAt??null,
       savedAt:Date.now()
     };
+    _pomoSavedAt=data.savedAt;
     localStorage.setItem('grind-pomo',JSON.stringify(data));
     // Cross-device: sync to App Config (covers break phase too, no activeSession needed)
     syncPomoStateToNotion(data).catch(()=>{});
@@ -1963,7 +1965,9 @@ function savePomoPersist(){
     }
   } else {
     localStorage.removeItem('grind-pomo');
-    syncPomoStateToNotion({}).catch(()=>{});
+    // A stamped "stopped" record, so the other device can tell it's newer than its timer.
+    _pomoSavedAt=Date.now();
+    syncPomoStateToNotion({stopped:true,savedAt:_pomoSavedAt}).catch(()=>{});
     if(state.activeSession?.id){
       nPatch(state.activeSession.id,{
         'Pomo Phase':{select:null},
@@ -1989,6 +1993,41 @@ async function syncPomoStateToNotion(data){
     }
   }catch(e){warn('syncPomoStateToNotion',e);}
 }
+// Cross-device pull: Mac and phone each ran their own timer and only looked at the
+// shared row once, on load, and not at all if they had a timer already. Now the
+// newest write (by savedAt) wins, checked on wake and every 30 s while visible.
+async function pomoPull(){
+  if(_pomoPulling||document.hidden)return;
+  _pomoPulling=true;
+  try{
+    const pages=(await appConfigAll(true)).filter(p=>(p.properties?.Key?.title?.[0]?.plain_text||'')==='pomo_state')
+      .sort((a,b)=>(b.last_edited_time||'').localeCompare(a.last_edited_time||''));
+    if(!pages.length)return;
+    state.pomoStatePageId=pages[0].id;
+    const raw=pages[0].properties?.Value?.rich_text?.map(r=>r.plain_text).join('')||'';
+    if(!raw)return;
+    const d=JSON.parse(raw);
+    if(!d.savedAt||d.savedAt<=_pomoSavedAt)return;
+    _pomoSavedAt=d.savedAt;
+    const now=Date.now();
+    if(!d.stopped&&d.phaseEnd&&d.phaseEnd>now){
+      pomoMode=true;pomoPhase=d.phase;pomoPhaseEnd=d.phaseEnd;
+      pomoCount=d.count||0;lastSubject=d.subject||'';
+      state.activeSession=(d.phase==='work'&&d.sessionId&&d.startedAt)?{id:d.sessionId,subject:d.subject||'',startedAt:d.startedAt}:null;
+      localStorage.setItem('grind-pomo',JSON.stringify(d));
+      startTimer();renderHome();
+    }else if(d.stopped&&pomoMode&&pomoPhaseEnd){
+      // Stopped on the other device.
+      clearInterval(timerInterval);timerInterval=null;
+      pomoPhase='work';pomoPhaseEnd=null;state.activeSession=null;
+      localStorage.removeItem('grind-pomo');
+      pomoWakeSync();renderHome();
+    }
+  }catch(e){warn('pomoPull',e);}
+  finally{_pomoPulling=false;}
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)pomoPull();});
+setInterval(pomoPull,30000);
 async function loadPomoStateFromNotion(){
   if(pomoMode)return; // already restored
   try{
@@ -1999,6 +2038,7 @@ async function loadPomoStateFromNotion(){
     if(!raw)return;
     const d=JSON.parse(raw);
     if(!d.phaseEnd||!d.savedAt)return;
+    if(d.savedAt>_pomoSavedAt)_pomoSavedAt=d.savedAt;
     const now=Date.now();
     if(now-d.savedAt>4*3600000)return; // stale (>4h) — ignore
     if(d.phaseEnd>now){
@@ -2028,6 +2068,7 @@ function restorePomoPersist(){
     if(!raw)return;
     const d=JSON.parse(raw);
     if(!d.phaseEnd)return;
+    _pomoSavedAt=d.savedAt||0;
     const now=Date.now();
     if(d.phaseEnd<=now){
       // Phase expired while away — auto-advance
