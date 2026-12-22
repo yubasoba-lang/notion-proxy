@@ -2,7 +2,7 @@
   "schema_version": 1,
   "title": "Winter plan — 1 Nov to 17 Dec 2026",
   "timezone": "Europe/Budapest",
-  "generated": "2026-12-19",
+  "generated": "2026-12-22",
   "subjects": {
     "anki": "Anki",
     "micro": "Microbiology",
@@ -74,9 +74,10 @@
     "Anki due reviews every day, all decks. That is the review of the midterm material — do not re-read old notes until the blurt days in December.",
     "List C overlaps micro: penicillins, cephalosporins, aminoglycosides, macrolides, antituberculotics, antivirals, antifungals. Learn each once, for both exams.",
     "January block (set 19 Dec 2026): patho oral 5 Jan, pathology written 7 Jan, micro resit 11 Jan, pharm oral 14 Jan, gen/imm 20 Jan. Dev Biology 6 Jan is a registration only.",
-    "Break: patho ~3 topics a day (2 on holidays), pharm first pass ~3 topics a day (A8–A22, C1–C18, CC1–CC11 interleaved; 2 on holidays), micro keep-warm 25 min, one gen/imm lecture.",
     "Micro written part needs 100%: the abbreviations deck is drilled daily until nothing is missed.",
-    "Gen/imm: 28 lectures, numbered in the plan, one a day from 19 Dec (two on 24–26 Dec, 31 Dec, 1 Jan), the last two on 15 Jan. Each followed by ~20 bank questions on it."
+    "Christmas (set 22 Dec 2026): 22–26 Dec is Anki + one patho topic, nothing else. From 27 Dec: patho first, pharm second.",
+    "Micro keep-warm only on 28 and 30 Dec, 1 and 3 Jan; Anki covers the rest until 7 Jan.",
+    "Gen/imm: 28 lectures, a few on 4–11 Jan, the rest 14–17 Jan after pharm, question bank 18 Jan."
   ],
   "days": [
     {
@@ -2403,68 +2404,14 @@
           "est_minutes": 20
         },
         {
-          "subject": "pharm",
-          "kind": "study",
-          "title": "Pharm A8",
-          "detail": "MT1 material — you got 50% here, so this is the weakest list and gets the most time. First proper pass: class boxes, then the oral outline out loud in 3–5 minutes",
-          "est_minutes": 30,
-          "id": "2026-12-19-02"
-        },
-        {
-          "subject": "pharm",
-          "kind": "study",
-          "title": "Pharm C1",
-          "detail": "Disinfectants and antiseptics. First proper pass: class boxes, then the oral outline out loud in 3–5 minutes",
-          "est_minutes": 30,
-          "id": "2026-12-19-03"
-        },
-        {
-          "subject": "pharm",
-          "kind": "study",
-          "title": "Pharm CC1",
-          "detail": "Core concepts 1–3: Drug development stages, types of clinical trials, history of the Hungarian pharmaceutical industry. First proper pass: class boxes, then the oral outline out loud in 3–5 minutes",
-          "est_minutes": 30,
-          "id": "2026-12-19-04"
-        },
-        {
-          "id": "2026-12-19-05",
-          "kind": "study",
-          "subject": "pathophys",
-          "title": "Patho 1/1",
-          "detail": "Definition and forms of hypertension; hypertension of known causes; complications. Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Lecture notes in Downloads/pathophys.",
-          "est_minutes": 35
-        },
-        {
-          "id": "2026-12-19-06",
-          "kind": "study",
-          "subject": "pathophys",
-          "title": "Patho 1/2",
-          "detail": "Essential hypertension; principles of treatment. Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Lecture notes in Downloads/pathophys.",
-          "est_minutes": 35
-        },
-        {
-          "id": "2026-12-19-07",
-          "kind": "study",
-          "subject": "pathophys",
-          "title": "Patho 1/3",
-          "detail": "Heart failure: causes and symptoms. Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Lecture notes in Downloads/pathophys.",
-          "est_minutes": 35
-        },
-        {
           "id": "2026-12-19-08",
           "kind": "study",
           "subject": "micro",
           "title": "Micro: light keep-warm",
           "detail": "Micro Minimum deck: the 381 written-part questions (Micro_Minimum_Written_All.csv in Downloads), about 20 new a day plus reviews. The written part needs 100%, so this is drilled until nothing is missed. Then due micro cards",
-          "est_minutes": 25
-        },
-        {
-          "id": "2026-12-19-09",
-          "subject": "immuno",
-          "kind": "study",
-          "title": "Gen/imm: lecture 1 + recall questions",
-          "detail": "Genetics: introduction to human genetics (G&G ch 1, 9; MGI_I L1). About 30 minutes each from the lecture slides, then ~20 bank questions on it. If you fall behind, carry on from the next one not done.",
-          "est_minutes": 45
+          "est_minutes": 25,
+          "absorbed": true,
+          "absorbed_into": "the daily Anki reviews (rebuild 22 Dec 2026)"
         }
       ]
     },
@@ -2483,68 +2430,12 @@
           "est_minutes": 20
         },
         {
-          "subject": "pharm",
-          "kind": "study",
-          "title": "Pharm A9",
-          "detail": "MT1 material — you got 50% here, so this is the weakest list and gets the most time. First proper pass: class boxes, then the oral outline out loud in 3–5 minutes",
-          "est_minutes": 30,
-          "id": "2026-12-20-02"
-        },
-        {
-          "subject": "pharm",
-          "kind": "study",
-          "title": "Pharm C2",
-          "detail": "Antimycobacterial drugs. First proper pass: class boxes, then the oral outline out loud in 3–5 minutes",
-          "est_minutes": 30,
-          "id": "2026-12-20-03"
-        },
-        {
-          "subject": "pharm",
-          "kind": "study",
-          "title": "Pharm CC2",
-          "detail": "Core concepts 4–6: Molecular targets, receptor theory (agonist, partial agonist, antagonist, inverse agonist), efficacy vs potency. First proper pass: class boxes, then the oral outline out loud in 3–5 minutes",
-          "est_minutes": 30,
-          "id": "2026-12-20-04"
-        },
-        {
-          "id": "2026-12-20-05",
-          "kind": "study",
-          "subject": "pathophys",
-          "title": "Patho 1/4",
-          "detail": "Secondary effects of heart failure; therapeutic options. Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Lecture notes in Downloads/pathophys.",
-          "est_minutes": 35
-        },
-        {
-          "id": "2026-12-20-06",
-          "kind": "study",
-          "subject": "pathophys",
-          "title": "Patho 1/5",
-          "detail": "Prevalence, causes and definition of obesity. Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Lecture notes in Downloads/pathophys.",
-          "est_minutes": 35
-        },
-        {
-          "id": "2026-12-20-07",
-          "kind": "study",
-          "subject": "pathophys",
-          "title": "Patho 1/6",
-          "detail": "Adipose tissue function and dysfunction. Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Lecture notes in Downloads/pathophys.",
-          "est_minutes": 35
-        },
-        {
           "id": "2026-12-20-08",
           "kind": "study",
           "subject": "micro",
           "title": "Micro: light keep-warm",
           "detail": "Micro Minimum deck: the 381 written-part questions (Micro_Minimum_Written_All.csv in Downloads), about 20 new a day plus reviews. The written part needs 100%, so this is drilled until nothing is missed. Then due micro cards",
           "est_minutes": 25
-        },
-        {
-          "id": "2026-12-20-09",
-          "subject": "immuno",
-          "kind": "study",
-          "title": "Gen/imm: lecture 2 + recall questions",
-          "detail": "Immunology 1: introduction, cells and organs, cytokines (Abbas ch 1) + practical 1 (antibodies, hybridoma). About 30 minutes each from the lecture slides, then ~20 bank questions on it. If you fall behind, carry on from the next one not done.",
-          "est_minutes": 45
         }
       ]
     },
@@ -2563,28 +2454,212 @@
           "est_minutes": 20
         },
         {
-          "subject": "pharm",
+          "id": "2026-12-21-08",
           "kind": "study",
-          "title": "Pharm A10",
-          "detail": "You scored 80% on this two weeks ago. First proper pass: class boxes, then the oral outline out loud in 3–5 minutes",
-          "est_minutes": 30,
-          "id": "2026-12-21-02"
+          "subject": "micro",
+          "title": "Micro: light keep-warm",
+          "detail": "Micro Minimum deck: the 381 written-part questions (Micro_Minimum_Written_All.csv in Downloads), about 20 new a day plus reviews. The written part needs 100%, so this is drilled until nothing is missed. Then due micro cards",
+          "est_minutes": 25,
+          "absorbed": true,
+          "absorbed_into": "the daily Anki reviews (rebuild 22 Dec 2026)"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "weekday": "Tuesday",
+      "semester_week": null,
+      "tags": [],
+      "tasks": [
+        {
+          "id": "2026-12-22-01",
+          "kind": "study",
+          "subject": "anki",
+          "title": "Anki",
+          "detail": "Due reviews only, all decks",
+          "est_minutes": 20
         },
         {
-          "subject": "pharm",
+          "id": "2026-12-19-05",
           "kind": "study",
-          "title": "Pharm C3",
-          "detail": "Antiprotozoal and antihelminthic drugs. First proper pass: class boxes, then the oral outline out loud in 3–5 minutes",
-          "est_minutes": 30,
-          "id": "2026-12-21-03"
+          "subject": "pathophys",
+          "title": "Patho 1/1",
+          "detail": "Definition and forms of hypertension; hypertension of known causes; complications. Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Lecture notes in Downloads/pathophys.",
+          "est_minutes": 35
         },
         {
-          "subject": "pharm",
+          "id": "2026-12-22-08",
           "kind": "study",
-          "title": "Pharm CC3",
-          "detail": "Core concepts 7–10: Population dose-effect, adverse drug reactions, therapeutic index, tolerance/tachyphylaxis/dependence. First proper pass: class boxes, then the oral outline out loud in 3–5 minutes",
-          "est_minutes": 30,
-          "id": "2026-12-21-04"
+          "subject": "micro",
+          "title": "Micro: light keep-warm",
+          "detail": "Micro Minimum deck: the 381 written-part questions (Micro_Minimum_Written_All.csv in Downloads), about 20 new a day plus reviews. The written part needs 100%, so this is drilled until nothing is missed. Then due micro cards",
+          "est_minutes": 25
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "weekday": "Wednesday",
+      "semester_week": null,
+      "tags": [],
+      "tasks": [
+        {
+          "id": "2026-12-23-01",
+          "kind": "study",
+          "subject": "anki",
+          "title": "Anki",
+          "detail": "Due reviews only, all decks",
+          "est_minutes": 20
+        },
+        {
+          "id": "2026-12-19-06",
+          "kind": "study",
+          "subject": "pathophys",
+          "title": "Patho 1/2",
+          "detail": "Essential hypertension; principles of treatment. Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Lecture notes in Downloads/pathophys.",
+          "est_minutes": 35
+        },
+        {
+          "id": "2026-12-23-08",
+          "kind": "study",
+          "subject": "micro",
+          "title": "Micro: light keep-warm",
+          "detail": "Micro Minimum deck: the 381 written-part questions (Micro_Minimum_Written_All.csv in Downloads), about 20 new a day plus reviews. The written part needs 100%, so this is drilled until nothing is missed. Then due micro cards",
+          "est_minutes": 25,
+          "absorbed": true,
+          "absorbed_into": "the daily Anki reviews (rebuild 22 Dec 2026)"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "weekday": "Thursday",
+      "semester_week": null,
+      "tags": [
+        "holiday"
+      ],
+      "tasks": [
+        {
+          "id": "2026-12-24-01",
+          "kind": "study",
+          "subject": "anki",
+          "title": "Anki",
+          "detail": "Due reviews only, all decks",
+          "est_minutes": 20
+        },
+        {
+          "id": "2026-12-19-07",
+          "kind": "study",
+          "subject": "pathophys",
+          "title": "Patho 1/3",
+          "detail": "Heart failure: causes and symptoms. Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Lecture notes in Downloads/pathophys.",
+          "est_minutes": 35
+        },
+        {
+          "id": "2026-12-24-06",
+          "kind": "study",
+          "subject": "micro",
+          "title": "Micro: light keep-warm",
+          "detail": "Micro Minimum deck: the 381 written-part questions (Micro_Minimum_Written_All.csv in Downloads), about 20 new a day plus reviews. The written part needs 100%, so this is drilled until nothing is missed. Then due micro cards",
+          "est_minutes": 25,
+          "absorbed": true,
+          "absorbed_into": "the daily Anki reviews (rebuild 22 Dec 2026)"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "weekday": "Friday",
+      "semester_week": null,
+      "tags": [
+        "holiday"
+      ],
+      "tasks": [
+        {
+          "id": "2026-12-25-01",
+          "kind": "study",
+          "subject": "anki",
+          "title": "Anki",
+          "detail": "Due reviews only, all decks",
+          "est_minutes": 20
+        },
+        {
+          "id": "2026-12-20-05",
+          "kind": "study",
+          "subject": "pathophys",
+          "title": "Patho 1/4",
+          "detail": "Secondary effects of heart failure; therapeutic options. Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Lecture notes in Downloads/pathophys.",
+          "est_minutes": 35
+        },
+        {
+          "id": "2026-12-25-06",
+          "kind": "study",
+          "subject": "micro",
+          "title": "Micro: light keep-warm",
+          "detail": "Micro Minimum deck: the 381 written-part questions (Micro_Minimum_Written_All.csv in Downloads), about 20 new a day plus reviews. The written part needs 100%, so this is drilled until nothing is missed. Then due micro cards",
+          "est_minutes": 25,
+          "absorbed": true,
+          "absorbed_into": "the daily Anki reviews (rebuild 22 Dec 2026)"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "weekday": "Saturday",
+      "semester_week": null,
+      "tags": [
+        "holiday"
+      ],
+      "tasks": [
+        {
+          "id": "2026-12-26-01",
+          "kind": "study",
+          "subject": "anki",
+          "title": "Anki",
+          "detail": "Due reviews only, all decks",
+          "est_minutes": 20
+        },
+        {
+          "id": "2026-12-20-06",
+          "kind": "study",
+          "subject": "pathophys",
+          "title": "Patho 1/5",
+          "detail": "Prevalence, causes and definition of obesity. Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Lecture notes in Downloads/pathophys.",
+          "est_minutes": 35
+        },
+        {
+          "id": "2026-12-26-06",
+          "kind": "study",
+          "subject": "micro",
+          "title": "Micro: light keep-warm",
+          "detail": "Micro Minimum deck: the 381 written-part questions (Micro_Minimum_Written_All.csv in Downloads), about 20 new a day plus reviews. The written part needs 100%, so this is drilled until nothing is missed. Then due micro cards",
+          "est_minutes": 25,
+          "absorbed": true,
+          "absorbed_into": "the daily Anki reviews (rebuild 22 Dec 2026)"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "weekday": "Sunday",
+      "semester_week": null,
+      "tags": [],
+      "tasks": [
+        {
+          "id": "2026-12-27-01",
+          "kind": "study",
+          "subject": "anki",
+          "title": "Anki",
+          "detail": "Due reviews only, all decks",
+          "est_minutes": 20
+        },
+        {
+          "id": "2026-12-20-07",
+          "kind": "study",
+          "subject": "pathophys",
+          "title": "Patho 1/6",
+          "detail": "Adipose tissue function and dysfunction. Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Lecture notes in Downloads/pathophys.",
+          "est_minutes": 35
         },
         {
           "id": "2026-12-21-05",
@@ -2611,68 +2686,62 @@
           "est_minutes": 35
         },
         {
-          "id": "2026-12-21-08",
-          "kind": "study",
-          "subject": "micro",
-          "title": "Micro: light keep-warm",
-          "detail": "Micro Minimum deck: the 381 written-part questions (Micro_Minimum_Written_All.csv in Downloads), about 20 new a day plus reviews. The written part needs 100%, so this is drilled until nothing is missed. Then due micro cards",
-          "est_minutes": 25
-        },
-        {
-          "id": "2026-12-21-09",
-          "subject": "immuno",
-          "kind": "study",
-          "title": "Gen/imm: lecture 3 + recall questions",
-          "detail": "Genetics: errors in mitosis and meiosis (G&G ch 2; practice 1–2). About 30 minutes each from the lecture slides, then ~20 bank questions on it. If you fall behind, carry on from the next one not done.",
-          "est_minutes": 45
-        }
-      ]
-    },
-    {
-      "date": "2026-12-22",
-      "weekday": "Tuesday",
-      "semester_week": null,
-      "tags": [],
-      "tasks": [
-        {
-          "id": "2026-12-22-01",
-          "kind": "study",
-          "subject": "anki",
-          "title": "Anki",
-          "detail": "Due reviews only, all decks",
-          "est_minutes": 20
-        },
-        {
-          "subject": "pharm",
-          "kind": "study",
-          "title": "Pharm A11",
-          "detail": "You scored 80% on this two weeks ago. First proper pass: class boxes, then the oral outline out loud in 3–5 minutes",
-          "est_minutes": 30,
-          "id": "2026-12-22-02"
-        },
-        {
-          "subject": "pharm",
-          "kind": "study",
-          "title": "Pharm C4",
-          "detail": "Antifungal agents. First proper pass: class boxes, then the oral outline out loud in 3–5 minutes",
-          "est_minutes": 30,
-          "id": "2026-12-22-03"
-        },
-        {
-          "subject": "pharm",
-          "kind": "study",
-          "title": "Pharm CC4",
-          "detail": "Core concepts 11–14: Absorption, membrane transport, distribution, bioavailability. First proper pass: class boxes, then the oral outline out loud in 3–5 minutes",
-          "est_minutes": 30,
-          "id": "2026-12-22-04"
-        },
-        {
           "id": "2026-12-22-05",
           "kind": "study",
           "subject": "pathophys",
           "title": "Patho 1/10",
           "detail": "Microvascular complications of DM. Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Lecture notes in Downloads/pathophys.",
           "est_minutes": 35
+        },
+        {
+          "id": "2026-12-27-08",
+          "kind": "study",
+          "subject": "micro",
+          "title": "Micro: light keep-warm",
+          "detail": "Micro Minimum deck: the 381 written-part questions (Micro_Minimum_Written_All.csv in Downloads), about 20 new a day plus reviews. The written part needs 100%, so this is drilled until nothing is missed. Then due micro cards",
+          "est_minutes": 25,
+          "absorbed": true,
+          "absorbed_into": "the daily Anki reviews (rebuild 22 Dec 2026)"
+        },
+        {
+          "subject": "pharm",
+          "kind": "study",
+          "title": "Pharm A8",
+          "detail": "MT1 material — you got 50% here, so this is the weakest list and gets the most time. First proper pass: class boxes, then the oral outline out loud in 3–5 minutes",
+          "est_minutes": 30,
+          "id": "2026-12-19-02"
+        },
+        {
+          "subject": "pharm",
+          "kind": "study",
+          "title": "Pharm C1",
+          "detail": "Disinfectants and antiseptics. First proper pass: class boxes, then the oral outline out loud in 3–5 minutes",
+          "est_minutes": 30,
+          "id": "2026-12-19-03"
+        },
+        {
+          "subject": "pharm",
+          "kind": "study",
+          "title": "Pharm CC1",
+          "detail": "Core concepts 1–3: Drug development stages, types of clinical trials, history of the Hungarian pharmaceutical industry. First proper pass: class boxes, then the oral outline out loud in 3–5 minutes",
+          "est_minutes": 30,
+          "id": "2026-12-19-04"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-28",
+      "weekday": "Monday",
+      "semester_week": null,
+      "tags": [],
+      "tasks": [
+        {
+          "id": "2026-12-28-01",
+          "kind": "study",
+          "subject": "anki",
+          "title": "Anki",
+          "detail": "Due reviews only, all decks",
+          "est_minutes": 20
         },
         {
           "id": "2026-12-22-06",
@@ -2689,62 +2758,6 @@
           "title": "Patho 1/12",
           "detail": "Classification of dyslipidemias; primary hyperlipoproteinemias. Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Lecture notes in Downloads/pathophys.",
           "est_minutes": 35
-        },
-        {
-          "id": "2026-12-22-08",
-          "kind": "study",
-          "subject": "micro",
-          "title": "Micro: light keep-warm",
-          "detail": "Micro Minimum deck: the 381 written-part questions (Micro_Minimum_Written_All.csv in Downloads), about 20 new a day plus reviews. The written part needs 100%, so this is drilled until nothing is missed. Then due micro cards",
-          "est_minutes": 25
-        },
-        {
-          "id": "2026-12-22-09",
-          "subject": "immuno",
-          "kind": "study",
-          "title": "Gen/imm: lecture 4 + recall questions",
-          "detail": "Immunology 2: innate immunity, PRRs, phagocytes, ILCs (Abbas ch 2). About 30 minutes each from the lecture slides, then ~20 bank questions on it. If you fall behind, carry on from the next one not done.",
-          "est_minutes": 45
-        }
-      ]
-    },
-    {
-      "date": "2026-12-23",
-      "weekday": "Wednesday",
-      "semester_week": null,
-      "tags": [],
-      "tasks": [
-        {
-          "id": "2026-12-23-01",
-          "kind": "study",
-          "subject": "anki",
-          "title": "Anki",
-          "detail": "Due reviews only, all decks",
-          "est_minutes": 20
-        },
-        {
-          "subject": "pharm",
-          "kind": "study",
-          "title": "Pharm A12",
-          "detail": "You scored 80% on this two weeks ago. First proper pass: class boxes, then the oral outline out loud in 3–5 minutes",
-          "est_minutes": 30,
-          "id": "2026-12-23-02"
-        },
-        {
-          "subject": "pharm",
-          "kind": "study",
-          "title": "Pharm C5",
-          "detail": "Anti-HSV/VZV/CMV, anti-influenza, anti-corona and other antivirals. First proper pass: class boxes, then the oral outline out loud in 3–5 minutes",
-          "est_minutes": 30,
-          "id": "2026-12-23-03"
-        },
-        {
-          "subject": "pharm",
-          "kind": "study",
-          "title": "Pharm CC5",
-          "detail": "Core concepts 15–18: Volume of distribution, biotransformation phases, excretion, linear vs non-linear kinetics. First proper pass: class boxes, then the oral outline out loud in 3–5 minutes",
-          "est_minutes": 30,
-          "id": "2026-12-23-04"
         },
         {
           "id": "2026-12-23-05",
@@ -2771,7 +2784,7 @@
           "est_minutes": 35
         },
         {
-          "id": "2026-12-23-08",
+          "id": "2026-12-28-08",
           "kind": "study",
           "subject": "micro",
           "title": "Micro: light keep-warm",
@@ -2779,46 +2792,44 @@
           "est_minutes": 25
         },
         {
-          "id": "2026-12-23-09",
-          "subject": "immuno",
+          "subject": "pharm",
           "kind": "study",
-          "title": "Gen/imm: lecture 5 + recall questions",
-          "detail": "Genetics: variants, mutations, DNA repair (G&G ch 3; MGI_I L2). About 30 minutes each from the lecture slides, then ~20 bank questions on it. If you fall behind, carry on from the next one not done.",
-          "est_minutes": 45
+          "title": "Pharm A9",
+          "detail": "MT1 material — you got 50% here, so this is the weakest list and gets the most time. First proper pass: class boxes, then the oral outline out loud in 3–5 minutes",
+          "est_minutes": 30,
+          "id": "2026-12-20-02"
+        },
+        {
+          "subject": "pharm",
+          "kind": "study",
+          "title": "Pharm C2",
+          "detail": "Antimycobacterial drugs. First proper pass: class boxes, then the oral outline out loud in 3–5 minutes",
+          "est_minutes": 30,
+          "id": "2026-12-20-03"
+        },
+        {
+          "subject": "pharm",
+          "kind": "study",
+          "title": "Pharm CC2",
+          "detail": "Core concepts 4–6: Molecular targets, receptor theory (agonist, partial agonist, antagonist, inverse agonist), efficacy vs potency. First proper pass: class boxes, then the oral outline out loud in 3–5 minutes",
+          "est_minutes": 30,
+          "id": "2026-12-20-04"
         }
       ]
     },
     {
-      "date": "2026-12-24",
-      "weekday": "Thursday",
+      "date": "2026-12-29",
+      "weekday": "Tuesday",
       "semester_week": null,
-      "tags": [
-        "holiday"
-      ],
+      "tags": [],
       "tasks": [
         {
-          "id": "2026-12-24-01",
+          "id": "2026-12-29-01",
           "kind": "study",
           "subject": "anki",
           "title": "Anki",
           "detail": "Due reviews only, all decks",
           "est_minutes": 20
-        },
-        {
-          "subject": "pharm",
-          "kind": "study",
-          "title": "Pharm A13",
-          "detail": "You scored 80% on this two weeks ago. First proper pass: class boxes, then the oral outline out loud in 3–5 minutes",
-          "est_minutes": 30,
-          "id": "2026-12-24-02"
-        },
-        {
-          "subject": "pharm",
-          "kind": "study",
-          "title": "Pharm C6",
-          "detail": "Antiretroviral agents. First proper pass: class boxes, then the oral outline out loud in 3–5 minutes",
-          "est_minutes": 30,
-          "id": "2026-12-24-03"
         },
         {
           "id": "2026-12-24-04",
@@ -2837,56 +2848,6 @@
           "est_minutes": 35
         },
         {
-          "id": "2026-12-24-06",
-          "kind": "study",
-          "subject": "micro",
-          "title": "Micro: light keep-warm",
-          "detail": "Micro Minimum deck: the 381 written-part questions (Micro_Minimum_Written_All.csv in Downloads), about 20 new a day plus reviews. The written part needs 100%, so this is drilled until nothing is missed. Then due micro cards",
-          "est_minutes": 25
-        },
-        {
-          "id": "2026-12-24-07",
-          "subject": "immuno",
-          "kind": "study",
-          "title": "Gen/imm: lecture 6–7 + recall questions",
-          "detail": "Immunology 3: complement (Abbas ch 2, 8) + practical 5 (CH50, HAE) · Genetics: cytogenetics, karyotypes, chromosome syndromes (G&G ch 4; L3, practice 3–4). About 30 minutes each from the lecture slides, then ~20 bank questions on it. If you fall behind, carry on from the next one not done.",
-          "est_minutes": 80
-        }
-      ]
-    },
-    {
-      "date": "2026-12-25",
-      "weekday": "Friday",
-      "semester_week": null,
-      "tags": [
-        "holiday"
-      ],
-      "tasks": [
-        {
-          "id": "2026-12-25-01",
-          "kind": "study",
-          "subject": "anki",
-          "title": "Anki",
-          "detail": "Due reviews only, all decks",
-          "est_minutes": 20
-        },
-        {
-          "subject": "pharm",
-          "kind": "study",
-          "title": "Pharm CC6",
-          "detail": "Core concepts 19–22: Clearance, half-life, loading and maintenance dose, accumulation and cumulation. First proper pass: class boxes, then the oral outline out loud in 3–5 minutes",
-          "est_minutes": 30,
-          "id": "2026-12-25-02"
-        },
-        {
-          "subject": "pharm",
-          "kind": "study",
-          "title": "Pharm A14",
-          "detail": "You scored 80% on this two weeks ago. First proper pass: class boxes, then the oral outline out loud in 3–5 minutes",
-          "est_minutes": 30,
-          "id": "2026-12-25-03"
-        },
-        {
           "id": "2026-12-25-04",
           "kind": "study",
           "subject": "pathophys",
@@ -2903,56 +2864,6 @@
           "est_minutes": 35
         },
         {
-          "id": "2026-12-25-06",
-          "kind": "study",
-          "subject": "micro",
-          "title": "Micro: light keep-warm",
-          "detail": "Micro Minimum deck: the 381 written-part questions (Micro_Minimum_Written_All.csv in Downloads), about 20 new a day plus reviews. The written part needs 100%, so this is drilled until nothing is missed. Then due micro cards",
-          "est_minutes": 25
-        },
-        {
-          "id": "2026-12-25-07",
-          "subject": "immuno",
-          "kind": "study",
-          "title": "Gen/imm: lecture 8–9 + recall questions",
-          "detail": "Immunology 4: inflammation and the acute phase reaction (Abbas ch 2) · Genetics: epigenetics, imprinting, X inactivation (G&G ch 5, 7.5–7.7; L4). About 30 minutes each from the lecture slides, then ~20 bank questions on it. If you fall behind, carry on from the next one not done.",
-          "est_minutes": 80
-        }
-      ]
-    },
-    {
-      "date": "2026-12-26",
-      "weekday": "Saturday",
-      "semester_week": null,
-      "tags": [
-        "holiday"
-      ],
-      "tasks": [
-        {
-          "id": "2026-12-26-01",
-          "kind": "study",
-          "subject": "anki",
-          "title": "Anki",
-          "detail": "Due reviews only, all decks",
-          "est_minutes": 20
-        },
-        {
-          "subject": "pharm",
-          "kind": "study",
-          "title": "Pharm C7",
-          "detail": "Agents against hepatitis viruses. First proper pass: class boxes, then the oral outline out loud in 3–5 minutes",
-          "est_minutes": 30,
-          "id": "2026-12-26-02"
-        },
-        {
-          "subject": "pharm",
-          "kind": "study",
-          "title": "Pharm CC7",
-          "detail": "Core concepts 23–26: Enzyme inducers, enzyme inhibitors, PD synergism, PD antagonism. First proper pass: class boxes, then the oral outline out loud in 3–5 minutes",
-          "est_minutes": 30,
-          "id": "2026-12-26-03"
-        },
-        {
           "id": "2026-12-26-04",
           "kind": "study",
           "subject": "pathophys",
@@ -2961,39 +2872,49 @@
           "est_minutes": 35
         },
         {
-          "id": "2026-12-26-05",
-          "kind": "study",
-          "subject": "pathophys",
-          "title": "Patho 1/21",
-          "detail": "Cushing’s syndrome: pathogenesis, symptoms, diagnosis. Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Moodle lecture material (week 10).",
-          "est_minutes": 35
-        },
-        {
-          "id": "2026-12-26-06",
+          "id": "2026-12-29-08",
           "kind": "study",
           "subject": "micro",
           "title": "Micro: light keep-warm",
           "detail": "Micro Minimum deck: the 381 written-part questions (Micro_Minimum_Written_All.csv in Downloads), about 20 new a day plus reviews. The written part needs 100%, so this is drilled until nothing is missed. Then due micro cards",
-          "est_minutes": 25
+          "est_minutes": 25,
+          "absorbed": true,
+          "absorbed_into": "the daily Anki reviews (rebuild 22 Dec 2026)"
         },
         {
-          "id": "2026-12-26-07",
-          "subject": "immuno",
+          "subject": "pharm",
           "kind": "study",
-          "title": "Gen/imm: lecture 10–11 + recall questions",
-          "detail": "Immunology 5: antigen presentation, MHC (Abbas ch 3) + HLA typing (practical 10) · Genetics: autosomal inheritance + pedigree analysis (G&G ch 6; L5–6, practice 5). About 30 minutes each from the lecture slides, then ~20 bank questions on it. If you fall behind, carry on from the next one not done.",
-          "est_minutes": 80
+          "title": "Pharm A10",
+          "detail": "You scored 80% on this two weeks ago. First proper pass: class boxes, then the oral outline out loud in 3–5 minutes",
+          "est_minutes": 30,
+          "id": "2026-12-21-02"
+        },
+        {
+          "subject": "pharm",
+          "kind": "study",
+          "title": "Pharm C3",
+          "detail": "Antiprotozoal and antihelminthic drugs. First proper pass: class boxes, then the oral outline out loud in 3–5 minutes",
+          "est_minutes": 30,
+          "id": "2026-12-21-03"
+        },
+        {
+          "subject": "pharm",
+          "kind": "study",
+          "title": "Pharm CC3",
+          "detail": "Core concepts 7–10: Population dose-effect, adverse drug reactions, therapeutic index, tolerance/tachyphylaxis/dependence. First proper pass: class boxes, then the oral outline out loud in 3–5 minutes",
+          "est_minutes": 30,
+          "id": "2026-12-21-04"
         }
       ]
     },
     {
-      "date": "2026-12-27",
-      "weekday": "Sunday",
+      "date": "2026-12-30",
+      "weekday": "Wednesday",
       "semester_week": null,
       "tags": [],
       "tasks": [
         {
-          "id": "2026-12-27-01",
+          "id": "2026-12-30-01",
           "kind": "study",
           "subject": "anki",
           "title": "Anki",
@@ -3001,28 +2922,12 @@
           "est_minutes": 20
         },
         {
-          "subject": "pharm",
+          "id": "2026-12-26-05",
           "kind": "study",
-          "title": "Pharm A15",
-          "detail": "You scored 80% on this two weeks ago. First proper pass: class boxes, then the oral outline out loud in 3–5 minutes",
-          "est_minutes": 30,
-          "id": "2026-12-27-02"
-        },
-        {
-          "subject": "pharm",
-          "kind": "study",
-          "title": "Pharm C8",
-          "detail": "Penicillins. First proper pass: class boxes, then the oral outline out loud in 3–5 minutes",
-          "est_minutes": 30,
-          "id": "2026-12-27-03"
-        },
-        {
-          "subject": "pharm",
-          "kind": "study",
-          "title": "Pharm CC8",
-          "detail": "Core concepts 27–30: PK interactions at absorption, distribution, metabolism, elimination. First proper pass: class boxes, then the oral outline out loud in 3–5 minutes",
-          "est_minutes": 30,
-          "id": "2026-12-27-04"
+          "subject": "pathophys",
+          "title": "Patho 1/21",
+          "detail": "Cushing’s syndrome: pathogenesis, symptoms, diagnosis. Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Moodle lecture material (week 10).",
+          "est_minutes": 35
         },
         {
           "id": "2026-12-27-05",
@@ -3049,243 +2954,11 @@
           "est_minutes": 35
         },
         {
-          "id": "2026-12-27-08",
-          "kind": "study",
-          "subject": "micro",
-          "title": "Micro: light keep-warm",
-          "detail": "Micro Minimum deck: the 381 written-part questions (Micro_Minimum_Written_All.csv in Downloads), about 20 new a day plus reviews. The written part needs 100%, so this is drilled until nothing is missed. Then due micro cards",
-          "est_minutes": 25
-        },
-        {
-          "id": "2026-12-27-09",
-          "subject": "immuno",
-          "kind": "study",
-          "title": "Gen/imm: lecture 12 + recall questions",
-          "detail": "Immunology 6: antigen receptors, Ig and TCR genes, diversity (Abbas ch 4). About 30 minutes each from the lecture slides, then ~20 bank questions on it. If you fall behind, carry on from the next one not done.",
-          "est_minutes": 45
-        }
-      ]
-    },
-    {
-      "date": "2026-12-28",
-      "weekday": "Monday",
-      "semester_week": null,
-      "tags": [],
-      "tasks": [
-        {
-          "id": "2026-12-28-01",
-          "kind": "study",
-          "subject": "anki",
-          "title": "Anki",
-          "detail": "Due reviews only, all decks",
-          "est_minutes": 20
-        },
-        {
-          "subject": "pharm",
-          "kind": "study",
-          "title": "Pharm A16",
-          "detail": "You scored 80% on this two weeks ago. First proper pass: class boxes, then the oral outline out loud in 3–5 minutes",
-          "est_minutes": 30,
-          "id": "2026-12-28-02"
-        },
-        {
-          "subject": "pharm",
-          "kind": "study",
-          "title": "Pharm C9",
-          "detail": "Cephalosporins. First proper pass: class boxes, then the oral outline out loud in 3–5 minutes",
-          "est_minutes": 30,
-          "id": "2026-12-28-03"
-        },
-        {
-          "subject": "pharm",
-          "kind": "study",
-          "title": "Pharm CC9",
-          "detail": "Core concepts 31–36: Biologics, orphan drugs, ATMPs and vaccines, supplements, herbal substances, medical devices. First proper pass: class boxes, then the oral outline out loud in 3–5 minutes",
-          "est_minutes": 30,
-          "id": "2026-12-28-04"
-        },
-        {
           "id": "2026-12-28-05",
           "kind": "study",
           "subject": "pathophys",
           "title": "Patho 1/25",
           "detail": "Disorders of female hormonal regulation. Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Moodle lecture material (week 8).",
-          "est_minutes": 35
-        },
-        {
-          "id": "2026-12-28-06",
-          "kind": "study",
-          "subject": "pathophys",
-          "title": "Patho 1/26",
-          "detail": "Menopausal transition and menopause. Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Moodle lecture material (week 11).",
-          "est_minutes": 35
-        },
-        {
-          "id": "2026-12-28-07",
-          "kind": "study",
-          "subject": "pathophys",
-          "title": "Patho 1/27",
-          "detail": "Postmenopause. Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Moodle lecture material (week 11).",
-          "est_minutes": 35
-        },
-        {
-          "id": "2026-12-28-08",
-          "kind": "study",
-          "subject": "micro",
-          "title": "Micro: light keep-warm",
-          "detail": "Micro Minimum deck: the 381 written-part questions (Micro_Minimum_Written_All.csv in Downloads), about 20 new a day plus reviews. The written part needs 100%, so this is drilled until nothing is missed. Then due micro cards",
-          "est_minutes": 25
-        },
-        {
-          "id": "2026-12-28-09",
-          "subject": "immuno",
-          "kind": "study",
-          "title": "Gen/imm: lecture 13 + recall questions",
-          "detail": "Genetics: molecular genetic methods (PCR, MLPA, Sanger, NGS; practice 6–7). About 30 minutes each from the lecture slides, then ~20 bank questions on it. If you fall behind, carry on from the next one not done.",
-          "est_minutes": 45
-        }
-      ]
-    },
-    {
-      "date": "2026-12-29",
-      "weekday": "Tuesday",
-      "semester_week": null,
-      "tags": [],
-      "tasks": [
-        {
-          "id": "2026-12-29-01",
-          "kind": "study",
-          "subject": "anki",
-          "title": "Anki",
-          "detail": "Due reviews only, all decks",
-          "est_minutes": 20
-        },
-        {
-          "subject": "pharm",
-          "kind": "study",
-          "title": "Pharm A17",
-          "detail": "You scored 80% on this two weeks ago. First proper pass: class boxes, then the oral outline out loud in 3–5 minutes",
-          "est_minutes": 30,
-          "id": "2026-12-29-02"
-        },
-        {
-          "subject": "pharm",
-          "kind": "study",
-          "title": "Pharm C10",
-          "detail": "Carbapenems, monobactams, beta-lactamase inhibitors. First proper pass: class boxes, then the oral outline out loud in 3–5 minutes",
-          "est_minutes": 30,
-          "id": "2026-12-29-03"
-        },
-        {
-          "subject": "pharm",
-          "kind": "study",
-          "title": "Pharm CC10",
-          "detail": "Core concepts 37–41: Antimicrobial principles: selective toxicity, empirical/targeted/prophylactic, cidal/static and combinations, time/concentration dependence, spectrum. First proper pass: class boxes, then the oral outline out loud in 3–5 minutes",
-          "est_minutes": 30,
-          "id": "2026-12-29-04"
-        },
-        {
-          "id": "2026-12-29-05",
-          "kind": "study",
-          "subject": "pathophys",
-          "title": "Patho 1/28",
-          "detail": "Hormonal regulation of Ca/phosphate. Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Moodle lecture material (week 12).",
-          "est_minutes": 35
-        },
-        {
-          "id": "2026-12-29-06",
-          "kind": "study",
-          "subject": "pathophys",
-          "title": "Patho 1/29",
-          "detail": "Ca/phosphate regulation: effects on the skeleton. Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Moodle lecture material (week 12).",
-          "est_minutes": 35
-        },
-        {
-          "id": "2026-12-29-07",
-          "kind": "study",
-          "subject": "pathophys",
-          "title": "Patho 1/30",
-          "detail": "Non-osteoporotic bone disease; extraskeletal vitamin D deficiency. Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Moodle lecture material (week 12).",
-          "est_minutes": 35
-        },
-        {
-          "id": "2026-12-29-08",
-          "kind": "study",
-          "subject": "micro",
-          "title": "Micro: light keep-warm",
-          "detail": "Micro Minimum deck: the 381 written-part questions (Micro_Minimum_Written_All.csv in Downloads), about 20 new a day plus reviews. The written part needs 100%, so this is drilled until nothing is missed. Then due micro cards",
-          "est_minutes": 25
-        },
-        {
-          "id": "2026-12-29-09",
-          "subject": "immuno",
-          "kind": "study",
-          "title": "Gen/imm: lecture 14 + recall questions",
-          "detail": "Immunology 7: T cells and cell-mediated immunity (Abbas ch 5–6). About 30 minutes each from the lecture slides, then ~20 bank questions on it. If you fall behind, carry on from the next one not done.",
-          "est_minutes": 45
-        }
-      ]
-    },
-    {
-      "date": "2026-12-30",
-      "weekday": "Wednesday",
-      "semester_week": null,
-      "tags": [],
-      "tasks": [
-        {
-          "id": "2026-12-30-01",
-          "kind": "study",
-          "subject": "anki",
-          "title": "Anki",
-          "detail": "Due reviews only, all decks",
-          "est_minutes": 20
-        },
-        {
-          "subject": "pharm",
-          "kind": "study",
-          "title": "Pharm A18",
-          "detail": "You scored 80% on this two weeks ago. First proper pass: class boxes, then the oral outline out loud in 3–5 minutes",
-          "est_minutes": 30,
-          "id": "2026-12-30-02"
-        },
-        {
-          "subject": "pharm",
-          "kind": "study",
-          "title": "Pharm C11",
-          "detail": "Chloramphenicol, polymyxins, antifolates. First proper pass: class boxes, then the oral outline out loud in 3–5 minutes",
-          "est_minutes": 30,
-          "id": "2026-12-30-03"
-        },
-        {
-          "subject": "pharm",
-          "kind": "study",
-          "title": "Pharm CC11",
-          "detail": "Core concepts 42–46: Antibiotic choice in pregnancy/childhood, by compartment, by comorbidity; classification by structure; the SmPC. First proper pass: class boxes, then the oral outline out loud in 3–5 minutes",
-          "est_minutes": 30,
-          "id": "2026-12-30-04"
-        },
-        {
-          "id": "2026-12-30-05",
-          "kind": "study",
-          "subject": "pathophys",
-          "title": "Patho 1/31",
-          "detail": "General mechanisms of systemic autoimmune disease. Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Moodle lecture material (week 13).",
-          "est_minutes": 35
-        },
-        {
-          "id": "2026-12-30-06",
-          "kind": "study",
-          "subject": "pathophys",
-          "title": "Patho 1/32",
-          "detail": "RA, ankylosing spondylitis. Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Moodle lecture material (week 13).",
-          "est_minutes": 35
-        },
-        {
-          "id": "2026-12-30-07",
-          "kind": "study",
-          "subject": "pathophys",
-          "title": "Patho 1/33",
-          "detail": "SLE, systemic sclerosis, Sjögren’s. Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Moodle lecture material (week 13).",
           "est_minutes": 35
         },
         {
@@ -3297,12 +2970,28 @@
           "est_minutes": 25
         },
         {
-          "id": "2026-12-30-09",
-          "subject": "immuno",
+          "subject": "pharm",
           "kind": "study",
-          "title": "Gen/imm: lecture 15 + recall questions",
-          "detail": "Genetics: role of sex in inheritance, mitochondrial (G&G ch 7; L7). About 30 minutes each from the lecture slides, then ~20 bank questions on it. If you fall behind, carry on from the next one not done.",
-          "est_minutes": 45
+          "title": "Pharm A11",
+          "detail": "You scored 80% on this two weeks ago. First proper pass: class boxes, then the oral outline out loud in 3–5 minutes",
+          "est_minutes": 30,
+          "id": "2026-12-22-02"
+        },
+        {
+          "subject": "pharm",
+          "kind": "study",
+          "title": "Pharm C4",
+          "detail": "Antifungal agents. First proper pass: class boxes, then the oral outline out loud in 3–5 minutes",
+          "est_minutes": 30,
+          "id": "2026-12-22-03"
+        },
+        {
+          "subject": "pharm",
+          "kind": "study",
+          "title": "Pharm CC4",
+          "detail": "Core concepts 11–14: Absorption, membrane transport, distribution, bioavailability. First proper pass: class boxes, then the oral outline out loud in 3–5 minutes",
+          "est_minutes": 30,
+          "id": "2026-12-22-04"
         }
       ]
     },
@@ -3323,35 +3012,35 @@
           "est_minutes": 20
         },
         {
-          "subject": "pharm",
-          "kind": "study",
-          "title": "Pharm A19",
-          "detail": "You scored 80% on this two weeks ago. First proper pass: class boxes, then the oral outline out loud in 3–5 minutes",
-          "est_minutes": 30,
-          "id": "2026-12-31-02"
-        },
-        {
-          "subject": "pharm",
-          "kind": "study",
-          "title": "Pharm C12",
-          "detail": "Tetracyclines and glycylcyclines. First proper pass: class boxes, then the oral outline out loud in 3–5 minutes",
-          "est_minutes": 30,
-          "id": "2026-12-31-03"
-        },
-        {
-          "id": "2026-12-31-04",
+          "id": "2026-12-28-06",
           "kind": "study",
           "subject": "pathophys",
-          "title": "Patho 1/34",
-          "detail": "Immobilization syndrome: somatic effects. Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Moodle lecture material (week 14).",
+          "title": "Patho 1/26",
+          "detail": "Menopausal transition and menopause. Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Moodle lecture material (week 11).",
           "est_minutes": 35
         },
         {
-          "id": "2026-12-31-05",
+          "id": "2026-12-28-07",
           "kind": "study",
           "subject": "pathophys",
-          "title": "Patho 1/35",
-          "detail": "Immobilization syndrome: autonomic effects. Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Moodle lecture material (week 14).",
+          "title": "Patho 1/27",
+          "detail": "Postmenopause. Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Moodle lecture material (week 11).",
+          "est_minutes": 35
+        },
+        {
+          "id": "2026-12-29-05",
+          "kind": "study",
+          "subject": "pathophys",
+          "title": "Patho 1/28",
+          "detail": "Hormonal regulation of Ca/phosphate. Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Moodle lecture material (week 12).",
+          "est_minutes": 35
+        },
+        {
+          "id": "2026-12-29-06",
+          "kind": "study",
+          "subject": "pathophys",
+          "title": "Patho 1/29",
+          "detail": "Ca/phosphate regulation: effects on the skeleton. Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Moodle lecture material (week 12).",
           "est_minutes": 35
         },
         {
@@ -3360,15 +3049,25 @@
           "subject": "micro",
           "title": "Micro: light keep-warm",
           "detail": "Micro Minimum deck: the 381 written-part questions (Micro_Minimum_Written_All.csv in Downloads), about 20 new a day plus reviews. The written part needs 100%, so this is drilled until nothing is missed. Then due micro cards",
-          "est_minutes": 25
+          "est_minutes": 25,
+          "absorbed": true,
+          "absorbed_into": "the daily Anki reviews (rebuild 22 Dec 2026)"
         },
         {
-          "id": "2026-12-31-07",
-          "subject": "immuno",
+          "subject": "pharm",
           "kind": "study",
-          "title": "Gen/imm: lecture 16–17 + recall questions",
-          "detail": "Immunology 8: B cells and humoral immunity (Abbas ch 7–8) + practicals 2–3 (immunoserology, ELISA) · Genetics: complex traits, population genetics, Hardy-Weinberg (ch 10; MGI_II L1). About 30 minutes each from the lecture slides, then ~20 bank questions on it. If you fall behind, carry on from the next one not done.",
-          "est_minutes": 80
+          "title": "Pharm A12",
+          "detail": "You scored 80% on this two weeks ago. First proper pass: class boxes, then the oral outline out loud in 3–5 minutes",
+          "est_minutes": 30,
+          "id": "2026-12-23-02"
+        },
+        {
+          "subject": "pharm",
+          "kind": "study",
+          "title": "Pharm C5",
+          "detail": "Anti-HSV/VZV/CMV, anti-influenza, anti-corona and other antivirals. First proper pass: class boxes, then the oral outline out loud in 3–5 minutes",
+          "est_minutes": 30,
+          "id": "2026-12-23-03"
         }
       ]
     },
@@ -3389,28 +3088,36 @@
           "est_minutes": 20
         },
         {
-          "subject": "pharm",
-          "kind": "study",
-          "title": "Pharm A20",
-          "detail": "You scored 80% on this two weeks ago. First proper pass: class boxes, then the oral outline out loud in 3–5 minutes",
-          "est_minutes": 30,
-          "id": "2027-01-01-02"
-        },
-        {
-          "subject": "pharm",
-          "kind": "study",
-          "title": "Pharm C13",
-          "detail": "Aminoglycosides. First proper pass: class boxes, then the oral outline out loud in 3–5 minutes",
-          "est_minutes": 30,
-          "id": "2027-01-01-03"
-        },
-        {
           "id": "2027-01-01-04",
           "kind": "study",
           "subject": "pathophys",
           "title": "Patho practical: cases 1–8",
           "detail": "Hypertension cases 1–4 and obesity/diabetes cases 5–8. Talk each case through out loud like the exam",
           "est_minutes": 75
+        },
+        {
+          "id": "2026-12-29-07",
+          "kind": "study",
+          "subject": "pathophys",
+          "title": "Patho 1/30",
+          "detail": "Non-osteoporotic bone disease; extraskeletal vitamin D deficiency. Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Moodle lecture material (week 12).",
+          "est_minutes": 35
+        },
+        {
+          "id": "2026-12-30-05",
+          "kind": "study",
+          "subject": "pathophys",
+          "title": "Patho 1/31",
+          "detail": "General mechanisms of systemic autoimmune disease. Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Moodle lecture material (week 13).",
+          "est_minutes": 35
+        },
+        {
+          "id": "2026-12-30-06",
+          "kind": "study",
+          "subject": "pathophys",
+          "title": "Patho 1/32",
+          "detail": "RA, ankylosing spondylitis. Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Moodle lecture material (week 13).",
+          "est_minutes": 35
         },
         {
           "id": "2027-01-01-05",
@@ -3421,12 +3128,20 @@
           "est_minutes": 25
         },
         {
-          "id": "2027-01-01-06",
-          "subject": "immuno",
+          "subject": "pharm",
           "kind": "study",
-          "title": "Gen/imm: lecture 18–19 + recall questions",
-          "detail": "Immunology 9: immune response in infections (Abbas ch 2, 6, 8) + practical 7 (vaccination) · Genetics: oncogenetics (ch 8; MGI_II L2). About 30 minutes each from the lecture slides, then ~20 bank questions on it. If you fall behind, carry on from the next one not done.",
-          "est_minutes": 80
+          "title": "Pharm CC5",
+          "detail": "Core concepts 15–18: Volume of distribution, biotransformation phases, excretion, linear vs non-linear kinetics. First proper pass: class boxes, then the oral outline out loud in 3–5 minutes",
+          "est_minutes": 30,
+          "id": "2026-12-23-04"
+        },
+        {
+          "subject": "pharm",
+          "kind": "study",
+          "title": "Pharm A13",
+          "detail": "You scored 80% on this two weeks ago. First proper pass: class boxes, then the oral outline out loud in 3–5 minutes",
+          "est_minutes": 30,
+          "id": "2026-12-24-02"
         }
       ]
     },
@@ -3445,22 +3160,6 @@
           "est_minutes": 20
         },
         {
-          "subject": "pharm",
-          "kind": "study",
-          "title": "Pharm A21",
-          "detail": "You scored 80% on this two weeks ago. First proper pass: class boxes, then the oral outline out loud in 3–5 minutes",
-          "est_minutes": 30,
-          "id": "2027-01-02-02"
-        },
-        {
-          "subject": "pharm",
-          "kind": "study",
-          "title": "Pharm C14",
-          "detail": "Quinolones and fluoroquinolones. First proper pass: class boxes, then the oral outline out loud in 3–5 minutes",
-          "est_minutes": 30,
-          "id": "2027-01-02-03"
-        },
-        {
           "id": "2027-01-02-04",
           "kind": "study",
           "subject": "pathophys",
@@ -3469,12 +3168,28 @@
           "est_minutes": 75
         },
         {
-          "id": "2027-01-02-05",
+          "id": "2026-12-30-07",
           "kind": "study",
           "subject": "pathophys",
-          "title": "Patho practical: tasks 17–22",
-          "detail": "BP measurement technique, ABPM, HTN diagnostic criteria and home BP, vascular aging and PWV, arterial pulse wave, ankle-brachial index",
-          "est_minutes": 60
+          "title": "Patho 1/33",
+          "detail": "SLE, systemic sclerosis, Sjögren’s. Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Moodle lecture material (week 13).",
+          "est_minutes": 35
+        },
+        {
+          "id": "2026-12-31-04",
+          "kind": "study",
+          "subject": "pathophys",
+          "title": "Patho 1/34",
+          "detail": "Immobilization syndrome: somatic effects. Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Moodle lecture material (week 14).",
+          "est_minutes": 35
+        },
+        {
+          "id": "2026-12-31-05",
+          "kind": "study",
+          "subject": "pathophys",
+          "title": "Patho 1/35",
+          "detail": "Immobilization syndrome: autonomic effects. Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Moodle lecture material (week 14).",
+          "est_minutes": 35
         },
         {
           "id": "2027-01-02-06",
@@ -3482,15 +3197,25 @@
           "subject": "micro",
           "title": "Micro: light keep-warm",
           "detail": "Micro Minimum deck: the 381 written-part questions (Micro_Minimum_Written_All.csv in Downloads), about 20 new a day plus reviews. The written part needs 100%, so this is drilled until nothing is missed. Then due micro cards",
-          "est_minutes": 25
+          "est_minutes": 25,
+          "absorbed": true,
+          "absorbed_into": "the daily Anki reviews (rebuild 22 Dec 2026)"
         },
         {
-          "id": "2027-01-02-07",
-          "subject": "immuno",
+          "subject": "pharm",
           "kind": "study",
-          "title": "Gen/imm: lecture 20 + recall questions",
-          "detail": "Immunology 10: mucosal immunity, IgA (Abbas ch 8). About 30 minutes each from the lecture slides, then ~20 bank questions on it. If you fall behind, carry on from the next one not done.",
-          "est_minutes": 45
+          "title": "Pharm C6",
+          "detail": "Antiretroviral agents. First proper pass: class boxes, then the oral outline out loud in 3–5 minutes",
+          "est_minutes": 30,
+          "id": "2026-12-24-03"
+        },
+        {
+          "subject": "pharm",
+          "kind": "study",
+          "title": "Pharm CC6",
+          "detail": "Core concepts 19–22: Clearance, half-life, loading and maintenance dose, accumulation and cumulation. First proper pass: class boxes, then the oral outline out loud in 3–5 minutes",
+          "est_minutes": 30,
+          "id": "2026-12-25-02"
         }
       ]
     },
@@ -3509,22 +3234,6 @@
           "est_minutes": 20
         },
         {
-          "subject": "pharm",
-          "kind": "study",
-          "title": "Pharm A22",
-          "detail": "You scored 80% on this two weeks ago. First proper pass: class boxes, then the oral outline out loud in 3–5 minutes",
-          "est_minutes": 30,
-          "id": "2027-01-03-02"
-        },
-        {
-          "subject": "pharm",
-          "kind": "study",
-          "title": "Pharm C15",
-          "detail": "Macrolides, pleuromutilins. First proper pass: class boxes, then the oral outline out loud in 3–5 minutes",
-          "est_minutes": 30,
-          "id": "2027-01-03-03"
-        },
-        {
           "id": "2027-01-03-04",
           "kind": "study",
           "subject": "pathophys",
@@ -3541,6 +3250,14 @@
           "est_minutes": 75
         },
         {
+          "id": "2027-01-02-05",
+          "kind": "study",
+          "subject": "pathophys",
+          "title": "Patho practical: tasks 17–22",
+          "detail": "BP measurement technique, ABPM, HTN diagnostic criteria and home BP, vascular aging and PWV, arterial pulse wave, ankle-brachial index",
+          "est_minutes": 60
+        },
+        {
           "id": "2027-01-03-06",
           "kind": "study",
           "subject": "micro",
@@ -3549,12 +3266,20 @@
           "est_minutes": 25
         },
         {
-          "id": "2027-01-03-07",
-          "subject": "immuno",
+          "subject": "pharm",
           "kind": "study",
-          "title": "Gen/imm: lecture 21 + recall questions",
-          "detail": "Genetics: genome and environment + nutrigenomics (ch 12–13; MGI_II L3, L7). About 30 minutes each from the lecture slides, then ~20 bank questions on it. If you fall behind, carry on from the next one not done.",
-          "est_minutes": 45
+          "title": "Pharm A14",
+          "detail": "You scored 80% on this two weeks ago. First proper pass: class boxes, then the oral outline out loud in 3–5 minutes",
+          "est_minutes": 30,
+          "id": "2026-12-25-03"
+        },
+        {
+          "subject": "pharm",
+          "kind": "study",
+          "title": "Pharm C7",
+          "detail": "Agents against hepatitis viruses. First proper pass: class boxes, then the oral outline out loud in 3–5 minutes",
+          "est_minutes": 30,
+          "id": "2026-12-26-02"
         }
       ]
     },
@@ -3594,14 +3319,16 @@
           "subject": "micro",
           "title": "Micro: light keep-warm",
           "detail": "Micro Minimum deck: the 381 written-part questions (Micro_Minimum_Written_All.csv in Downloads), about 20 new a day plus reviews. The written part needs 100%, so this is drilled until nothing is missed. Then due micro cards",
-          "est_minutes": 25
+          "est_minutes": 25,
+          "absorbed": true,
+          "absorbed_into": "the daily Anki reviews (rebuild 22 Dec 2026)"
         },
         {
-          "id": "2027-01-04-05",
+          "id": "2026-12-19-09",
           "subject": "immuno",
           "kind": "study",
-          "title": "Gen/imm: lecture 22 + recall questions",
-          "detail": "Immunology 11: hypersensitivity I–IV (Abbas ch 11) + practicals 8–9. About 30 minutes each from the lecture slides, then ~20 bank questions on it. If you fall behind, carry on from the next one not done.",
+          "title": "Gen/imm: lecture 1 + recall questions",
+          "detail": "Genetics: introduction to human genetics (G&G ch 1, 9; MGI_I L1). About 30 minutes each from the lecture slides, then ~20 bank questions on it. If you fall behind, carry on from the next one not done.",
           "est_minutes": 45
         }
       ]
@@ -3687,18 +3414,34 @@
         {
           "subject": "pharm",
           "kind": "study",
-          "title": "Pharm C16",
-          "detail": "Clindamycin, streptogramins, oxazolidinones, fusidans. After the pathology exam, once you have eaten. First proper pass",
+          "title": "Pharm CC7",
+          "detail": "Core concepts 23–26: Enzyme inducers, enzyme inhibitors, PD synergism, PD antagonism. First proper pass: class boxes, then the oral outline out loud in 3–5 minutes",
           "est_minutes": 30,
-          "id": "2027-01-07-04"
+          "id": "2026-12-26-03"
         },
         {
           "subject": "pharm",
           "kind": "study",
-          "title": "Pharm C17",
-          "detail": "Glycopeptides, lipopeptides, bacitracin, mupirocin. After the pathology exam, once you have eaten. First proper pass",
+          "title": "Pharm A15",
+          "detail": "You scored 80% on this two weeks ago. First proper pass: class boxes, then the oral outline out loud in 3–5 minutes",
           "est_minutes": 30,
-          "id": "2027-01-07-05"
+          "id": "2026-12-27-02"
+        },
+        {
+          "subject": "pharm",
+          "kind": "study",
+          "title": "Pharm C8",
+          "detail": "Penicillins. First proper pass: class boxes, then the oral outline out loud in 3–5 minutes",
+          "est_minutes": 30,
+          "id": "2026-12-27-03"
+        },
+        {
+          "subject": "pharm",
+          "kind": "study",
+          "title": "Pharm CC8",
+          "detail": "Core concepts 27–30: PK interactions at absorption, distribution, metabolism, elimination. First proper pass: class boxes, then the oral outline out loud in 3–5 minutes",
+          "est_minutes": 30,
+          "id": "2026-12-27-04"
         }
       ]
     },
@@ -3717,12 +3460,12 @@
           "est_minutes": 20
         },
         {
-          "subject": "pharm",
+          "id": "2027-01-08-04",
           "kind": "study",
-          "title": "Pharm C18",
-          "detail": "Metronidazole, fidaxomicin, rifaximin, nitrofurantoin, fosfomycin. First proper pass",
-          "est_minutes": 30,
-          "id": "2027-01-08-02"
+          "subject": "micro",
+          "title": "Micro: blurt sections III and IV",
+          "detail": "Virology, mycology, parasitology",
+          "est_minutes": 100
         },
         {
           "subject": "pharm",
@@ -3733,20 +3476,44 @@
           "id": "2027-01-08-03"
         },
         {
-          "id": "2027-01-08-04",
+          "subject": "pharm",
           "kind": "study",
-          "subject": "micro",
-          "title": "Micro: blurt sections III and IV",
-          "detail": "Virology, mycology, parasitology",
-          "est_minutes": 100
+          "title": "Pharm A16",
+          "detail": "You scored 80% on this two weeks ago. First proper pass: class boxes, then the oral outline out loud in 3–5 minutes",
+          "est_minutes": 30,
+          "id": "2026-12-28-02"
         },
         {
-          "id": "2027-01-08-05",
+          "subject": "pharm",
           "kind": "study",
-          "subject": "immuno",
-          "title": "Gen/imm: lecture 23 + recall questions",
-          "detail": "Genetics: genomics and screening + gene therapy (ch 15; MGI_II L4–5). About 30 minutes each from the lecture slides, then ~20 bank questions on it. If you fall behind, carry on from the next one not done.",
-          "est_minutes": 45
+          "title": "Pharm C9",
+          "detail": "Cephalosporins. First proper pass: class boxes, then the oral outline out loud in 3–5 minutes",
+          "est_minutes": 30,
+          "id": "2026-12-28-03"
+        },
+        {
+          "subject": "pharm",
+          "kind": "study",
+          "title": "Pharm CC9",
+          "detail": "Core concepts 31–36: Biologics, orphan drugs, ATMPs and vaccines, supplements, herbal substances, medical devices. First proper pass: class boxes, then the oral outline out loud in 3–5 minutes",
+          "est_minutes": 30,
+          "id": "2026-12-28-04"
+        },
+        {
+          "subject": "pharm",
+          "kind": "study",
+          "title": "Pharm A17",
+          "detail": "You scored 80% on this two weeks ago. First proper pass: class boxes, then the oral outline out loud in 3–5 minutes",
+          "est_minutes": 30,
+          "id": "2026-12-29-02"
+        },
+        {
+          "subject": "pharm",
+          "kind": "study",
+          "title": "Pharm C10",
+          "detail": "Carbapenems, monobactams, beta-lactamase inhibitors. First proper pass: class boxes, then the oral outline out loud in 3–5 minutes",
+          "est_minutes": 30,
+          "id": "2026-12-29-03"
         }
       ]
     },
@@ -3781,12 +3548,36 @@
           "est_minutes": 30
         },
         {
-          "id": "2027-01-09-04",
+          "subject": "pharm",
+          "kind": "study",
+          "title": "Pharm CC10",
+          "detail": "Core concepts 37–41: Antimicrobial principles: selective toxicity, empirical/targeted/prophylactic, cidal/static and combinations, time/concentration dependence, spectrum. First proper pass: class boxes, then the oral outline out loud in 3–5 minutes",
+          "est_minutes": 30,
+          "id": "2026-12-29-04"
+        },
+        {
+          "subject": "pharm",
+          "kind": "study",
+          "title": "Pharm A18",
+          "detail": "You scored 80% on this two weeks ago. First proper pass: class boxes, then the oral outline out loud in 3–5 minutes",
+          "est_minutes": 30,
+          "id": "2026-12-30-02"
+        },
+        {
+          "subject": "pharm",
+          "kind": "study",
+          "title": "Pharm C11",
+          "detail": "Chloramphenicol, polymyxins, antifolates. First proper pass: class boxes, then the oral outline out loud in 3–5 minutes",
+          "est_minutes": 30,
+          "id": "2026-12-30-03"
+        },
+        {
+          "id": "2026-12-20-09",
           "subject": "immuno",
           "kind": "study",
-          "title": "Gen/imm: lecture 24 + recall questions",
-          "est_minutes": 45,
-          "detail": "Immunology 12: transplantation, GVHD (Abbas ch 10). About 30 minutes each from the lecture slides, then ~20 bank questions on it. If you fall behind, carry on from the next one not done."
+          "title": "Gen/imm: lecture 2 + recall questions",
+          "detail": "Immunology 1: introduction, cells and organs, cytokines (Abbas ch 1) + practical 1 (antibodies, hybridoma). About 30 minutes each from the lecture slides, then ~20 bank questions on it. If you fall behind, carry on from the next one not done.",
+          "est_minutes": 45
         }
       ]
     },
@@ -3813,12 +3604,44 @@
           "est_minutes": 60
         },
         {
-          "id": "2027-01-10-03",
+          "subject": "pharm",
+          "kind": "study",
+          "title": "Pharm CC11",
+          "detail": "Core concepts 42–46: Antibiotic choice in pregnancy/childhood, by compartment, by comorbidity; classification by structure; the SmPC. First proper pass: class boxes, then the oral outline out loud in 3–5 minutes",
+          "est_minutes": 30,
+          "id": "2026-12-30-04"
+        },
+        {
+          "subject": "pharm",
+          "kind": "study",
+          "title": "Pharm A19",
+          "detail": "You scored 80% on this two weeks ago. First proper pass: class boxes, then the oral outline out loud in 3–5 minutes",
+          "est_minutes": 30,
+          "id": "2026-12-31-02"
+        },
+        {
+          "subject": "pharm",
+          "kind": "study",
+          "title": "Pharm C12",
+          "detail": "Tetracyclines and glycylcyclines. First proper pass: class boxes, then the oral outline out loud in 3–5 minutes",
+          "est_minutes": 30,
+          "id": "2026-12-31-03"
+        },
+        {
+          "id": "2026-12-21-09",
           "subject": "immuno",
           "kind": "study",
-          "title": "Gen/imm: lecture 25 + recall questions",
-          "est_minutes": 45,
-          "detail": "Genetics: pharmacogenomics + gametogenesis and prenatal testing (ch 14; MGI_II L6). About 30 minutes each from the lecture slides, then ~20 bank questions on it. If you fall behind, carry on from the next one not done."
+          "title": "Gen/imm: lecture 3 + recall questions",
+          "detail": "Genetics: errors in mitosis and meiosis (G&G ch 2; practice 1–2). About 30 minutes each from the lecture slides, then ~20 bank questions on it. If you fall behind, carry on from the next one not done.",
+          "est_minutes": 45
+        },
+        {
+          "id": "2026-12-22-09",
+          "subject": "immuno",
+          "kind": "study",
+          "title": "Gen/imm: lecture 4 + recall questions",
+          "detail": "Immunology 2: innate immunity, PRRs, phagocytes, ILCs (Abbas ch 2). About 30 minutes each from the lecture slides, then ~20 bank questions on it. If you fall behind, carry on from the next one not done.",
+          "est_minutes": 45
         }
       ]
     },
@@ -3843,6 +3666,46 @@
           "title": "Microbiology final resit — written + oral, 08:15",
           "detail": "185 questions. The written part needs 100%",
           "est_minutes": 0
+        },
+        {
+          "subject": "pharm",
+          "kind": "study",
+          "title": "Pharm A20",
+          "detail": "You scored 80% on this two weeks ago. First proper pass: class boxes, then the oral outline out loud in 3–5 minutes",
+          "est_minutes": 30,
+          "id": "2027-01-01-02"
+        },
+        {
+          "subject": "pharm",
+          "kind": "study",
+          "title": "Pharm C13",
+          "detail": "Aminoglycosides. First proper pass: class boxes, then the oral outline out loud in 3–5 minutes",
+          "est_minutes": 30,
+          "id": "2027-01-01-03"
+        },
+        {
+          "subject": "pharm",
+          "kind": "study",
+          "title": "Pharm A21",
+          "detail": "You scored 80% on this two weeks ago. First proper pass: class boxes, then the oral outline out loud in 3–5 minutes",
+          "est_minutes": 30,
+          "id": "2027-01-02-02"
+        },
+        {
+          "subject": "pharm",
+          "kind": "study",
+          "title": "Pharm C14",
+          "detail": "Quinolones and fluoroquinolones. First proper pass: class boxes, then the oral outline out loud in 3–5 minutes",
+          "est_minutes": 30,
+          "id": "2027-01-02-03"
+        },
+        {
+          "id": "2026-12-23-09",
+          "subject": "immuno",
+          "kind": "study",
+          "title": "Gen/imm: lecture 5 + recall questions",
+          "detail": "Genetics: variants, mutations, DNA repair (G&G ch 3; MGI_I L2). About 30 minutes each from the lecture slides, then ~20 bank questions on it. If you fall behind, carry on from the next one not done.",
+          "est_minutes": 45
         }
       ]
     },
@@ -3877,12 +3740,44 @@
           "id": "2027-01-12-03"
         },
         {
-          "id": "2027-01-12-04",
-          "subject": "immuno",
+          "subject": "pharm",
           "kind": "study",
-          "title": "Gen/imm: lecture 26 + recall questions",
-          "est_minutes": 45,
-          "detail": "Immunology 13: tolerance and autoimmunity (Abbas ch 4, 9) + autoantibody screening (practical 10). About 30 minutes each from the lecture slides, then ~20 bank questions on it. If you fall behind, carry on from the next one not done."
+          "title": "Pharm A22",
+          "detail": "You scored 80% on this two weeks ago. First proper pass: class boxes, then the oral outline out loud in 3–5 minutes",
+          "est_minutes": 30,
+          "id": "2027-01-03-02"
+        },
+        {
+          "subject": "pharm",
+          "kind": "study",
+          "title": "Pharm C15",
+          "detail": "Macrolides, pleuromutilins. First proper pass: class boxes, then the oral outline out loud in 3–5 minutes",
+          "est_minutes": 30,
+          "id": "2027-01-03-03"
+        },
+        {
+          "subject": "pharm",
+          "kind": "study",
+          "title": "Pharm C16",
+          "detail": "Clindamycin, streptogramins, oxazolidinones, fusidans. After the pathology exam, once you have eaten. First proper pass",
+          "est_minutes": 30,
+          "id": "2027-01-07-04"
+        },
+        {
+          "subject": "pharm",
+          "kind": "study",
+          "title": "Pharm C17",
+          "detail": "Glycopeptides, lipopeptides, bacitracin, mupirocin. After the pathology exam, once you have eaten. First proper pass",
+          "est_minutes": 30,
+          "id": "2027-01-07-05"
+        },
+        {
+          "subject": "pharm",
+          "kind": "study",
+          "title": "Pharm C18",
+          "detail": "Metronidazole, fidaxomicin, rifaximin, nitrofurantoin, fosfomycin. First proper pass",
+          "est_minutes": 30,
+          "id": "2027-01-08-02"
         }
       ]
     },
@@ -3939,6 +3834,22 @@
           "title": "Pharmacology I semifinal — oral",
           "detail": "Core concept + list A + list C",
           "est_minutes": 0
+        },
+        {
+          "id": "2026-12-24-07",
+          "subject": "immuno",
+          "kind": "study",
+          "title": "Gen/imm: lecture 6–7 + recall questions",
+          "detail": "Immunology 3: complement (Abbas ch 2, 8) + practical 5 (CH50, HAE) · Genetics: cytogenetics, karyotypes, chromosome syndromes (G&G ch 4; L3, practice 3–4). About 30 minutes each from the lecture slides, then ~20 bank questions on it. If you fall behind, carry on from the next one not done.",
+          "est_minutes": 80
+        },
+        {
+          "id": "2026-12-25-07",
+          "subject": "immuno",
+          "kind": "study",
+          "title": "Gen/imm: lecture 8–9 + recall questions",
+          "detail": "Immunology 4: inflammation and the acute phase reaction (Abbas ch 2) · Genetics: epigenetics, imprinting, X inactivation (G&G ch 5, 7.5–7.7; L4). About 30 minutes each from the lecture slides, then ~20 bank questions on it. If you fall behind, carry on from the next one not done.",
+          "est_minutes": 80
         }
       ]
     },
@@ -3957,20 +3868,44 @@
           "est_minutes": 20
         },
         {
-          "id": "2027-01-15-03",
+          "id": "2026-12-26-07",
           "subject": "immuno",
           "kind": "study",
-          "title": "Gen/imm: lecture 27–28 + recall questions",
-          "detail": "Immunology 14: immune deficiencies (Abbas ch 12) + practical 4 (flow cytometry) · Immunology 15: anti-tumour and pregnancy immunity (Abbas ch 10) + practical 6 (biological therapies). About 30 minutes each from the lecture slides, then ~20 bank questions on it. If you fall behind, carry on from the next one not done.",
-          "est_minutes": 60
+          "title": "Gen/imm: lecture 10–11 + recall questions",
+          "detail": "Immunology 5: antigen presentation, MHC (Abbas ch 3) + HLA typing (practical 10) · Genetics: autosomal inheritance + pedigree analysis (G&G ch 6; L5–6, practice 5). About 30 minutes each from the lecture slides, then ~20 bank questions on it. If you fall behind, carry on from the next one not done.",
+          "est_minutes": 80
         },
         {
-          "id": "2027-01-15-02",
-          "kind": "study",
+          "id": "2026-12-27-09",
           "subject": "immuno",
-          "title": "Gen/imm: question bank — genetics",
-          "detail": "Bank first, lectures only for the topics you keep missing. Aim for 150+ questions. You need 50% in BOTH halves. The test is mostly MCQ but can include short open questions, table fill-in, matching and drawing, so practise writing short answers too.",
-          "est_minutes": 120
+          "kind": "study",
+          "title": "Gen/imm: lecture 12 + recall questions",
+          "detail": "Immunology 6: antigen receptors, Ig and TCR genes, diversity (Abbas ch 4). About 30 minutes each from the lecture slides, then ~20 bank questions on it. If you fall behind, carry on from the next one not done.",
+          "est_minutes": 45
+        },
+        {
+          "id": "2026-12-28-09",
+          "subject": "immuno",
+          "kind": "study",
+          "title": "Gen/imm: lecture 13 + recall questions",
+          "detail": "Genetics: molecular genetic methods (PCR, MLPA, Sanger, NGS; practice 6–7). About 30 minutes each from the lecture slides, then ~20 bank questions on it. If you fall behind, carry on from the next one not done.",
+          "est_minutes": 45
+        },
+        {
+          "id": "2026-12-29-09",
+          "subject": "immuno",
+          "kind": "study",
+          "title": "Gen/imm: lecture 14 + recall questions",
+          "detail": "Immunology 7: T cells and cell-mediated immunity (Abbas ch 5–6). About 30 minutes each from the lecture slides, then ~20 bank questions on it. If you fall behind, carry on from the next one not done.",
+          "est_minutes": 45
+        },
+        {
+          "id": "2026-12-30-09",
+          "subject": "immuno",
+          "kind": "study",
+          "title": "Gen/imm: lecture 15 + recall questions",
+          "detail": "Genetics: role of sex in inheritance, mitochondrial (G&G ch 7; L7). About 30 minutes each from the lecture slides, then ~20 bank questions on it. If you fall behind, carry on from the next one not done.",
+          "est_minutes": 45
         }
       ]
     },
@@ -3989,12 +3924,36 @@
           "est_minutes": 20
         },
         {
-          "id": "2027-01-16-02",
-          "kind": "study",
+          "id": "2026-12-31-07",
           "subject": "immuno",
-          "title": "Gen/imm: question bank — immunology",
-          "detail": "Bank first, lectures only for the topics you keep missing. Aim for 150+ questions. You need 50% in BOTH halves. The test is mostly MCQ but can include short open questions, table fill-in, matching and drawing, so practise writing short answers too.",
-          "est_minutes": 180
+          "kind": "study",
+          "title": "Gen/imm: lecture 16–17 + recall questions",
+          "detail": "Immunology 8: B cells and humoral immunity (Abbas ch 7–8) + practicals 2–3 (immunoserology, ELISA) · Genetics: complex traits, population genetics, Hardy-Weinberg (ch 10; MGI_II L1). About 30 minutes each from the lecture slides, then ~20 bank questions on it. If you fall behind, carry on from the next one not done.",
+          "est_minutes": 80
+        },
+        {
+          "id": "2027-01-01-06",
+          "subject": "immuno",
+          "kind": "study",
+          "title": "Gen/imm: lecture 18–19 + recall questions",
+          "detail": "Immunology 9: immune response in infections (Abbas ch 2, 6, 8) + practical 7 (vaccination) · Genetics: oncogenetics (ch 8; MGI_II L2). About 30 minutes each from the lecture slides, then ~20 bank questions on it. If you fall behind, carry on from the next one not done.",
+          "est_minutes": 80
+        },
+        {
+          "id": "2027-01-02-07",
+          "subject": "immuno",
+          "kind": "study",
+          "title": "Gen/imm: lecture 20 + recall questions",
+          "detail": "Immunology 10: mucosal immunity, IgA (Abbas ch 8). About 30 minutes each from the lecture slides, then ~20 bank questions on it. If you fall behind, carry on from the next one not done.",
+          "est_minutes": 45
+        },
+        {
+          "id": "2027-01-03-07",
+          "subject": "immuno",
+          "kind": "study",
+          "title": "Gen/imm: lecture 21 + recall questions",
+          "detail": "Genetics: genome and environment + nutrigenomics (ch 12–13; MGI_II L3, L7). About 30 minutes each from the lecture slides, then ~20 bank questions on it. If you fall behind, carry on from the next one not done.",
+          "est_minutes": 45
         }
       ]
     },
@@ -4018,7 +3977,57 @@
           "subject": "immuno",
           "title": "Gen/imm: question bank — genetics + immunology",
           "detail": "Bank first, lectures only for the topics you keep missing. Aim for 150+ questions. You need 50% in BOTH halves. The test is mostly MCQ but can include short open questions, table fill-in, matching and drawing, so practise writing short answers too.",
-          "est_minutes": 180
+          "est_minutes": 180,
+          "absorbed": true,
+          "absorbed_into": "the two question-bank runs on 18 Jan (rebuild 22 Dec 2026)"
+        },
+        {
+          "id": "2027-01-04-05",
+          "subject": "immuno",
+          "kind": "study",
+          "title": "Gen/imm: lecture 22 + recall questions",
+          "detail": "Immunology 11: hypersensitivity I–IV (Abbas ch 11) + practicals 8–9. About 30 minutes each from the lecture slides, then ~20 bank questions on it. If you fall behind, carry on from the next one not done.",
+          "est_minutes": 45
+        },
+        {
+          "id": "2027-01-08-05",
+          "kind": "study",
+          "subject": "immuno",
+          "title": "Gen/imm: lecture 23 + recall questions",
+          "detail": "Genetics: genomics and screening + gene therapy (ch 15; MGI_II L4–5). About 30 minutes each from the lecture slides, then ~20 bank questions on it. If you fall behind, carry on from the next one not done.",
+          "est_minutes": 45
+        },
+        {
+          "id": "2027-01-09-04",
+          "subject": "immuno",
+          "kind": "study",
+          "title": "Gen/imm: lecture 24 + recall questions",
+          "est_minutes": 45,
+          "detail": "Immunology 12: transplantation, GVHD (Abbas ch 10). About 30 minutes each from the lecture slides, then ~20 bank questions on it. If you fall behind, carry on from the next one not done."
+        },
+        {
+          "id": "2027-01-10-03",
+          "subject": "immuno",
+          "kind": "study",
+          "title": "Gen/imm: lecture 25 + recall questions",
+          "est_minutes": 45,
+          "detail": "Genetics: pharmacogenomics + gametogenesis and prenatal testing (ch 14; MGI_II L6). About 30 minutes each from the lecture slides, then ~20 bank questions on it. If you fall behind, carry on from the next one not done."
+        },
+        {
+          "id": "2027-01-12-04",
+          "subject": "immuno",
+          "kind": "study",
+          "title": "Gen/imm: lecture 26 + recall questions",
+          "est_minutes": 45,
+          "detail": "Immunology 13: tolerance and autoimmunity (Abbas ch 4, 9) + autoantibody screening (practical 10). About 30 minutes each from the lecture slides, then ~20 bank questions on it. If you fall behind, carry on from the next one not done."
+        },
+        {
+          "id": "2027-01-15-03",
+          "subject": "immuno",
+          "kind": "study",
+          "title": "Gen/imm: lecture 27–28 + recall questions",
+          "detail": "Immunology 14: immune deficiencies (Abbas ch 12) + practical 4 (flow cytometry) · Immunology 15: anti-tumour and pregnancy immunity (Abbas ch 10) + practical 6 (biological therapies). About 30 minutes each from the lecture slides, then ~20 bank questions on it. If you fall behind, carry on from the next one not done.",
+          "est_minutes": 60
         }
       ]
     },
@@ -4037,11 +4046,19 @@
           "est_minutes": 20
         },
         {
-          "id": "2027-01-18-02",
+          "id": "2027-01-15-02",
           "kind": "study",
           "subject": "immuno",
-          "title": "Gen/imm: weak spots",
-          "detail": "Lecture pass only on the topics the bank keeps exposing, then redo those questions. The test is mostly MCQ but can include short open questions, table fill-in, matching and drawing, so practise writing short answers too.",
+          "title": "Gen/imm: question bank — genetics",
+          "detail": "Bank first, lectures only for the topics you keep missing. Aim for 150+ questions. You need 50% in BOTH halves. The test is mostly MCQ but can include short open questions, table fill-in, matching and drawing, so practise writing short answers too.",
+          "est_minutes": 120
+        },
+        {
+          "id": "2027-01-16-02",
+          "kind": "study",
+          "subject": "immuno",
+          "title": "Gen/imm: question bank — immunology",
+          "detail": "Bank first, lectures only for the topics you keep missing. Aim for 150+ questions. You need 50% in BOTH halves. The test is mostly MCQ but can include short open questions, table fill-in, matching and drawing, so practise writing short answers too.",
           "est_minutes": 180
         }
       ]
@@ -4067,6 +4084,14 @@
           "title": "Gen/imm: light timed run",
           "detail": "80 questions in 70 minutes, like the real thing. Then check both halves are over 50%. Early night. The test is mostly MCQ but can include short open questions, table fill-in, matching and drawing, so practise writing short answers too.",
           "est_minutes": 100
+        },
+        {
+          "id": "2027-01-18-02",
+          "kind": "study",
+          "subject": "immuno",
+          "title": "Gen/imm: weak spots",
+          "detail": "Lecture pass only on the topics the bank keeps exposing, then redo those questions. The test is mostly MCQ but can include short open questions, table fill-in, matching and drawing, so practise writing short answers too.",
+          "est_minutes": 90
         }
       ]
     },
