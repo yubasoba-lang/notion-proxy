@@ -8412,10 +8412,10 @@ const PLAN_JAN_REBUILD='2026-12-19',PLAN_JAN_EXAMS_FROM='2027-01-01';
 // Days that never receive catch-up, whatever the fit options say: 21 Nov is MEFOB.
 const PLAN_NO_CATCHUP=['2026-11-21'];
 const PLAN_FIXED_RE=/blurt|cram|recall|out loud|full run|weak spots|light/i;
-// A numbered topic in a series: "Micro II.14", "Pharm A7".
+// A numbered topic in a series: "Micro II.14", "Pharm A7", "Patho 1/12".
 // Pharm C (topic list C) and Pharm CC (core concept groups) added 14 Nov 2026. CC must
 // come before C in the alternation so 'Pharm CC3' is not read as series 'Pharm C'.
-const PLAN_SERIES_RE=/^(Micro (?:I|II|III|IV|V)|Pharm CC|Pharm C|Pharm A)\.?(\d+)$/;
+const PLAN_SERIES_RE=/^(Micro (?:I|II|III|IV|V)|Pharm CC|Pharm C|Pharm A|Patho 1)[.\/]?(\d+)$/;
 let _planStateLive=false;
 function planAddDays(ds,n){return localDay(new Date(new Date(ds+'T12:00:00').getTime()+n*86400000));}
 function planDiffDays(a,b){return Math.round((new Date(b+'T12:00:00')-new Date(a+'T12:00:00'))/86400000);}
