@@ -2103,28 +2103,80 @@ document.addEventListener('touchstart',unlockAudio);
 document.addEventListener('click',unlockAudio);
 
 // ── Tab title flash ──
-let titleFlashInterval=null;
+let titleFlashInterval=null,titleFlashStop=null;
 const ORIGINAL_TITLE=document.title||'Grind';
+// The countdown lives in the tab title, so it can be read while another tab is in front.
+function pomoTitle(){
+  if(!pomoMode||!pomoPhaseEnd)return ORIGINAL_TITLE;
+  const left=formatCountdown(Math.max(0,pomoPhaseEnd-Date.now()));
+  if(pomoPhase!=='work')return left+' · Break';
+  return left+' · '+(lastSubject||'Focus');
+}
+function pomoTitleSync(){
+  if(titleFlashInterval)return;
+  const t=pomoTitle();
+  if(document.title!==t)document.title=t;
+}
+function flashTitleEnd(){
+  clearInterval(titleFlashInterval);clearTimeout(titleFlashStop);
+  titleFlashInterval=null;titleFlashStop=null;
+  pomoTitleSync();
+}
 function flashTitle(msg,durationMs=8000){
-  if(titleFlashInterval)clearInterval(titleFlashInterval);
+  clearInterval(titleFlashInterval);clearTimeout(titleFlashStop);
   let on=true;
   titleFlashInterval=setInterval(()=>{
-    document.title=on?msg:ORIGINAL_TITLE;
+    document.title=on?msg:pomoTitle();
     on=!on;
   },800);
-  setTimeout(()=>{
-    clearInterval(titleFlashInterval);
-    titleFlashInterval=null;
-    document.title=ORIGINAL_TITLE;
-  },durationMs);
+  titleFlashStop=setTimeout(flashTitleEnd,durationMs);
 }
 document.addEventListener('visibilitychange',()=>{
-  if(!document.hidden&&titleFlashInterval){
-    clearInterval(titleFlashInterval);
-    titleFlashInterval=null;
-    document.title=ORIGINAL_TITLE;
-  }
+  if(!document.hidden&&titleFlashInterval)flashTitleEnd();
 });
+
+// ── Desktop alerts ──
+// A system notification when a phase ends and GRIND is not the app in front. Computers
+// only: iOS has no page notifications outside an installed app.
+function pomoAlertsPossible(){
+  return typeof Notification!=='undefined'&&!!window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches;
+}
+function pomoAlertBtn(){
+  if(!pomoAlertsPossible()||Notification.permission!=='default')return '';
+  return '<button class="sound-toggle" style="font-size:9px;white-space:nowrap" onclick="pomoAlertsAsk()">Turn on alerts</button>';
+}
+async function pomoAlertsAsk(){
+  try{
+    const p=await Notification.requestPermission();
+    if(p==='granted')pomoNotify('Alerts are on','You will see this when a pomodoro or break ends.',true);
+    else showToast('Alerts are blocked in this browser',3000);
+  }catch(e){warn('pomoAlertsAsk',e);}
+  renderHome();
+}
+let _pomoNote=null;
+function pomoNotify(title,body,force){
+  try{
+    if(!pomoAlertsPossible()||Notification.permission!=='granted')return;
+    if(!force&&!document.hidden&&document.hasFocus())return;
+    pomoNoteClose();
+    const n=new Notification(title,{body,requireInteraction:!force});
+    n.onclick=()=>{window.focus();n.close();};
+    _pomoNote=n;
+  }catch(e){warn('pomoNotify',e);}
+}
+function pomoNoteClose(){try{if(_pomoNote)_pomoNote.close();}catch(e){}_pomoNote=null;}
+
+// Browsers slow a hidden tab's timers to as little as once a minute. A worker's clock is
+// not slowed that way, so it drives the same tick while the tab is hidden.
+let _tickWorker=null;
+function tickWorkerStart(){
+  if(_tickWorker||typeof Worker==='undefined')return;
+  try{
+    const url=URL.createObjectURL(new Blob(['setInterval(()=>postMessage(0),1000)'],{type:'text/javascript'}));
+    _tickWorker=new Worker(url);
+    _tickWorker.onmessage=()=>{if(document.hidden&&timerInterval)timerTick();};
+  }catch(e){warn('tickWorker',e);}
+}
 function playChime(freqs=[523,659],vol=0.1,dur=0.5){
   if(!soundEnabled)return;
   try{
@@ -2801,6 +2853,7 @@ let _pomoAlarmRepeat=null,_pomoAlarmEndedAt=0;
 // suspends the page, so the phase could end with no sound and no flash at all.
 let _pomoWake=null;
 async function pomoWakeSync(){
+  pomoTitleSync();
   try{
     const want=pomoMode&&!!pomoPhaseEnd&&!document.hidden;
     if(want&&!_pomoWake&&navigator.wakeLock){
@@ -2860,8 +2913,17 @@ function showPomoFlash(kind,endedAt){
     }
   }
   ov.classList.add('visible','alarm');
-  if(isBreak)flashTitle('✓ Pomodoro done — break');
-  else flashTitle('Break over');
+  // Hidden tab: keep flashing until it is looked at, up to three minutes.
+  const flashMs=document.hidden?180000:8000;
+  if(isBreak){
+    flashTitle('✓ Pomodoro done — break',flashMs);
+    pomoNotify('Pomodoro done',sub);
+  }else{
+    flashTitle('Break over',flashMs);
+    let next='Daily goal reached';
+    if(pomoCount<pomoGoal)next=lastSubject?'Next pomodoro started: '+lastSubject:'Start your next pomodoro';
+    pomoNotify('Break over',next);
+  }
   clearTimeout(_pomoFlashTimer);_pomoFlashTimer=null;
   // No auto-close any more: it pulses and re-chimes every 10 s until tapped, for up to
   // three minutes, then keeps pulsing silently.
@@ -2876,6 +2938,7 @@ function showPomoFlash(kind,endedAt){
   try{if(navigator.vibrate)navigator.vibrate([300,150,300]);}catch(e){}
 }
 function closePomoFlash(){
+  pomoNoteClose();
   clearTimeout(_pomoFlashTimer);_pomoFlashTimer=null;
   clearInterval(_pomoAlarmRepeat);_pomoAlarmRepeat=null;
   document.getElementById('pomoFlashOverlay')?.classList.remove('visible','alarm');
@@ -2984,7 +3047,11 @@ function startTimer(){
   if(timerInterval)clearInterval(timerInterval);
   lsTimerSync();
   pomoWakeSync();
-  timerInterval=setInterval(()=>{
+  tickWorkerStart();
+  timerInterval=setInterval(timerTick,1000);
+}
+function timerTick(){
+    pomoTitleSync();
     lsTimerSync();
     lsTimerPaint();
     // Update home tab inline timer
@@ -3086,7 +3153,6 @@ function startTimer(){
         }
       }
     }
-  },1000);
 }
 
 async function closeOrphanSessions(excludeId){
@@ -6181,7 +6247,7 @@ function renderHome(){
     // so an open session without a phase can't sit frozen at 0:00.
     const elapsed=pomoMode&&pomoPhaseEnd?formatCountdown(pomoPhaseEnd-Date.now()):formatDuration(Date.now()-new Date(state.activeSession.startedAt).getTime());
     timerWidget=`<div class="study-widget active">
-      <div class="study-widget-top"><div class="study-widget-label">${pomoMode?`Pomo ${pomoCount+1}`:'Studying'}${todayCount>0?` <span class="today-count">· ${todayCount} today</span>`:''}</div><button class="sound-toggle${soundEnabled?'':' muted'}" onclick="toggleSound()">♪</button></div>
+      <div class="study-widget-top"><div class="study-widget-label">${pomoMode?`Pomo ${pomoCount+1}`:'Studying'}${todayCount>0?` <span class="today-count">· ${todayCount} today</span>`:''}</div>${pomoAlertBtn()}<button class="sound-toggle${soundEnabled?'':' muted'}" onclick="toggleSound()">♪</button></div>
       <div class="study-active">
         <div class="study-active-info">
           <div class="study-active-subject" onclick="changeSessionSubject()" title="Tap to change subject" style="cursor:pointer">${state.activeSession.subject} <span style="font-size:8px;opacity:0.4">✎</span></div>
@@ -6195,7 +6261,7 @@ function renderHome(){
     const rem=formatCountdown(pomoPhaseEnd-Date.now());
     const isLong=pomoCount%4===0;
     timerWidget=`<div class="study-widget">
-      <div class="study-widget-top"><div class="study-widget-label">${isLong?'Long break':'Short break'} <span class="today-count">· ${todayCount} today</span></div><button class="sound-toggle${soundEnabled?'':' muted'}" onclick="toggleSound()">♪</button></div>
+      <div class="study-widget-top"><div class="study-widget-label">${isLong?'Long break':'Short break'} <span class="today-count">· ${todayCount} today</span></div>${pomoAlertBtn()}<button class="sound-toggle${soundEnabled?'':' muted'}" onclick="toggleSound()">♪</button></div>
       <div class="study-active">
         <div class="study-active-info">
           <div class="study-active-subject" style="color:var(--green-text)">Rest up</div>
@@ -6209,7 +6275,7 @@ function renderHome(){
     timerWidget=`<div class="study-widget">
       <div class="study-widget-top">
         <div class="study-widget-label">Start studying${todayCount>0?` <span class="today-count">· ${todayCount} today</span>`:''}</div>
-        <div style="display:flex;gap:6px;align-items:center"><button class="sound-toggle${soundEnabled?'':' muted'}" onclick="toggleSound()">♪</button><div class="pomo-toggle"><button class="pomo-toggle-btn${!pomoMode?' active':''}" onclick="setPomoMode(false)">Free</button><button class="pomo-toggle-btn${pomoMode?' active':''}" onclick="setPomoMode(true)">Pomo</button></div></div>
+        <div style="display:flex;gap:6px;align-items:center">${pomoAlertBtn()}<button class="sound-toggle${soundEnabled?'':' muted'}" onclick="toggleSound()">♪</button><div class="pomo-toggle"><button class="pomo-toggle-btn${!pomoMode?' active':''}" onclick="setPomoMode(false)">Free</button><button class="pomo-toggle-btn${pomoMode?' active':''}" onclick="setPomoMode(true)">Pomo</button></div></div>
       </div>
       <div class="study-idle">
         <select id="subject-picker" class="subject-picker">${subjectOptions}</select>
