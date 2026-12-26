@@ -2159,7 +2159,7 @@ function pomoNotify(title,body,force){
     if(!pomoAlertsPossible()||Notification.permission!=='granted')return;
     if(!force&&!document.hidden&&document.hasFocus())return;
     pomoNoteClose();
-    const n=new Notification(title,{body,requireInteraction:!force});
+    const n=new Notification(title,{body,silent:true,requireInteraction:!force});
     n.onclick=()=>{window.focus();n.close();};
     _pomoNote=n;
   }catch(e){warn('pomoNotify',e);}
