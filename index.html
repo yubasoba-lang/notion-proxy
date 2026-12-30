@@ -8967,6 +8967,43 @@ function planItemsOn(ds,L){
   out.sort((a,b)=>(so(a.t.subject)-so(b.t.subject))||a.t.group.localeCompare(b.t.group)||((a.t.series?a.t.num:0)-(b.t.series?b.t.num:0))||a.t.orig.localeCompare(b.t.orig)||(a.t.idx-b.t.idx));
   return out;
 }
+// Priority order for a day (30 Dec 2026, his ask), worked out rather than stored:
+// everything for the nearest exam first, then Anki, then the other subjects by exam
+// date. Inside a subject, target topics come after the rest. Exams lead, and a task
+// with no exam ahead goes last. Ticking does not change it, so the numbers hold all day.
+function planRanked(ds){
+  const lay=planLayout(localToday());
+  const its=planItemsOn(ds);
+  const exOf=it=>(it.t.examKey&&lay&&lay.exDate[it.t.examKey])||'9999-12-31';
+  let near='9999-12-31';
+  its.forEach(it=>{if(it.t.kind==='study'&&it.t.subject!=='anki'&&exOf(it)<near)near=exOf(it);});
+  const key=it=>{
+    if(it.t.kind!=='study')return '0';
+    if(it.t.subject==='anki')return '2';
+    const e=exOf(it);
+    return (e===near&&near!=='9999-12-31')?'1':'3'+e;
+  };
+  const late=it=>it.tier==='target'?1:0;
+  const out=its.map((it,i)=>({it,i,k:key(it)}));
+  out.sort((a,b)=>a.k.localeCompare(b.k)||(late(a.it)-late(b.it))||(a.i-b.i));
+  let n=0;
+  return out.map(x=>{
+    const e=exOf(x.it);
+    const study=x.it.t.kind==='study';
+    if(study)n++;
+    return {...x.it,rank:study?n:0,days:(study&&x.it.t.subject!=='anki'&&e!=='9999-12-31')?planDiffDays(ds,e):null};
+  });
+}
+const PLAN_VIEW_KEY='grind_plan_today_view';
+function planTodayView(){
+  let v='';
+  try{v=localStorage.getItem(PLAN_VIEW_KEY)||'';}catch(_){v='';}
+  return v==='subject'?'subject':'priority';
+}
+function setPlanTodayView(v){
+  try{localStorage.setItem(PLAN_VIEW_KEY,v);}catch(_){}
+  renderPlan();
+}
 function planTasksOn(ds){return planItemsOn(ds).map(it=>it.t);}
 function planMinutesLeft(ds){
   return planItemsOn(ds).reduce((a,it)=>a+((it.t.kind==='study'&&!planIsDone(it.id))?it.t.est:0),0);
@@ -9258,6 +9295,12 @@ function planRowHTML(it,ds,mode){
   let mins='';
   if(t.est)mins='<span class="pl-min" style="font-size:10px;color:var(--text-dim);white-space:nowrap">'+t.est+'m</span>';
   let chips='';
+  if(it.rank){
+    let why=(((state.studyPlan||{}).subjects||{})[t.subject])||t.subject;
+    if(it.days===1)why+=' · exam tomorrow';
+    else if(it.days>1)why+=' · exam in '+it.days+' days';
+    chips+=planChip(why);
+  }
   if(!t.fixed){
     if(it.tier==='floor')chips+=planChip('Floor');
     if(it.tier==='target')chips+=planChip('Target');
@@ -9288,8 +9331,10 @@ function planRowHTML(it,ds,mode){
   if(done){titleCol='var(--text-dim)';strike='text-decoration:line-through';mark='✓';}
   let back='';
   if(it.kind==='pull'&&!done)back='<button class="sil-toggle-btn" style="padding:3px 7px;font-size:8px" onclick="event.stopPropagation();planUnpull(\''+t.id+'\')">Put back</button>';
+  let rankHTML='';
+  if(it.rank)rankHTML='<span class="pl-rank" style="width:18px;flex:none;text-align:right;font-family:\'Bebas Neue\',sans-serif;font-size:18px;line-height:20px;color:'+(it.next?'var(--text-hi)':'var(--text-dim)')+'">'+it.rank+'</span>';
   return `<div class="pl-row${done?' pl-done':''}${_plJustTicked===t.id?' pl-pop':''}" style="display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-top:1px solid rgba(232,234,240,0.06)">
-    <span class="pl-box" onclick="planToggle('${t.id}','${ds}')" style="width:18px;height:18px;flex:none;margin-top:1px;border-radius:3px;border:1px solid var(--border-hi);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--text-hi);cursor:pointer">${mark}</span>
+    ${rankHTML}<span class="pl-box" onclick="planToggle('${t.id}','${ds}')" style="width:18px;height:18px;flex:none;margin-top:1px;border-radius:3px;border:1px solid var(--border-hi);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--text-hi);cursor:pointer">${mark}</span>
     <span style="flex:1;min-width:0" onclick="planToggle('${t.id}','${ds}')">
       <span class="pl-title" style="display:block;font-size:13px;line-height:1.5;color:${titleCol};${strike}">${esc(t.title)}</span>
       ${chipHTML}${detailHTML}
@@ -9406,7 +9451,16 @@ function renderPlanToday(){
   const groups={};
   items.forEach(it=>{(groups[it.t.subject]=groups[it.t.subject]||[]).push(it);});
   let body='';
-  const keys=PLAN_SUBJECT_ORDER.filter(k=>groups[k]).concat(Object.keys(groups).filter(k=>!PLAN_SUBJECT_ORDER.includes(k)));
+  const view=planTodayView();
+  if(view==='priority'){
+    let nextSet=false;
+    planRanked(today).forEach(it=>{
+      if(it.rank&&!nextSet&&!planIsDone(it.id)){it.next=true;nextSet=true;}
+      body+=planRowHTML(it,today,'tick');
+    });
+  }
+  const viewBtn='<button class="sil-toggle-btn" style="padding:3px 7px;font-size:8px" onclick="setPlanTodayView(\''+(view==='priority'?'subject':'priority')+'\')">'+(view==='priority'?'By subject':'By priority')+'</button>';
+  const keys=view==='priority'?[]:PLAN_SUBJECT_ORDER.filter(k=>groups[k]).concat(Object.keys(groups).filter(k=>!PLAN_SUBJECT_ORDER.includes(k)));
   keys.forEach(k=>{
     let rows='';
     groups[k].forEach(it=>{rows+=planRowHTML(it,today,'tick');});
@@ -9434,7 +9488,7 @@ function renderPlanToday(){
     <div class="pl-day" style="font-family:'Bebas Neue',sans-serif;font-size:30px;letter-spacing:0.05em;color:var(--text-hi);line-height:1">${esc(d.toLocaleDateString('en-GB',{weekday:'long'}).toUpperCase())}</div>
     <div class="pl-date" style="font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:var(--text-dim);margin-top:5px">${esc(d.toLocaleDateString('en-GB',{day:'numeric',month:'long'}))}${wk}${swim}${hol}</div>
     <div class="pl-hl" style="font-size:11px;color:var(--text-dim);margin-top:8px">${planHeaderLine(items)}</div>
-  </div>`+html+planSection('Today',body);
+  </div>`+html+planSection(view==='priority'?'Today · by priority':'Today',body,viewBtn);
   if(pulls)html+=planSection('Do next topic now','<div style="font-size:10px;line-height:1.6;color:var(--text-dim);margin-bottom:8px">Brings the next topic into today. Tick it and the rest of that series moves earlier.</div>'+pulls);
   return html;
 }
@@ -9786,7 +9840,7 @@ function widgetSnapBuild(){
   const ix=planIndex();
   if(!ix)return null;
   const today=localToday();
-  const tasks=planItemsOn(today).map(it=>{
+  const tasks=planRanked(today).map(it=>{
     const t=it.t;
     const o={t:t.title,s:t.subject};
     if(t.kind!=='study'){o.k=t.kind;return o;}
