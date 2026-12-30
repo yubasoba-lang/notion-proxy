@@ -67,9 +67,9 @@
     "Anything marked TARGET is for good days. If it is skipped it slides to the next good day. Never do three to catch up — that is how the old plan broke.",
     "Anki due reviews every day, all decks. That is the review of the midterm material — do not re-read old notes until the blurt days in December.",
     "List C overlaps micro: penicillins, cephalosporins, aminoglycosides, macrolides, antituberculotics, antivirals, antifungals. Learn each once, for both exams.",
-    "January block (set 30 Dec 2026): patho oral 7 Jan, micro resit 11 Jan, pharm oral 14 Jan 09:00, gen/imm 20 Jan. Pathology written has no date yet. Dev Biology 6 Jan is a registration only.",
+    "January block (set 30 Dec 2026): pathophys oral 7 Jan, micro resit 11 Jan, pharm oral 14 Jan 09:00, gen/imm 20 Jan. Pathology written has no date yet. Dev Biology 6 Jan is a registration only.",
     "Micro written part needs 100%: the abbreviations deck is drilled daily until nothing is missed.",
-    "Christmas (set 22 Dec 2026): 22–26 Dec is Anki + one patho topic, nothing else. From 27 Dec: patho first, pharm second.",
+    "Christmas (set 22 Dec 2026): 22–26 Dec is Anki + one pathophys topic, nothing else. From 27 Dec: pathophys first, pharm second.",
     "Micro keep-warm only on 30 Dec, 1, 4 and 6 Jan; Anki covers the rest until 7 Jan.",
     "Gen/imm: 28 lectures, one each on 7, 10 and 11 Jan, the rest 14–17 Jan after pharm, question bank 18 Jan."
   ],
@@ -2477,7 +2477,7 @@
           "id": "2026-12-19-05",
           "kind": "study",
           "subject": "pathophys",
-          "title": "Patho 1/1",
+          "title": "Pathophys 1/1",
           "detail": "Definition and forms of hypertension; hypertension of known causes; complications. Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Lecture notes in Downloads/pathophys.",
           "est_minutes": 35
         },
@@ -2509,7 +2509,7 @@
           "id": "2026-12-19-06",
           "kind": "study",
           "subject": "pathophys",
-          "title": "Patho 1/2",
+          "title": "Pathophys 1/2",
           "detail": "Essential hypertension; principles of treatment. Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Lecture notes in Downloads/pathophys.",
           "est_minutes": 35
         },
@@ -2703,7 +2703,7 @@
           "id": "2026-12-19-07",
           "kind": "study",
           "subject": "pathophys",
-          "title": "Patho 1/3",
+          "title": "Pathophys 1/3",
           "detail": "Heart failure: causes and symptoms. Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Lecture notes in Downloads/pathophys.",
           "est_minutes": 35
         },
@@ -2711,7 +2711,7 @@
           "id": "2026-12-20-05",
           "kind": "study",
           "subject": "pathophys",
-          "title": "Patho 1/4",
+          "title": "Pathophys 1/4",
           "detail": "Secondary effects of heart failure; therapeutic options. Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Lecture notes in Downloads/pathophys.",
           "est_minutes": 35
         },
@@ -2719,7 +2719,7 @@
           "id": "2026-12-20-06",
           "kind": "study",
           "subject": "pathophys",
-          "title": "Patho 1/5",
+          "title": "Pathophys 1/5",
           "detail": "Prevalence, causes and definition of obesity. Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Lecture notes in Downloads/pathophys.",
           "est_minutes": 35
         },
@@ -2727,7 +2727,7 @@
           "id": "2026-12-20-07",
           "kind": "study",
           "subject": "pathophys",
-          "title": "Patho 1/6",
+          "title": "Pathophys 1/6",
           "detail": "Adipose tissue function and dysfunction. Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Lecture notes in Downloads/pathophys.",
           "est_minutes": 35
         },
@@ -2735,7 +2735,7 @@
           "id": "2026-12-21-05",
           "kind": "study",
           "subject": "pathophys",
-          "title": "Patho 1/7",
+          "title": "Pathophys 1/7",
           "detail": "Systemic consequences of obesity. Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Lecture notes in Downloads/pathophys.",
           "est_minutes": 35
         },
@@ -2793,7 +2793,7 @@
           "id": "2026-12-21-06",
           "kind": "study",
           "subject": "pathophys",
-          "title": "Patho 1/8",
+          "title": "Pathophys 1/8",
           "detail": "Pathogenesis of type 1 DM. Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Lecture notes in Downloads/pathophys.",
           "est_minutes": 35
         },
@@ -2801,7 +2801,7 @@
           "id": "2026-12-21-07",
           "kind": "study",
           "subject": "pathophys",
-          "title": "Patho 1/9",
+          "title": "Pathophys 1/9",
           "detail": "Pathogenesis of type 2 DM. Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Lecture notes in Downloads/pathophys.",
           "est_minutes": 35
         },
@@ -2809,7 +2809,7 @@
           "id": "2026-12-22-05",
           "kind": "study",
           "subject": "pathophys",
-          "title": "Patho 1/10",
+          "title": "Pathophys 1/10",
           "detail": "Microvascular complications of DM. Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Lecture notes in Downloads/pathophys.",
           "est_minutes": 35
         },
@@ -2817,7 +2817,7 @@
           "id": "2026-12-22-06",
           "kind": "study",
           "subject": "pathophys",
-          "title": "Patho 1/11",
+          "title": "Pathophys 1/11",
           "detail": "Macrovascular complications of DM. Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Lecture notes in Downloads/pathophys.",
           "est_minutes": 35
         },
@@ -2825,7 +2825,7 @@
           "id": "2026-12-22-07",
           "kind": "study",
           "subject": "pathophys",
-          "title": "Patho 1/12",
+          "title": "Pathophys 1/12",
           "detail": "Classification of dyslipidemias; primary hyperlipoproteinemias. Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Lecture notes in Downloads/pathophys.",
           "est_minutes": 35
         },
@@ -2885,7 +2885,7 @@
           "id": "2026-12-23-05",
           "kind": "study",
           "subject": "pathophys",
-          "title": "Patho 1/13",
+          "title": "Pathophys 1/13",
           "detail": "Secondary hyperlipoproteinemias. Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Lecture notes in Downloads/pathophys.",
           "est_minutes": 35
         },
@@ -2893,7 +2893,7 @@
           "id": "2026-12-23-06",
           "kind": "study",
           "subject": "pathophys",
-          "title": "Patho 1/14",
+          "title": "Pathophys 1/14",
           "detail": "Atherosclerosis. Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Lecture notes in Downloads/pathophys.",
           "est_minutes": 35
         },
@@ -2901,7 +2901,7 @@
           "id": "2026-12-23-07",
           "kind": "study",
           "subject": "pathophys",
-          "title": "Patho 1/15",
+          "title": "Pathophys 1/15",
           "detail": "Bleeding disorders (coagulation underactivity). Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Moodle lecture material (week 7).",
           "est_minutes": 35
         },
@@ -2909,7 +2909,7 @@
           "id": "2026-12-24-04",
           "kind": "study",
           "subject": "pathophys",
-          "title": "Patho 1/16",
+          "title": "Pathophys 1/16",
           "detail": "Thrombophilia (excess coagulation). Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Moodle lecture material (week 7).",
           "est_minutes": 35
         },
@@ -2917,7 +2917,7 @@
           "id": "2026-12-24-05",
           "kind": "study",
           "subject": "pathophys",
-          "title": "Patho 1/17",
+          "title": "Pathophys 1/17",
           "detail": "Simultaneous under- and overactivity of coagulation (DIC). Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Moodle lecture material (week 7).",
           "est_minutes": 35
         },
@@ -2925,7 +2925,7 @@
           "id": "2026-12-25-04",
           "kind": "study",
           "subject": "pathophys",
-          "title": "Patho 1/18",
+          "title": "Pathophys 1/18",
           "detail": "Hypothyroidism: pathogenesis and symptoms. Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Moodle lecture material (week 9).",
           "est_minutes": 35
         },
@@ -2973,7 +2973,7 @@
           "id": "2026-12-25-05",
           "kind": "study",
           "subject": "pathophys",
-          "title": "Patho 1/19",
+          "title": "Pathophys 1/19",
           "detail": "Hyperthyroidism syndromes; thyrotoxicosis. Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Moodle lecture material (week 9).",
           "est_minutes": 35
         },
@@ -2981,7 +2981,7 @@
           "id": "2026-12-26-04",
           "kind": "study",
           "subject": "pathophys",
-          "title": "Patho 1/20",
+          "title": "Pathophys 1/20",
           "detail": "Adrenocortical insufficiency, acute and chronic; CAH. Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Moodle lecture material (week 10).",
           "est_minutes": 35
         },
@@ -2989,7 +2989,7 @@
           "id": "2026-12-26-05",
           "kind": "study",
           "subject": "pathophys",
-          "title": "Patho 1/21",
+          "title": "Pathophys 1/21",
           "detail": "Cushing’s syndrome: pathogenesis, symptoms, diagnosis. Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Moodle lecture material (week 10).",
           "est_minutes": 35
         },
@@ -2997,7 +2997,7 @@
           "id": "2026-12-27-05",
           "kind": "study",
           "subject": "pathophys",
-          "title": "Patho 1/22",
+          "title": "Pathophys 1/22",
           "detail": "Primary and secondary hyperaldosteronism. Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Moodle lecture material (week 10).",
           "est_minutes": 35
         },
@@ -3005,7 +3005,7 @@
           "id": "2026-12-27-06",
           "kind": "study",
           "subject": "pathophys",
-          "title": "Patho 1/23",
+          "title": "Pathophys 1/23",
           "detail": "GH and prolactin overproduction. Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Moodle lecture material (week 8).",
           "est_minutes": 35
         },
@@ -3013,7 +3013,7 @@
           "id": "2026-12-27-07",
           "kind": "study",
           "subject": "pathophys",
-          "title": "Patho 1/24",
+          "title": "Pathophys 1/24",
           "detail": "Male hypogonadism; androgen insensitivity. Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Moodle lecture material (week 8).",
           "est_minutes": 35
         },
@@ -3063,7 +3063,7 @@
           "id": "2027-01-01-04",
           "kind": "study",
           "subject": "pathophys",
-          "title": "Patho practical: cases 1–8",
+          "title": "Pathophys practical: cases 1–8",
           "detail": "Hypertension cases 1–4 and obesity/diabetes cases 5–8. Talk each case through out loud like the exam",
           "est_minutes": 75
         },
@@ -3071,7 +3071,7 @@
           "id": "2026-12-28-05",
           "kind": "study",
           "subject": "pathophys",
-          "title": "Patho 1/25",
+          "title": "Pathophys 1/25",
           "detail": "Disorders of female hormonal regulation. Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Moodle lecture material (week 8).",
           "est_minutes": 35
         },
@@ -3079,7 +3079,7 @@
           "id": "2026-12-28-06",
           "kind": "study",
           "subject": "pathophys",
-          "title": "Patho 1/26",
+          "title": "Pathophys 1/26",
           "detail": "Menopausal transition and menopause. Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Moodle lecture material (week 11).",
           "est_minutes": 35
         },
@@ -3087,7 +3087,7 @@
           "id": "2026-12-28-07",
           "kind": "study",
           "subject": "pathophys",
-          "title": "Patho 1/27",
+          "title": "Pathophys 1/27",
           "detail": "Postmenopause. Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Moodle lecture material (week 11).",
           "est_minutes": 35
         },
@@ -3095,7 +3095,7 @@
           "id": "2026-12-29-05",
           "kind": "study",
           "subject": "pathophys",
-          "title": "Patho 1/28",
+          "title": "Pathophys 1/28",
           "detail": "Hormonal regulation of Ca/phosphate. Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Moodle lecture material (week 12).",
           "est_minutes": 35
         },
@@ -3103,7 +3103,7 @@
           "id": "2026-12-29-06",
           "kind": "study",
           "subject": "pathophys",
-          "title": "Patho 1/29",
+          "title": "Pathophys 1/29",
           "detail": "Ca/phosphate regulation: effects on the skeleton. Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Moodle lecture material (week 12).",
           "est_minutes": 35
         },
@@ -3111,7 +3111,7 @@
           "id": "2026-12-29-07",
           "kind": "study",
           "subject": "pathophys",
-          "title": "Patho 1/30",
+          "title": "Pathophys 1/30",
           "detail": "Non-osteoporotic bone disease; extraskeletal vitamin D deficiency. Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Moodle lecture material (week 12).",
           "est_minutes": 35
         }
@@ -3135,7 +3135,7 @@
           "id": "2027-01-02-04",
           "kind": "study",
           "subject": "pathophys",
-          "title": "Patho practical: cases 9–16",
+          "title": "Pathophys practical: cases 9–16",
           "detail": "Endocrine cases 9–12, menopause and osteoporosis cases 13–16",
           "est_minutes": 75
         },
@@ -3143,7 +3143,7 @@
           "id": "2026-12-30-05",
           "kind": "study",
           "subject": "pathophys",
-          "title": "Patho 1/31",
+          "title": "Pathophys 1/31",
           "detail": "General mechanisms of systemic autoimmune disease. Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Moodle lecture material (week 13).",
           "est_minutes": 35
         },
@@ -3151,7 +3151,7 @@
           "id": "2026-12-30-06",
           "kind": "study",
           "subject": "pathophys",
-          "title": "Patho 1/32",
+          "title": "Pathophys 1/32",
           "detail": "RA, ankylosing spondylitis. Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Moodle lecture material (week 13).",
           "est_minutes": 35
         },
@@ -3159,7 +3159,7 @@
           "id": "2026-12-30-07",
           "kind": "study",
           "subject": "pathophys",
-          "title": "Patho 1/33",
+          "title": "Pathophys 1/33",
           "detail": "SLE, systemic sclerosis, Sjögren’s. Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Moodle lecture material (week 13).",
           "est_minutes": 35
         },
@@ -3167,7 +3167,7 @@
           "id": "2026-12-31-04",
           "kind": "study",
           "subject": "pathophys",
-          "title": "Patho 1/34",
+          "title": "Pathophys 1/34",
           "detail": "Immobilization syndrome: somatic effects. Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Moodle lecture material (week 14).",
           "est_minutes": 35
         },
@@ -3175,7 +3175,7 @@
           "id": "2026-12-31-05",
           "kind": "study",
           "subject": "pathophys",
-          "title": "Patho 1/35",
+          "title": "Pathophys 1/35",
           "detail": "Immobilization syndrome: autonomic effects. Theory topic for the oral: read, then say the outline out loud in 3–5 minutes. Moodle lecture material (week 14).",
           "est_minutes": 35
         },
@@ -3208,7 +3208,7 @@
           "id": "2027-01-02-05",
           "kind": "study",
           "subject": "pathophys",
-          "title": "Patho practical: tasks 17–22",
+          "title": "Pathophys practical: tasks 17–22",
           "detail": "BP measurement technique, ABPM, HTN diagnostic criteria and home BP, vascular aging and PWV, arterial pulse wave, ankle-brachial index",
           "est_minutes": 60
         },
@@ -3216,7 +3216,7 @@
           "id": "2027-01-03-04",
           "kind": "study",
           "subject": "pathophys",
-          "title": "Patho practical: tasks 23–27",
+          "title": "Pathophys practical: tasks 23–27",
           "detail": "Diabetic neuropathy, somatic neuropathy exam, Ewing test, laser Doppler + tcPO2 (heating, post-occlusive hyperaemia)",
           "est_minutes": 50
         },
@@ -3224,7 +3224,7 @@
           "id": "2027-01-03-05",
           "kind": "study",
           "subject": "pathophys",
-          "title": "Patho: blurt theory 1/1–1/18",
+          "title": "Pathophys: blurt theory 1/1–1/18",
           "detail": "Closed book, 60–90 seconds each out loud, mark every stall, then fix only those",
           "est_minutes": 75
         },
@@ -3272,7 +3272,7 @@
           "id": "2027-01-04-02",
           "kind": "study",
           "subject": "pathophys",
-          "title": "Patho: blurt theory 1/19–1/35",
+          "title": "Pathophys: blurt theory 1/19–1/35",
           "detail": "Same as yesterday, second half",
           "est_minutes": 75
         },
@@ -3280,7 +3280,7 @@
           "id": "2027-01-04-03",
           "kind": "study",
           "subject": "pathophys",
-          "title": "Patho: full mock out loud",
+          "title": "Pathophys: full mock out loud",
           "detail": "Random theory topic + random practical topic, out loud, no notes, twice. You need a pass on BOTH parts",
           "est_minutes": 40
         },
