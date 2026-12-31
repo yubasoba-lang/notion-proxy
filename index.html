@@ -1843,7 +1843,8 @@ function fmtExamDateTime(d){
 let journalFormOpen=false;let journalSelectedEmotions=new Set();let journalSelectedJournalId=null;
 let timerInterval=null;
 let examCountdownInterval=null;
-let _pomoSavedAt=0,_pomoPulling=false;
+let _pomoSavedAt=0,_pomoPulling=null,_pomoLapsed=null,_pomoLoading=false;
+let _pomoConfirming=false,_pomoConfirmed=false,_pomoMisses=0;
 let pomoMode=false,pomoPhase='work',pomoPhaseEnd=null,pomoCount=0,lastSubject=localStorage.getItem('grind-last-subject')||null;
 let pomoGoal=(()=>{const v=parseInt(localStorage.getItem('pomo-goal'));return(v>0&&v<=30)?v:8;})();
 
@@ -1993,51 +1994,95 @@ async function syncPomoStateToNotion(data){
     }
   }catch(e){warn('syncPomoStateToNotion',e);}
 }
-// Cross-device pull: Mac and phone each ran their own timer and only looked at the
-// shared row once, on load, and not at all if they had a timer already. Now the
-// newest write (by savedAt) wins, checked on wake and every 30 s while visible.
-async function pomoPull(){
-  if(_pomoPulling||document.hidden)return;
-  _pomoPulling=true;
+// The shared timer row as it is right now, never from the cache. Throws if it cannot be read in 6 s.
+async function pomoRow(){
+  const read=nQuery(DB.appConfig,{property:'Key',title:{equals:'pomo_state'}},[{timestamp:'last_edited_time',direction:'descending'}]);
+  read.catch(()=>{});
+  const rows=(await Promise.race([read,new Promise((_,no)=>setTimeout(()=>no(new Error('timer row too slow')),6000))]))
+    .filter(p=>(p.properties?.Key?.title?.[0]?.plain_text||'')==='pomo_state');
+  if(!rows.length)return null;
+  state.pomoStatePageId=rows[0].id;
+  const raw=richAll(rows[0].properties?.Value);
+  return raw?JSON.parse(raw):null;
+}
+// Cross-device pull: Mac, phone and GRIND Bar (the Mac app) can each move the timer on.
+// The newest write (by savedAt) wins. Checked on wake, every 30 s while visible or while a
+// timer runs in a hidden tab, and before this tab starts, stops or advances anything.
+// Resolves to 'changed' (another device's state was taken over), 'same' or 'fail'.
+function pomoPull(force){
+  if(_pomoPulling)return _pomoPulling;
+  if(!force&&document.hidden&&!(pomoMode&&pomoPhaseEnd))return Promise.resolve('same');
+  _pomoPulling=pomoPullNow().finally(()=>{_pomoPulling=null;});
+  return _pomoPulling;
+}
+async function pomoPullNow(){
   try{
-    const pages=(await appConfigAll(true)).filter(p=>(p.properties?.Key?.title?.[0]?.plain_text||'')==='pomo_state')
-      .sort((a,b)=>(b.last_edited_time||'').localeCompare(a.last_edited_time||''));
-    if(!pages.length)return;
-    state.pomoStatePageId=pages[0].id;
-    const raw=pages[0].properties?.Value?.rich_text?.map(r=>r.plain_text).join('')||'';
-    if(!raw)return;
-    const d=JSON.parse(raw);
-    if(!d.savedAt||d.savedAt<=_pomoSavedAt)return;
+    if(_pomoLapsed&&!pomoMode){await loadPomoStateFromNotion();return _pomoLapsed?'fail':'same';}
+    const d=await pomoRow();
+    if(!d||!d.savedAt||d.savedAt<=_pomoSavedAt)return 'same';
     _pomoSavedAt=d.savedAt;
     const now=Date.now();
-    if(!d.stopped&&d.phaseEnd&&d.phaseEnd>now){
+    const mine=!!(pomoMode&&pomoPhaseEnd);
+    const over=!d.phaseEnd||d.phaseEnd<=now;
+    // A break that ended over 2 minutes ago with nobody following it up is finished, not a cue to start.
+    const dead=!!d.stopped||!d.phaseEnd||(d.phase!=='work'&&now-d.phaseEnd>120000);
+    if(!dead&&(!over||mine)){
       pomoMode=true;pomoPhase=d.phase;pomoPhaseEnd=d.phaseEnd;
       pomoCount=d.count||0;lastSubject=d.subject||'';
       state.activeSession=(d.phase==='work'&&d.sessionId&&d.startedAt)?{id:d.sessionId,subject:d.subject||'',startedAt:d.startedAt}:null;
       localStorage.setItem('grind-pomo',JSON.stringify(d));
       startTimer();renderHome();
-    }else if(d.stopped&&pomoMode&&pomoPhaseEnd){
+      return 'changed';
+    }
+    if(dead&&mine){
       // Stopped on the other device.
       clearInterval(timerInterval);timerInterval=null;
       pomoPhase='work';pomoPhaseEnd=null;state.activeSession=null;
       localStorage.removeItem('grind-pomo');
       pomoWakeSync();renderHome();
+      return 'changed';
     }
-  }catch(e){warn('pomoPull',e);}
-  finally{_pomoPulling=false;}
+    return 'same';
+  }catch(e){warn('pomoPull',e);return 'fail';}
+}
+// A phase has run out here. Before acting on it, make sure nobody has already moved the timer on:
+// a tab that slept, or was hidden, may be holding a phase that ended long ago.
+async function pomoConfirmEnd(){
+  if(_pomoConfirming)return;
+  _pomoConfirming=true;
+  const end=pomoPhaseEnd,phase=pomoPhase;
+  const still=()=>pomoMode&&pomoPhaseEnd===end&&pomoPhase===phase;
+  const wait=ms=>new Promise(ok=>setTimeout(ok,ms));
+  try{
+    let r=await pomoPull(true);
+    // Late to the end of a break: GRIND Bar may be starting the next one this very moment. Look twice.
+    if(r==='same'&&phase!=='work'&&still()&&Date.now()-end>6000){await wait(5000);r=await pomoPull(true);}
+    if(!still()){_pomoMisses=0;return;}
+    // Offline, a pomodoro that ended just now still gets its break. Anything else waits for a connection,
+    // a late one for about half a minute.
+    if(r==='fail'&&!(phase==='work'&&(Date.now()-end<60000||_pomoMisses>=5))){_pomoMisses++;await wait(5000);return;}
+    _pomoMisses=0;_pomoConfirmed=true;
+    timerTick();
+  }catch(e){warn('pomoConfirmEnd',e);}
+  finally{_pomoConfirming=false;_pomoConfirmed=false;}
 }
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)pomoPull();});
-setInterval(pomoPull,30000);
+setInterval(()=>pomoPull(),30000);
 async function loadPomoStateFromNotion(){
-  if(pomoMode)return; // already restored
+  if(pomoMode||_pomoLoading)return; // already restored
+  _pomoLoading=true;
   try{
-    const pages=await appConfigRows('pomo_state');
-    if(!pages.length)return;
-    state.pomoStatePageId=pages[0].id;
-    const raw=pages[0].properties?.Value?.rich_text?.map(r=>r.plain_text).join('')||'';
-    if(!raw)return;
-    const d=JSON.parse(raw);
-    if(!d.phaseEnd||!d.savedAt)return;
+    let d=await pomoRow();
+    if(pomoMode)return;
+    // A pomodoro this browser held ran out while the page was closed. It only counts if nobody has
+    // written since: GRIND Bar or the phone may have finished it and be on the next one.
+    const lapsed=_pomoLapsed;_pomoLapsed=null;
+    if(lapsed){
+      localStorage.removeItem('grind-pomo');
+      if(!d||!(d.savedAt>=lapsed.savedAt))d=lapsed;
+      if(d.savedAt===lapsed.savedAt)closeExpiredPomoSession(d);
+    }
+    if(!d||!d.phaseEnd||!d.savedAt)return;
     if(d.savedAt>_pomoSavedAt)_pomoSavedAt=d.savedAt;
     const now=Date.now();
     if(now-d.savedAt>4*3600000)return; // stale (>4h) — ignore
@@ -2061,6 +2106,7 @@ async function loadPomoStateFromNotion(){
       }
     }
   }catch(e){warn('loadPomoStateFromNotion',e);}
+  finally{_pomoLoading=false;}
 }
 function restorePomoPersist(){
   try{
@@ -2071,14 +2117,10 @@ function restorePomoPersist(){
     _pomoSavedAt=d.savedAt||0;
     const now=Date.now();
     if(d.phaseEnd<=now){
-      // Phase expired while away — auto-advance
-      localStorage.removeItem('grind-pomo');
-      if(d.phase==='work'){
-        closeExpiredPomoSession(d);
-        pomoMode=d.mode;pomoCount=d.count+1;lastSubject=d.subject;
-        pomoPhase='break';pomoPhaseEnd=now+(pomoCount%4===0?POMO_LONG:POMO_SHORT);
-        savePomoPersist();startTimer();
-      }
+      // Phase expired while away. Writing a break straight away would overwrite whatever GRIND Bar
+      // or the phone did since, so loadPomoStateFromNotion settles it once it has read the row.
+      if(d.phase==='work')_pomoLapsed=d;
+      else localStorage.removeItem('grind-pomo');
       return;
     }
     pomoMode=d.mode;pomoPhase=d.phase;pomoPhaseEnd=d.phaseEnd;
@@ -2947,6 +2989,43 @@ function closePomoFlash(){
 }
 
 // ── Session quality (Flow / Grind / Distracted) ──────────────────────────────
+// GRIND Bar and other devices ask the same question. While ours is open or waiting behind the
+// flash, look whether it has been answered there, and if so take it away.
+let _qualityAsk=null,_qualityTimer=null,_qualityLook=null;
+async function qualityRated(id){
+  const p=await nFetch('/pages/'+id);
+  return p?.properties?.Quality?.select?.name||null;
+}
+function qualitySettled(id,quality){
+  if(_qualityAsk===id)_qualityAsk=null;
+  clearTimeout(_qualityTimer);
+  const s=(state.sessions||[]).find(x=>x.id===id);
+  if(s)s.quality=quality;
+  invalidateSessionCache();
+  if(_pendingQualityId===id){_pendingQualityId=null;closePomoFlash();}
+  const ov=document.getElementById('qualityOverlay');
+  if(ov&&ov.dataset.session===id)ov.remove();
+  if(currentTab==='study')renderStudyLog();
+}
+function qualityWatch(id){
+  if(_qualityAsk===id)return;
+  _qualityAsk=id;
+  const since=Date.now();
+  _qualityLook=async()=>{
+    clearTimeout(_qualityTimer);
+    if(_qualityAsk!==id)return;
+    try{
+      const q=await qualityRated(id);
+      if(q&&_qualityAsk===id){qualitySettled(id,q);return;}
+    }catch(e){}
+    const open=Date.now()-since;
+    if(_qualityAsk!==id||open>7200000)return;
+    clearTimeout(_qualityTimer);
+    _qualityTimer=setTimeout(_qualityLook,open<180000?5000:30000);
+  };
+  _qualityLook();
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&_qualityAsk&&_qualityLook)_qualityLook();});
 // Restored from the 11 Aug version: the picker was removed in a later rewrite while its
 // CSS stayed, so sessions stopped being rated after 10 Aug. Skip counts as Grind.
 function showQualityPicker(sessionId){
@@ -2956,7 +3035,7 @@ function showQualityPicker(sessionId){
   // makes the sheet hard to read. The clock comes back by tapping the digits again.
   try{if(document.body.classList.contains('ls-on'))lsTimerClose();}catch(e){warn('quality.lsClose',e);}
   document.getElementById('qualityOverlay')?.remove();
-  const overlay=document.createElement('div');overlay.id='qualityOverlay';overlay.className='quality-overlay';
+  const overlay=document.createElement('div');overlay.id='qualityOverlay';overlay.className='quality-overlay';overlay.dataset.session=sessionId;
   overlay.innerHTML=`<div class="quality-sheet">
     <div class="quality-title">How was that session?</div>
     <div class="quality-btns">
@@ -2967,9 +3046,19 @@ function showQualityPicker(sessionId){
     <span class="quality-skip" onclick="pickQuality('${sessionId}','Grind',null)">Skip</span>
   </div>`;
   document.body.appendChild(overlay);
-  overlay.addEventListener('click',e=>{if(e.target===overlay)overlay.remove();});
+  overlay.addEventListener('click',e=>{if(e.target===overlay){_qualityAsk=null;overlay.remove();}});
+  qualityWatch(sessionId);
 }
 async function pickQuality(sessionId,quality,btn){
+  _qualityAsk=null;
+  if(!btn){
+    // Skip must never replace an answer given somewhere else.
+    document.getElementById('qualityOverlay')?.remove();
+    let rated=null;
+    try{rated=await qualityRated(sessionId);}
+    catch(e){warn('pickQuality.skip',e);showToast('Offline, so this session was left unrated');return;}
+    if(rated){qualitySettled(sessionId,rated);return;}
+  }
   if(btn&&btn.classList)btn.classList.add('picked');
   // Show it in the stats straight away, and rebuild the cache so the rating sticks.
   const s=(state.sessions||[]).find(x=>x.id===sessionId);
@@ -3101,6 +3190,8 @@ function timerTick(){
     }
     // Check pomo phase expiry
     if(pomoMode&&pomoPhaseEnd&&Date.now()>=pomoPhaseEnd){
+      if(!_pomoConfirmed){pomoConfirmEnd();return;}
+      _pomoConfirmed=false;
       if(pomoPhase==='work'){
         // The phase ended at pomoPhaseEnd — a throttled background tab may only notice later.
         const endedAt=pomoPhaseEnd;
@@ -3118,6 +3209,7 @@ function timerTick(){
         renderHome();
         if(currentTab==='study')renderStudyLog();
         // Cues last, and never allowed to block the phase change above.
+        if(_pendingQualityId)qualityWatch(_pendingQualityId);
         try{if(soundEnabled)playBell();showPomoFlash('break',endedAt);}
         catch(e){
           warn('pomoEnd.cue',e);
@@ -3138,7 +3230,7 @@ function timerTick(){
           savePomoPersist();
           try{showPomoFlash('work',breakEndedAt);}catch(e){warn('breakEnd.cue',e);}
           // startSession sets the work phase end and restarts this interval itself.
-          startSession(lastSubject).catch(e=>{
+          startSession(lastSubject,true).catch(e=>{
             warn('breakEnd.autoStart',e);
             clearInterval(timerInterval);timerInterval=null;
             renderHome();
@@ -3216,8 +3308,12 @@ async function subjectStatusHas(name){
   }catch(e){warn('subjectStatusHas',e);return false;}
 }
 
-async function startSession(subject){
+async function startSession(subject,checked){
   if(!subject){showToast('Pick a subject first');return;}
+  // Something may already be running that this tab has not heard about. Starting would close it.
+  if(!checked&&await pomoPull(true)==='changed'&&pomoPhaseEnd&&pomoPhase==='work'){
+    showToast('Already running: '+lastSubject,3000);return;
+  }
   lastSubject=subject;
   localStorage.setItem('grind-last-subject',subject);
   try{
@@ -3238,6 +3334,9 @@ async function startSession(subject){
 }
 
 async function stopSession(){
+  if(pomoMode&&pomoPhaseEnd&&await pomoPull(true)==='changed'){
+    showToast('The timer had already changed on another device',3000);return;
+  }
   if(pomoMode&&!state.activeSession&&pomoPhaseEnd){
     // Skip break. This used to stop the timer dead, so skipping a break ended the whole
     // run. Now it goes straight into the next work phase on the same subject, and only
@@ -3246,7 +3345,7 @@ async function stopSession(){
     pomoPhase='work';pomoPhaseEnd=null;
     savePomoPersist();
     if(lastSubject){
-      try{await startSession(lastSubject);}catch(e){warn('skipBreak.start',e);renderHome();}
+      try{await startSession(lastSubject,true);}catch(e){warn('skipBreak.start',e);renderHome();}
       showToast('Break skipped — next pomodoro started',2000);
       return;
     }
